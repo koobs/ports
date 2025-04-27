@@ -18,7 +18,7 @@ LICENSE=	GPLv2
 LIB_DEPENDS=	libpcre2-8.so:devel/pcre2 \
 		libllhttp.so:www/llhttp
 
-USES=		cmake:testing cpe localbase:ldflags pathfix pkgconfig \
+USES=		cmake:testing cpe pathfix pkgconfig \
 		python:test ssl
 PATHFIX_CMAKELISTSTXT=	PkgBuildConfig.cmake
 USE_GITHUB=	yes
@@ -28,7 +28,8 @@ CMAKE_ARGS=	-DREGEX_BACKEND=pcre2 \
 		-DUSE_HTTP_PARSER=llhttp \
 		-DCMAKE_CTEST_ARGUMENTS="-E;'online|gitdaemon|ssh|proxy|auth_clone'" \
 		-DOPENSSL_ROOT_DIR=${OPENSSLBASE} \
-		-DOPENSSL_ENGINES_DIR=${ENGINESDIR}
+		-DOPENSSL_ENGINES_DIR=${ENGINESDIR} \
+		-DCMAKE_POSITION_INDEPENDENT_CODE=ON
 
 CMAKE_OFF=	BUILD_TESTS
 

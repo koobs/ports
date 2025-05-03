@@ -10,22 +10,23 @@ LICENSE=	GPLv2
 LICENSE_FILE=	${WRKSRC}/COPYING.txt
 
 .if !exists(${LOCALBASE}/bin/ssh-agent) && !exists(/usr/bin/ssh-agent)
-RUN_DEPENDS+=	ssh-agent:security/openssh-portable
+RUN_DEPENDS+=   ssh-agent:security/openssh-portable
 .endif
 
 USES=		perl5
-
 USE_GITHUB=	yes
-GH_ACCOUNT=	funtoo
 USE_PERL5=	build
+
+GH_ACCOUNT=	funtoo
+
+OPTIONS_DEFINE=	DOCS
 
 CONFLICTS_INSTALL=	py*-pycoin # bin/keychain
 
 PLIST_FILES=	bin/${PORTNAME} \
 		share/man/man1/keychain.1.gz
-PORTDOCS=	ChangeLog.md README.md
 
-OPTIONS_DEFINE=	DOCS
+PORTDOCS=	ChangeLog.md README.md
 
 do-install:
 	${INSTALL_SCRIPT} ${WRKSRC}/${PORTNAME} ${STAGEDIR}${PREFIX}/bin

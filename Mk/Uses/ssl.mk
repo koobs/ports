@@ -76,14 +76,15 @@ check-depends::
 	@${ECHO_CMD} "OpenSSL distribution."
 	@${FALSE}
 .    endif
-.    if exists(${LOCALBASE}/lib/libcrypto.so)
-check-depends::
-	@${ECHO_CMD} "Dependency error: This port wants the OpenSSL library from the FreeBSD"
-	@${ECHO_CMD} "base system. You can't build against it, while a newer"
-	@${ECHO_CMD} "version is installed by a port."
-	@${ECHO_CMD} "Please deinstall the port, remove DEFAULT_VERSIONS=ssl=base or undefine WITH_OPENSSL_BASE."
-	@${FALSE}
-.    endif
+# Respect user flags, fix ports.
+#.    if exists(${LOCALBASE}/lib/libcrypto.so)
+#check-depends::
+#	@${ECHO_CMD} "Dependency error: This port wants the OpenSSL library from the FreeBSD"
+#	@${ECHO_CMD} "base system. You can't build against it, while a newer"
+#	@${ECHO_CMD} "version is installed by a port."
+#	@${ECHO_CMD} "Please deinstall the port, remove DEFAULT_VERSIONS=ssl=base or undefine WITH_OPENSSL_BASE."
+#	@${FALSE}
+#.    endif
 
 .  else # ${SSL_DEFAULT} != base
 

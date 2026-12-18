@@ -1,11 +1,8 @@
 PORTNAME=	cryptography
-PORTVERSION=	44.0.3
-PORTREVISION=	2
+DISTVERSION=	45.0.0.dev1
 PORTEPOCH=	1
 CATEGORIES=	security python
-MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
-DISTFILES=	${DISTNAME}${EXTRACT_SUFX}
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	Cryptographic recipes and primitives for Python developers
@@ -20,7 +17,8 @@ LICENSE_FILE_BSD3CLAUSE=${WRKSRC}/LICENSE.BSD
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}cffi>=1.12:devel/py-cffi@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}maturin>=1<2:devel/py-maturin@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}setuptools>=0:devel/py-setuptools@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}wheel>=0:devel/py-wheel@${PY_FLAVOR}
+		${PYTHON_PKGNAMEPREFIX}wheel>=0:devel/py-wheel@${PY_FLAVOR} \
+		bindgen:devel/rust-bindgen-cli
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}cffi>=1.12:devel/py-cffi@${PY_FLAVOR}
 TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}bcrypt>=3.1.5:security/py-bcrypt@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}certifi>=2024:security/py-certifi@${PY_FLAVOR} \
@@ -34,20 +32,25 @@ TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}bcrypt>=3.1.5:security/py-bcrypt@${PY_FLAVO
 
 USES=		cargo cpe python ssl
 USE_PYTHON=	autoplist concurrent pep517 pytest
+USE_GITHUB=	yes
+
+GH_ACCOUNT=	pyca
+GH_TAGNAME=	688321b7db
 
 CARGO_BUILD=	no
-CARGO_CARGOLOCK=${WRKSRC}/src/rust/Cargo.lock
 CARGO_CARGOTOML=${WRKSRC}/src/rust/Cargo.toml
 CARGO_INSTALL=	no
 CARGO_TEST=	no
-CFLAGS+=	-I${OPENSSLINC}
-LDFLAGS+=	-L${OPENSSLLIB}
+MAKE_ENV=	MATURIN_PEP517_ARGS="--verbose --verbose"
 TEST_ENV=	PYTHONPATH=${STAGEDIR}${PYTHON_SITELIBDIR}
-
 CPE_VENDOR=	cryptography_project
 
 OPTIONS_DEFINE=	SSH
 
 SSH_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}bcrypt>=3.1.5:security/py-bcrypt@${PY_FLAVOR}
 
+post-extract:
+	${MKDIR} ${WRKSRC}/src/rust/.cargo/
+	${ECHO_CMD} "[env]" >> ${WRKSRC}/src/rust/.cargo/config.toml
+	${ECHO_CMD} "OPENSSL_DIR=\"${OPENSSLBASE}\"" >> ${WRKSRC}/src/rust/.cargo/config.toml
 .include <bsd.port.mk>

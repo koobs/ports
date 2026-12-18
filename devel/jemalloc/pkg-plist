@@ -1,0 +1,11 @@
+bin/jemalloc-config
+bin/jemalloc.sh
+bin/jeprof
+include/jemalloc/jemalloc.h
+%%STATIC%%lib/libjemalloc.a
+%%SHARED%%lib/libjemalloc.so
+%%SHARED%%lib/libjemalloc.so.2
+%%STATIC%%lib/libjemalloc_pic.a
+libdata/pkgconfig/jemalloc.pc
+%%PORTDOCS%%%%DOCSDIR%%/jemalloc.html
+%%DOCS%%share/man/man3/jemalloc.3.gz

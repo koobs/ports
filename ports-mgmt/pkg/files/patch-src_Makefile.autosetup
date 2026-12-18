@@ -1,11 +1,20 @@
---- src/Makefile.autosetup.orig	2022-12-11 18:22:41 UTC
+--- src/Makefile.autosetup.orig	2025-04-20 06:14:29 UTC
 +++ src/Makefile.autosetup
-@@ -93,7 +93,7 @@ pkg-static: $(OBJS) $(top_builddir)/libpkg/libpkg_flat
- install: install-static
- 
- pkg-static: $(OBJS) $(top_builddir)/libpkg/libpkg_flat.a
--	$(CC) -o $@ $(OBJS) $(STATIC_ARG) $(LDFLAGS) $(STATIC_LDFLAGS)
-+	$(CC) -o $@ $(OBJS) $(STATIC_ARG) $(STATIC_LDFLAGS)
+@@ -113,7 +113,7 @@ install-static: pkg-static
  
  install-static: pkg-static
  	install -d -m 755 $(DESTDIR)$(sbindir)
+-	install -m 755 pkg-static $(DESTDIR)$(sbindir)/pkg-static
++	install $(STRIP_FLAG) -m 755 pkg-static $(DESTDIR)$(sbindir)/pkg-static
+ @endif
+ 
+ ${OBJS}: $(top_builddir)/pkg_config.h
+@@ -122,7 +122,7 @@ install: $(PROG)
+ 
+ install: $(PROG)
+ 	install -d -m 755 $(DESTDIR)$(sbindir)
+-	install -m 755 pkg $(DESTDIR)$(sbindir)/pkg
++	install $(STRIP_FLAG) -m 755 pkg $(DESTDIR)$(sbindir)/pkg
+ 	install -d -m 755 $(DESTDIR)$(etcdir)
+ 	install -m 644 $(top_srcdir)/src/pkg.conf.sample $(DESTDIR)$(etcdir)/
+ 

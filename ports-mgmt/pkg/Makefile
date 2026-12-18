@@ -17,7 +17,12 @@ HAS_CONFIGURE=	yes
 PORTDOCS=	NEWS
 PORTSCOUT=	ignore:1
 CONFIGURE_ARGS=	--prefix="${PREFIX}"
-CONFIGURE_ENV=	CC_FOR_BUILD="${CC}"
+CONFIGURE_ENV=	CC_FOR_BUILD="${CC}" \
+		CFLAGS="${CFLAGS}" \
+		LDFLAGS="${LDFLAGS}"
+MAKE_ARGS+=	STRIP_FLAG="${STRIP}"
+
+#borken		STATIC_ARG="-static -static-pie"
 
 # Use a submake as 'deinstall install' needs to reevaluate PKG_REGISTER
 # so that pkg-static is used from the wrkdir
@@ -54,6 +59,9 @@ PKG_BIN=	${WRKSRC}/src/pkg-static
 
 post-install:
 	@${MKDIR} ${STAGEDIR}${PREFIX}/lib/compat/pkg
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/libpkg.so.4
+#	${STRIP_CMD} ${STAGEDIR}${PREFIX}/sbin/pkg-static
+#	${STRIP_CMD} ${STAGEDIR}${PREFIX}/sbin/pkg
 
 post-install-DOCS-on:
 	@${MKDIR} ${STAGEDIR}${DOCSDIR}

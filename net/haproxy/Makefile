@@ -1,7 +1,7 @@
 PORTNAME=	haproxy
 DISTVERSION=	3.2.2
 CATEGORIES=	net www
-MASTER_SITES=	http://www.haproxy.org/download/3.2/src/
+MASTER_SITES=	http://www.haproxy.org/download/${DISTVERSION:R}/src/
 
 MAINTAINER=	demon@FreeBSD.org
 COMMENT=	Reliable, high performance TCP/HTTP load balancer
@@ -28,8 +28,9 @@ ALL_TARGET=	all admin/halog/halog
 MAKE_ARGS=	TARGET=freebsd DEFINE=-DFREEBSD_PORTS USE_GETADDRINFO=1 \
 		USE_ZLIB=1 USE_CPU_AFFINITY=1 USE_ACCEPT4=1 \
 		USE_TFO=1 USE_THREAD_DUMP=1 \
-		CC="${CC}" DEBUG_CFLAGS="" CPU_CFLAGS="${CFLAGS}" \
-		${MAKE_ARGS_${ARCH}}
+		CC="${CC}" ARCH_FLAGS="" DEBUG_CFLAGS="" \
+		CPU_CFLAGS="${CFLAGS}" LDFLAGS="${LDFLAGS}" \
+		${MAKE_ARGS_${ARCH}} V=1
 
 MAKE_ARGS_i386=		USE_LIBATOMIC=
 MAKE_ARGS_powerpc=	USE_LIBATOMIC=

@@ -13,9 +13,8 @@ USES=		cpe libtool tar:xz pathfix
 CPE_VENDOR=	gmplib
 USE_LDCONFIG=	yes
 
-HAS_CONFIGURE=	yes
-CONFIGURE_ARGS=	--prefix=${PREFIX} \
-		--enable-cxx
+GNU_CONFIGURE=	yes
+CONFIGURE_ARGS=	--enable-cxx
 
 INSTALL_TARGET=	install-strip
 TEST_TARGET=	check

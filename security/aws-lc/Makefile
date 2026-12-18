@@ -1,6 +1,5 @@
 PORTNAME=	aws-lc
-PORTVERSION=	1.55.0
-PORTREVISION=	1
+PORTVERSION=	1.57.1
 DISTVERSIONPREFIX=	v
 CATEGORIES=	security
 
@@ -15,13 +14,13 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		cmake pathfix
 
-CFLAGS+=		-Wno-error
+CFLAGS+=	-Wno-error
 CMAKE_OFF=	BUILD_TESTING \
 		ENABLE_DATA_INDEPENDENT_TIMING \
-		ENABLE_DILITHIUM \
 		ENABLE_FIPS_ENTROPY_CPU_JITTER \
 		MY_ASSEMBLER_IS_TOO_OLD_FOR_512AVX \
-		MY_ASSEMBLER_IS_TOO_OLD_FOR_AVX
+		MY_ASSEMBLER_IS_TOO_OLD_FOR_AVX \
+		ENABLE_PRE_SONAME_BUILD
 CMAKE_ON=	BUILD_LIBSSL \
 		BUILD_SHARED_LIBS \
 		BUILD_TOOL \
@@ -35,8 +34,10 @@ CONFLICTS_INSTALL=	boringssl libressl* openssl*
 
 PORTSCOUT=	limit:^[0-9]*\.
 
-post-install:
-	${LN} -sf libcrypto.so.1 ${STAGEDIR}${PREFIX}/lib/libcrypto.so
-	${LN} -sf libssl.so.1 ${STAGEDIR}${PREFIX}/lib/libssl.so
+#post-install:
+#	${MV} ${STAGEDIR}${PREFIX}/lib/libcrypto.so ${STAGEDIR}${PREFIX}/lib/libcrypto.so.1
+#	${RLN} ${STAGEDIR}${PREFIX}/lib/libcrypto.so.1 ${STAGEDIR}${PREFIX}/lib/libcrypto.so
+#	${MV} ${STAGEDIR}${PREFIX}/lib/libssl.so ${STAGEDIR}${PREFIX}/lib/libssl.so.1
+#	${RLN} ${STAGEDIR}${PREFIX}/lib/libssl.so.1 ${STAGEDIR}${PREFIX}/lib/libssl.so
 
 .include <bsd.port.mk>

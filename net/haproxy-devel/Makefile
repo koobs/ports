@@ -1,7 +1,7 @@
 PORTNAME=	haproxy
-DISTVERSION=	3.2-dev14
+DISTVERSION=	3.3-dev6
 CATEGORIES=	net www
-MASTER_SITES=	https://www.haproxy.org/download/3.2/src/devel/
+MASTER_SITES=	https://www.haproxy.org/download/${PORTVERSION:R}/src/devel/
 PKGNAMESUFFIX=	-devel
 
 MAINTAINER=	demon@FreeBSD.org
@@ -67,6 +67,17 @@ OPTIONS_DEFAULT+=	LUA
 .endif
 
 .include <bsd.port.pre.mk>
+
+.if ${PORT_OPTIONS:DPCRE2}
+.if ${SSL_DEFAULT:M*base*}
+MAKE_ARGS+=	PCRE2DIR=/dummy
+CFLAGS+=	-idirafter${LOCALBASE}/include
+.endif
+.endif
+
+#PCRE2DIR=/dummy
+#SPCRE2_CFLAGS=		-idirafter${LOCALBASE}/include
+#OPENSSL_CFLAGS=         -isystem${LOCALBASE}/include
 
 .if ${SSL_DEFAULT:Mlibressl*} || ${SSL_DEFAULT:M*quictls} || ${SSL_DEFAULT:M*aws-lc*}
 OPENSSL_MAKE_ARGS+=	USE_QUIC=1

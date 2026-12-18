@@ -7,7 +7,8 @@ MASTER_SITES=	https://nginx.org/download/ \
 PKGNAMESUFFIX?=	-devel
 DISTFILES=	${DISTNAME}${EXTRACT_SUFX}
 
-PATCH_SITES=	https://raw.githubusercontent.com/aws/aws-lc/bd4baa196eb3fadf8c692443d5a0ae4b4323f99b/tests/ci/integration/nginx_patch
+# AWS-LC Support
+PATCH_SITES=	https://raw.githubusercontent.com/aws/aws-lc/050d696415f2b7a07fc791ded31f5e12ec82f5fe/tests/ci/integration/nginx_patch/
 PATCHFILES+=	aws-lc-nginx.patch:-p1
 
 MAINTAINER?=	osa@FreeBSD.org
@@ -17,11 +18,15 @@ WWW=		https://nginx.com/
 LICENSE?=	BSD2CLAUSE
 LICENSE_FILE?=	${WRKSRC}/LICENSE
 
+LIB_DEPENDS=	libpcre2-8.so:devel/pcre2
+
+CONFIGURE_ARGS=	--with-pcre
+
+USES=		cpe compiler:env
+
 CONFLICTS_INSTALL=	nginx
 
 PORTSCOUT=	limit:^1\.2[8-9]\.[0-9]*
-
-USES=		cpe compiler:env
 
 CPE_VENDOR=	f5
 CPE_PRODUCT=	nginx
@@ -50,76 +55,75 @@ SUB_LIST+=	WWWOWN=${WWWOWN} \
 
 HAS_CONFIGURE=	yes
 CONFIGURE_ARGS+=--prefix=${ETCDIR} \
-		--with-cc-opt="-I ${LOCALBASE}/include" \
+		--with-cc-opt="${CFLAGS} -Wno-error=int-conversion" \
 		--with-ld-opt="${LDFLAGS}" \
 		--conf-path=${ETCDIR}/nginx.conf \
 		--sbin-path=${PREFIX}/sbin/nginx \
 		--pid-path=${NGINX_RUNDIR}/nginx.pid \
 		--error-log-path=${NGINX_ERRORLOG} \
 		--user=${WWWOWN} --group=${WWWGRP} \
-		--with-compat \
-		--with-pcre
+		--with-compat
+
 ALL_TARGET=
 
-PLIST_SUB+=	NGINX_TMPDIR=${NGINX_TMPDIR} NGINX_LOGDIR=${NGINX_LOGDIR} WWWOWN=${WWWOWN} WWWGRP=${WWWGRP}
+PLIST_SUB+=	NGINX_TMPDIR=${NGINX_TMPDIR} NGINX_LOGDIR=${NGINX_LOGDIR} \
+		WWWOWN=${WWWOWN} WWWGRP=${WWWGRP}
 
 USERS?=	${WWWOWN}
 GROUPS?=${WWWGRP}
 
-NO_OPTIONS_SORT=	yes
-
-OPTIONS_GROUP=	HTTPGRP MAILGRP STREAMGRP
-# Modules that are part of the base nginx distribution
-OPTIONS_GROUP_HTTPGRP=	GOOGLE_PERFTOOLS HTTP HTTP_ADDITION HTTP_AUTH_REQ \
-	HTTP_CACHE HTTP_DAV HTTP_DEGRADATION HTTP_FLV HTTP_GUNZIP_FILTER \
-	HTTP_GZIP_STATIC HTTP_IMAGE_FILTER HTTP_MP4 HTTP_PERL \
-	HTTP_RANDOM_INDEX HTTP_REALIP HTTP_SECURE_LINK HTTP_SLICE HTTP_SSL \
-	HTTP_STATUS HTTP_SUB HTTP_XSLT HTTPV2 HTTPV3 HTTPV3_BORING HTTPV3_LSSL \
-	HTTPV3_OSSL35
-
-OPTIONS_GROUP_MAILGRP=	MAIL MAIL_IMAP MAIL_POP3 MAIL_SMTP MAIL_SSL
-
-OPTIONS_GROUP_STREAMGRP=	STREAM STREAM_REALIP STREAM_SSL \
-	STREAM_SSL_PREREAD
-
 OPTIONS_DEFINE=		DEBUG DEBUGLOG DSO FILE_AIO IPV6 NJS OTEL THREADS WWW
 OPTIONS_DEFAULT?=	DSO FILE_AIO HTTP HTTP_ADDITION HTTP_AUTH_REQ HTTP_CACHE \
-		HTTP_DAV HTTP_FLV HTTP_GUNZIP_FILTER HTTP_GZIP_STATIC HTTP_MP4 \
-		HTTP_RANDOM_INDEX HTTP_REALIP HTTP_SECURE_LINK HTTP_SLICE HTTP_SSL \
-		HTTP_STATUS HTTP_SUB HTTPV2 HTTPV3 MAIL MAIL_SSL STREAM \
-		STREAM_REALIP STREAM_SSL STREAM_SSL_PREREAD THREADS WWW
+			HTTP_DAV HTTP_FLV HTTP_GUNZIP_FILTER HTTP_GZIP_STATIC HTTP_MP4 \
+			HTTP_RANDOM_INDEX HTTP_REALIP HTTP_SECURE_LINK HTTP_SLICE HTTP_SSL \
+			HTTP_STUB_STATUS HTTP_SUB HTTP2 HTTP3 STREAM \
+			STREAM_REALIP STREAM_SSL STREAM_SSL_PREREAD THREADS WWW
 
-LIB_DEPENDS+=	libpcre2-8.so:devel/pcre2
-
-OPTIONS_RADIO+=		GSSAPI
+OPTIONS_RADIO=		GSSAPI SSL
 OPTIONS_RADIO_GSSAPI=	GSSAPI_HEIMDAL GSSAPI_MIT
+OPTIONS_RADIO_SSL=	BORINGSSL LIBRESSL OPENSSL35
+
+NO_OPTIONS_SORT=	yes
+
+OPTIONS_GROUP+=		HTTPGRP COREGRP MAILGRP STREAMGRP
+
+# Modules that are part of the base nginx distribution
+OPTIONS_GROUP_COREGRP=	GOOGLE_PERFTOOLS HTTP_ADDITION HTTP_AUTH_REQ \
+			HTTP_CACHE HTTP_DAV HTTP_DEGRADATION HTTP_FLV \
+			HTTP_GUNZIP_FILTER HTTP_GZIP_STATIC HTTP_IMAGE_FILTER \
+			HTTP_MP4 HTTP_PERL HTTP_RANDOM_INDEX HTTP_REALIP \
+			HTTP_SECURE_LINK HTTP_SLICE HTTP_SSL HTTP_STUB_STATUS \
+			HTTP_SUB HTTP_XSLT
+OPTIONS_GROUP_HTTPGRP=	HTTP HTTP2 HTTP3
+OPTIONS_GROUP_MAILGRP=	MAIL MAIL_IMAP MAIL_POP3 MAIL_SMTP MAIL_SSL
+OPTIONS_GROUP_STREAMGRP=STREAM STREAM_REALIP STREAM_SSL STREAM_SSL_PREREAD
+
 GSSAPI_HEIMDAL_USES=	gssapi:heimdal,flags
+GSSAPI_HEIMDAL_IMPLIES=	HTTP_AUTH_KRB5
 GSSAPI_MIT_USES=	gssapi:mit
+GSSAPI_MIT_IMPLIES=	HTTP_AUTH_KRB5
 
 OPTIONS_SUB=	yes
 
 .include "Makefile.options.desc"
 
-.for opt in ${OPTIONS_GROUP_MAILGRP:NMAIL}
-${opt}_IMPLIES=	MAIL
+.for opt in ${OPTIONS_GROUP_MAILGRP:MMAIL_*}
+${opt}_IMPLIES=        MAIL
 .endfor
 
-.for opt in ${OPTIONS_GROUP_HTTPGRP:NHTTP} WWW
+.for opt in ${OPTIONS_GROUP_HTTPGRP:MHTTP?} WWW
 ${opt}_IMPLIES=	HTTP
 .endfor
 
-.for opt in ${OPTIONS_GROUP_STREAMGRP:NSTREAM}
-${opt}_IMPLIES=	STREAM
-.endfor
-
-GSSAPI_HEIMDAL_IMPLIES=	HTTP_AUTH_KRB5
-GSSAPI_MIT_IMPLIES=	HTTP_AUTH_KRB5
+#.for opt in ${OPTIONS_GROUP_STREAMGRP:NSTREAM}
+#${opt}_IMPLIES=	STREAM
+#.endfor
 
 # If the target is makesum, make sure that every distfile is fetched.
 .if ${.TARGETS:Mmakesum}
-OPTIONS_DEFAULT=	${OPTIONS_DEFINE} ${OPTIONS_GROUP_HTTPGRP} \
-	${OPTIONS_GROUP_MAILGRP} ${OPTIONS_GROUP_STREAMGRP} \
-	${OPTIONS_GROUP_THIRDPARTYGRP}
+OPTIONS_DEFAULT=	${OPTIONS_DEFINE} ${OPTIONS_GROUP_COREGRP} \
+			${OPTIONS_GROUP_MAILGRP} ${OPTIONS_GROUP_STREAMGRP} \
+			${OPTIONS_GROUP_THIRDPARTYGRP}
 .endif
 
 # Non-module options handling
@@ -129,25 +133,27 @@ DEBUGLOG_CONFIGURE_ON=	--with-debug
 DSO_CONFIGURE_ON=	--modules-path=${MODULESDIR}
 DSO_VARS=		MODULESDIR=${PREFIX}/libexec/${PORTNAME}
 FILE_AIO_CONFIGURE_ON=	--with-file-aio
-IPV6_CONFIGURE_OFF=	--with-cc-opt="-DNGX_HAVE_INET6=0 -I ${LOCALBASE}/include"
+IPV6_CONFIGURE_OFF=	--with-cc-opt="-DNGX_HAVE_INET6=0"
 THREADS_CONFIGURE_ON=	--with-threads
 
-# Bundled modules
+# Core/Bundled Modules
 GOOGLE_PERFTOOLS_LIB_DEPENDS=	libprofiler.so:devel/google-perftools
 GOOGLE_PERFTOOLS_CONFIGURE_ON=	--with-google_perftools_module
+HTTP_CONFIGURE_OFF=		--without-http
 HTTP_CONFIGURE_ON=		--http-client-body-temp-path=${NGINX_TMPDIR}/client_body_temp \
 				--http-fastcgi-temp-path=${NGINX_TMPDIR}/fastcgi_temp \
 				--http-proxy-temp-path=${NGINX_TMPDIR}/proxy_temp \
 				--http-scgi-temp-path=${NGINX_TMPDIR}/scgi_temp \
 				--http-uwsgi-temp-path=${NGINX_TMPDIR}/uwsgi_temp \
 				--http-log-path=${NGINX_ACCESSLOG}
-HTTP_CONFIGURE_OFF=		--without-http
 HTTP_ADDITION_CONFIGURE_ON=	--with-http_addition_module
 HTTP_AUTH_REQ_CONFIGURE_ON=	--with-http_auth_request_module
 HTTP_CACHE_CONFIGURE_OFF=	--without-http-cache
 HTTP_DAV_CONFIGURE_ON=		--with-http_dav_module
 HTTP_DEGRADATION_CONFIGURE_ON=	--with-http_degradation_module
 HTTP_FLV_CONFIGURE_ON=		--with-http_flv_module
+HTTP_GEOIP_CONFIGURE_ON=	--with-http_geoip_module
+HTTP_GEIP_VARS=			DSO_BASEMODS+=http_geoip_module
 HTTP_GZIP_STATIC_CONFIGURE_ON=	--with-http_gzip_static_module
 HTTP_GUNZIP_FILTER_CONFIGURE_ON=--with-http_gunzip_module
 HTTP_IMAGE_FILTER_LIB_DEPENDS=	libgd.so:graphics/gd
@@ -164,28 +170,26 @@ HTTP_SECURE_LINK_CONFIGURE_ON=	--with-http_secure_link_module
 HTTP_SLICE_CONFIGURE_ON=	--with-http_slice_module
 HTTP_SSL_CONFIGURE_ON=		--with-http_ssl_module
 HTTP_SSL_USES=			ssl
-HTTP_STATUS_CONFIGURE_ON=	--with-http_stub_status_module
+HTTP_STUB_STATUS_CONFIGURE_ON=	--with-http_stub_status_module
 HTTP_SUB_CONFIGURE_ON=		--with-http_sub_module
 HTTP_XSLT_CONFIGURE_ON=		--with-http_xslt_module
 HTTP_XSLT_LIB_DEPENDS=		libxml2.so:textproc/libxml2 \
 				libxslt.so:textproc/libxslt
 HTTP_XSLT_VARS=			DSO_BASEMODS+=http_xslt_module
-HTTPV2_IMPLIES=			HTTP_SSL
-HTTPV2_CONFIGURE_ON=		--with-http_v2_module
-HTTPV3_CONFIGURE_ON=		--with-http_v3_module
-HTTPV3_BORING_BUILD_DEPENDS=	${LOCALBASE}/bin/bssl:security/boringssl
-HTTPV3_BORING_RUN_DEPENDS=	${LOCALBASE}/bin/bssl:security/boringssl
-HTTPV3_BORING_IMPLIES=		HTTPV3
-HTTPV3_BORING_PREVENTS=		HTTPV3_LSSL HTTPV3_OSSL35
-HTTPV3_LSSL_BUILD_DEPENDS=	${LOCALBASE}/include/tls.h:security/libressl-devel
-HTTPV3_LSSL_RUN_DEPENDS=	${LOCALBASE}/include/tls.h:security/libressl-devel
-HTTPV3_LSSL_IMPLIES=		HTTPV3
-HTTPV3_LSSL_PREVENTS=		HTTPV3_BORING HTTPV3_OSSL35
-HTTPV3_OSSL35_BUILD_DEPENDS=	${LOCALBASE}/include/openssl/quic.h:security/openssl35
-HTTPV3_OSSL35_RUN_DEPENDS=	${LOCALBASE}/include/openssl/quic.h:security/openssl35
-HTTPV3_OSSL35_IMPLIES=		HTTPV3
-HTTPV3_OSSL35_PREVENTS=		HTTPV3_BORING HTTPV3_LSSL
+HTTP2_IMPLIES=			HTTP_SSL
+HTTP2_CONFIGURE_ON=		--with-http_v2_module
+HTTP3_CONFIGURE_ON=		--with-http_v3_module
+BORINGSSL_BUILD_DEPENDS=	${LOCALBASE}/bin/bssl:security/boringssl
+BORINGSSL_RUN_DEPENDS=	${LOCALBASE}/bin/bssl:security/boringssl
+BORINGSSL_IMPLIES=		HTTP3
+LIBRESSL_BUILD_DEPENDS=	${LOCALBASE}/include/tls.h:security/libressl-devel
+LIBRESSL_RUN_DEPENDS=	${LOCALBASE}/include/tls.h:security/libressl-devel
+LIBRESSL_IMPLIES=		HTTP3
+OPENSSL35_BUILD_DEPENDS=	${LOCALBASE}/include/openssl/quic.h:security/openssl35
+OPENSSL35_RUN_DEPENDS=	${LOCALBASE}/include/openssl/quic.h:security/openssl35
+OPENSSL35_IMPLIES=		HTTP3
 MAIL_VARS=			DSO_BASEMODS+=mail
+MAIL_CONFIGURE_ON=		--with-mail
 MAIL_IMAP_CONFIGURE_OFF=	--without-mail_imap_module
 MAIL_POP3_CONFIGURE_OFF=	--without-mail_pop3_module
 MAIL_SMTP_CONFIGURE_OFF=	--without-mail_smtp_module
@@ -193,6 +197,8 @@ MAIL_SSL_USES=			ssl
 MAIL_SSL_CONFIGURE_ON=		--with-mail_ssl_module
 STREAM_VARS=			DSO_BASEMODS+=stream
 STREAM_CONFIGURE_ON=		--with-stream
+STREAM_GEOIP_CONFIGURE_ON=	--with-stream_geoip_module
+STREAM_GEOIP_VARS=		DSO_BASEMODS+=stream_geoip_module
 STREAM_REALIP_CONFIGURE_ON=	--with-stream_realip_module
 STREAM_SSL_USES=		ssl
 STREAM_SSL_CONFIGURE_ON=	--with-stream_ssl_module
@@ -228,16 +234,16 @@ CONFIGURE_ARGS+=	--${_addextmod}=${WRKSRC_${mod}}${${mod:tu}_SUBDIR}
 CONFIGURE_ARGS+=	--${_addextmod}=${WRKDIR}/${moddir}
 .endfor
 
-.if empty(PORT_OPTIONS:MHTTP) && empty(PORT_OPTIONS:MMAIL)
-IGNORE=		requires at least HTTP or MAIL to \
-		be defined.  Please do 'make config' again
-.endif
+#.if empty(PORT_OPTIONS:MHTTP) && empty(PORT_OPTIONS:MMAIL)
+#IGNORE=		requires at least HTTP or MAIL to \
+#		be defined.  Please do 'make config' again
+#.endif
 
-.if ${PORT_OPTIONS:MHTTP_AUTH_KRB5} && (empty(PORT_OPTIONS:MGSSAPI_HEIMDAL) && empty(PORT_OPTIONS:MGSSAPI_MIT))
-IGNORE=		required at least GSSAPI_HEIMDAL or \
-		GSSAPI_MIT to be defined. Please do \
-		'make config' again
-.endif
+#.if ${PORT_OPTIONS:MHTTP_AUTH_KRB5} && (empty(PORT_OPTIONS:MGSSAPI_HEIMDAL) && empty(PORT_OPTIONS:MGSSAPI_MIT))
+#IGNORE=		required at least GSSAPI_HEIMDAL or \
+#		GSSAPI_MIT to be defined. Please do \
+#		'make config' again
+#.endif
 
 .if ${COMPILER_TYPE} == clang && ${COMPILER_VERSION} >= 191
 CFLAGS+=	-Wno-error=cast-function-type-mismatch
@@ -253,14 +259,14 @@ CONFIGURE_ENV+=	EXTRA_PRE_CXXFLAGS="-std=c++14"
 .endif
 
 .if (PORT_OPTIONS:MMODSECURITY3)
-LDFLAGS+=		-L ${LOCALBASE}/lib -lpcre
+#LDFLAGS+=		-L${LOCALBASE}/lib -lpcre
 LIB_DEPENDS+=		libpcre.so:devel/pcre
 .endif
 
-.if ${PORT_OPTIONS:MNJS}
-NJS_CONFIGURE_ARGS=	--cc-opt="${CFLAGS} -I${LOCALBASE}/include/quickjs" \
-			--with-quickjs
-LDFLAGS+=		-L${LOCALBASE}/lib
+.if (PORT_OPTIONS:MNJS)
+CONFIGURE_ARGS+=	--with-quickjs \
+			--cc-opt="-I${LOCALBASE}/include/quickjs"
+#LDFLAGS+=		-L${LOCALBASE}/lib
 .endif
 
 pre-everything::
@@ -268,6 +274,7 @@ pre-everything::
 .if ${PORT_OPTIONS:MHTTP_UPSTREAM_FAIR}
 	@${ECHO_MSG} "Enable http_ssl module to build upstream_fair with SSL support"
 .endif
+
 .if ${PORT_OPTIONS:MPASSENGER}
 	@${ECHO_MSG} "This port install Passenger module only"
 .endif
@@ -333,6 +340,12 @@ post-patch-SFLOW-on:
 	@${REINPLACE_CMD} \
 		's!%%PREFIX%%!${LOCALBASE}!g' \
 		${WRKSRC_sflow}/ngx_http_sflow_config.h
+
+post-patch-HTTP_SSL-on:
+	${REINPLACE_CMD} \
+		's|/usr/local/include|${OPENSSLINC}|g; \
+		s|/usr/local/lib|${OPENSSLLIB}|g' \
+		${WRKSRC}/auto/lib/openssl/conf
 
 pre-configure-SMALL_LIGHT-on:
 	( cd ${WRKSRC_small_light} && ./setup )

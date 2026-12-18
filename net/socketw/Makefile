@@ -10,9 +10,10 @@ LICENSE=	GPLv2+
 
 USES=		cmake ssl:build
 
+CMAKE_ARGS+=	-DOPENSSL_ROOT_DIR:PATH="${OPENSSLBASE}"
 USE_GITHUB=	yes
 GH_ACCOUNT=	RigsOfRods
 
-CFLAGS+=	-I${OPENSSLINC}
+#CFLAGS+=	-I${OPENSSLINC}
 
 .include <bsd.port.mk>

@@ -671,6 +671,7 @@
     SUBDIR += easyloggingpp
     SUBDIR += ebnf2yacc
     SUBDIR += ecgi
+    SUBDIR += edencommon
     SUBDIR += edi
     SUBDIR += editline
     SUBDIR += efivar
@@ -4834,7 +4835,6 @@
     SUBDIR += py-cle
     SUBDIR += py-cleo
     SUBDIR += py-cli-helpers
-    SUBDIR += py-cliapp
     SUBDIR += py-click
     SUBDIR += py-click-aliases
     SUBDIR += py-click-command-tree
@@ -4862,7 +4862,6 @@
     SUBDIR += py-cloup
     SUBDIR += py-cluster
     SUBDIR += py-cmd2
-    SUBDIR += py-cmdtest
     SUBDIR += py-cmeel
     SUBDIR += py-cmeel-eigen
     SUBDIR += py-cobble

@@ -1,5 +1,6 @@
 PORTNAME=	kdesdk
 DISTVERSION=	${KDE_APPLICATIONS_VERSION}
+PORTREVISION=	1
 CATEGORIES=	devel kde
 
 MAINTAINER=	kde@FreeBSD.org
@@ -7,10 +8,8 @@ COMMENT=	KDE Software Development Kit
 WWW=		https://apps.kde.org/categories/development/
 
 USES=		kde:6 metaport qt:6
-USE_QT=		#
 
-OPTIONS_DEFINE=	CERVISIA \
-		DEVUTILS \
+OPTIONS_DEFINE=	DEVUTILS \
 		DEVSCRIPTS \
 		DOLPHIN \
 		KAPPTEMPLATE \
@@ -18,13 +17,10 @@ OPTIONS_DEFINE=	CERVISIA \
 		KCACHEGRIND \
 		KOMPARE \
 		LOKALIZE \
-		OKTETA \
 		POXML \
 		THUMBNAILER \
 		UMBRELLO
-
-CERVISIA_DESC=		CVS frontend
-CERVISIA_RUN_DEPENDS=	cervisia>=${KDE_APPLICATIONS_VERSION}:devel/cervisia
+OPTIONS_DEFAULT=${OPTIONS_DEFINE}
 
 DEVUTILS_DESC=		KDE development utilities
 DEVUTILS_RUN_DEPENDS=	kde-dev-utils>=${KDE_APPLICATIONS_VERSION}:devel/kde-dev-utils
@@ -39,7 +35,7 @@ KAPPTEMPLATE_DESC=	Template generator
 KAPPTEMPLATE_RUN_DEPENDS=	kapptemplate>=${KDE_APPLICATIONS_VERSION}:devel/kapptemplate
 
 KATE_DESC=		KDE advanced text editor
-KATE_USE=		KDE=kate:run
+KATE_RUN_DEPENDS=	kate>=${KDE_APPLICATIONS_VERSION}:editors/kate
 
 KCACHEGRIND_DESC=	Profiler frontend
 KCACHEGRIND_RUN_DEPENDS=	kcachegrind>=${KDE_APPLICATIONS_VERSION}:devel/kcachegrind
@@ -49,9 +45,6 @@ KOMPARE_RUN_DEPENDS=	kompare>=${KDE_APPLICATIONS_VERSION}:textproc/kompare
 
 LOKALIZE_DESC=		Computer-aided translation system
 LOKALIZE_RUN_DEPENDS=	lokalize>=${KDE_APPLICATIONS_VERSION}:devel/lokalize
-
-OKTETA_DESC=		Hex editor
-OKTETA_RUN_DEPENDS=	okteta>=0.26:devel/okteta
 
 POXML_DESC=		Tools to translate DocBook XML using gettext
 POXML_RUN_DEPENDS=	poxml>=${KDE_APPLICATIONS_VERSION}:devel/poxml

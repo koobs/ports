@@ -1,6 +1,5 @@
 PORTNAME=	pcsc-lite
-DISTVERSION=	2.3.3
-PORTREVISION=	1
+DISTVERSION=	2.5.4
 PORTEPOCH=	2
 CATEGORIES=	devel security
 MASTER_SITES=	https://pcsclite.apdu.fr/files/
@@ -9,9 +8,10 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Middleware library to access a smart card using SCard API (PC/SC)
 WWW=		https://pcsclite.apdu.fr/
 
-LICENSE=	BSD3CLAUSE GPLv3+
+LICENSE=	BSD-3-Clause GPL-3.0-or-later
 LICENSE_COMB=	multi
-LICENSE_FILE=	${WRKSRC}/COPYING
+LICENSE_FILE_BSD-3-Clause=	${WRKSRC}/COPYING
+LICENSE_FILE_GPL-3.0-or-later=	${WRKSRC}/GPL-3.0.txt
 
 USES=		meson perl5 pkgconfig python:env shebangfix tar:xz
 USE_LDCONFIG=	yes
@@ -53,7 +53,6 @@ post-install:
 
 post-install-EXAMPLES-on:
 	${MKDIR} ${STAGEDIR}${EXAMPLESDIR}
-	${INSTALL_DATA} ${WRKSRC}/doc/example/Makefile.am ${STAGEDIR}${EXAMPLESDIR}
 	${INSTALL_DATA} ${WRKSRC}/doc/example/pcsc_demo.c ${STAGEDIR}${EXAMPLESDIR}
 
 .include <bsd.port.mk>

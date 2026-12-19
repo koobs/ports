@@ -1,7 +1,7 @@
 PORTNAME=	graywolf
 DISTVERSION=	0.1.6-4
 DISTVERSIONSUFFIX=	-gf47937b
-PORTREVISION=	4
+PORTREVISION=	5
 CATEGORIES=	cad
 
 PATCH_SITES=	https://github.com/${GH_ACCOUNT}/${PORTNAME}/commit/
@@ -33,6 +33,8 @@ GH_ACCOUNT=	rubund
 SHEBANG_GLOB=	*.sh
 
 USE_GCC=	yes # lots of obviously incorrect C where clang fails, which gcc nevertheless magically finds a way to compile
+
+CMAKE_ARGS=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5 # CMake 4.5 compatibility, see https://github.com/rubund/graywolf/issues/56
 
 CFLAGS+=	-fcommon \
 		-fpermissive

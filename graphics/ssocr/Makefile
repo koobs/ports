@@ -1,5 +1,5 @@
 PORTNAME=	ssocr
-DISTVERSION=	2.25.0
+DISTVERSION=	2.26.0
 CATEGORIES=	graphics
 MASTER_SITES=	http://www.unix-ag.uni-kl.de/~auerswal/ssocr/ \
 		LOCAL/ehaupt
@@ -9,7 +9,7 @@ COMMENT=	CLI to recognize digits of a seven segment display
 WWW=		https://www.unix-ag.uni-kl.de/~auerswal/ssocr/ \
 		https://github.com/auerswal/ssocr
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 LIB_DEPENDS=	libImlib2.so:graphics/imlib2

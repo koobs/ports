@@ -1,6 +1,5 @@
 PORTNAME=	cucumber-wire
-PORTVERSION=	7.0.0
-PORTREVISION=	2
+PORTVERSION=	9.0.1
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
@@ -12,8 +11,8 @@ WWW=		https://cucumber.io/ \
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-RUN_DEPENDS=	rubygem-cucumber-core13>=10.1<14:devel/rubygem-cucumber-core13 \
-		rubygem-cucumber-cucumber-expressions17>=14<18:devel/rubygem-cucumber-cucumber-expressions17
+RUN_DEPENDS=	rubygem-cucumber-core>=18<22:devel/rubygem-cucumber-core \
+		rubygem-cucumber-cucumber-expressions19>=17<20:devel/rubygem-cucumber-cucumber-expressions19
 
 USES=		gem
 

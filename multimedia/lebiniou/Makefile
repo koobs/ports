@@ -1,16 +1,16 @@
 PORTNAME=	lebiniou
-DISTVERSION=	3.66.0
-PORTREVISION=	8
+DISTVERSIONPREFIX=	version-
+DISTVERSION=	3.67.0
+PORTREVISION=	4
 CATEGORIES=	multimedia graphics
 
-MAINTAINER=	lbartoletti@FreeBSD.org
+MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	User-friendly, powerful music visualization / VJing tool
-WWW=		https://biniou.net/
+WWW=		https://biniou.lenain.info/
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-BUILD_DEPENDS=	v4l_compat>0:multimedia/v4l_compat
 LIB_DEPENDS=	libavutil.so:multimedia/ffmpeg \
 		libcaca.so:graphics/libcaca \
 		libfftw3.so:math/fftw3 \
@@ -24,21 +24,32 @@ LIB_DEPENDS=	libavutil.so:multimedia/ffmpeg \
 		libasound.so:audio/alsa-lib \
 		libpulse.so:audio/pulseaudio \
 		libsndio.so:audio/sndio \
-		libsndfile.so:audio/libsndfile \
 		libfreetype.so:print/freetype2
-RUN_DEPENDS=	v4l_compat>0:multimedia/v4l_compat \
-		${LOCALBASE}/share/lebiniou/vue/index.html:multimedia/lebiniou-data
+RUN_DEPENDS=	${LOCALBASE}/share/lebiniou/vue/index.html:multimedia/lebiniou-data
 
-USES=		autoreconf gnome magick:6 sdl
+USES=		autoreconf gl gnome magick pkgconfig sdl
+USE_GL=		glu
+
+USE_GITLAB=	YES
 
 USE_GNOME=	glib20
 USE_SDL=	sdl2
 USE_LDCONFIG=	YES
-USE_GITLAB=	YES
-GL_ACCOUNT=	lebiniou
-GL_TAGNAME=	2049ce3d9ee5f860fb6a5d516c4af797f4669b58
 
 GNU_CONFIGURE=	YES
 GNU_CONFIGURE_MANPREFIX=	${PREFIX}/share
 
-.include <bsd.port.mk>
+.include <bsd.port.pre.mk>
+
+.if ${OPSYS} == FreeBSD && ${OSVERSION} == 1600020
+BROKEN=	missing structs in V4L2, see D59203
+.elif ${OPSYS} == FreeBSD && ${OSVERSION} < 1600021
+BUILD_DEPENDS+=	${LOCALBASE}/include/linux/videodev2.h:multimedia/v4l_compat
+RUN_DEPENDS+=	${LOCALBASE}/include/linux/videodev2.h:multimedia/v4l_compat
+.elif ${OPSYS} == FreeBSD
+# sys/videoio.h provides the needed structs, so do not pick up a possibly
+# installed multimedia/v4l_compat header which conflicts with it
+CONFIGURE_ENV+=	ac_cv_header_linux_videodev2_h=no
+.endif
+
+.include <bsd.port.post.mk>

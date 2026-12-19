@@ -1,11 +1,12 @@
 PORTNAME=	siconos
 DISTVERSION=	4.5.0
-PORTREVISION=	2
+PORTREVISION=	4
 CATEGORIES=	science
 
 MAINTAINER=	yuri@FreeBSD.org
 COMMENT=	Simulation framework for nonsmooth dynamical systems
-WWW=		https://nonsmooth.gricad-pages.univ-grenoble-alpes.fr/siconos/index.html
+WWW=		https://nonsmooth.gricad-pages.univ-grenoble-alpes.fr/siconos/index.html \
+		https://github.com/siconos/siconos
 
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/COPYING
@@ -43,7 +44,7 @@ OPTIONS_SUB=		yes
 PYTHON_CMAKE_BOOL=	WITH_PYTHON_WRAPPER
 PYTHON_USES=		python
 PYTHON_USES_OFF=	python:build
-PYTHON_PY_DEPENDS=	${PYNUMPY} \
+PYTHON_PY_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numpy>=1.16:math/py-numpy@${PY_FLAVOR} \
 			${PYTHON_PKGNAMEPREFIX}scipy>0:science/py-scipy@${PY_FLAVOR}
 PYTHON_BUILD_DEPENDS=	${PYTHON_PY_DEPENDS} \
 			swig:devel/swig

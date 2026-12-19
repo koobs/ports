@@ -1,6 +1,6 @@
---- Qt/Core/pqServerConfiguration.cxx.orig	2024-02-28 20:42:21 UTC
+--- Qt/Core/pqServerConfiguration.cxx.orig	2026-09-29 17:25:09 UTC
 +++ Qt/Core/pqServerConfiguration.cxx
-@@ -202,7 +202,7 @@ QString pqServerConfiguration::termCommand()
+@@ -201,7 +201,7 @@ QString pqServerConfiguration::termCommand()
  //-----------------------------------------------------------------------------
  QString pqServerConfiguration::termCommand()
  {

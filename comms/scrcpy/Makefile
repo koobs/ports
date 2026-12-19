@@ -1,6 +1,6 @@
 PORTNAME=	scrcpy
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.3.1
+DISTVERSION=	5.1
 CATEGORIES=	comms net
 MASTER_SITES=	https://github.com/${GH_ACCOUNT}/${GH_PROJECT}/releases/download/${DISTVERSIONFULL}/:server
 DISTFILES=	${SERVER_FILE}:server
@@ -10,28 +10,33 @@ MAINTAINER=	tagattie@FreeBSD.org
 COMMENT=	Display and control your Android device
 WWW=		https://github.com/Genymobile/scrcpy
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
+BUILD_DEPENDS=	${LOCALBASE}/include/va/va.h:multimedia/libva \
+		${LOCALBASE}/include/linux/videodev2.h:multimedia/v4l_compat
 LIB_DEPENDS=	libavcodec.so:multimedia/ffmpeg
 RUN_DEPENDS=	adb:devel/android-tools
 
-USES=		compiler:c++11-lang meson pkgconfig sdl
+USES=		compiler:c++11-lang cpe meson pkgconfig sdl
+
+CPE_VENDOR=	Genymotion
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	Genymobile
 
-USE_SDL=	sdl2
+USE_SDL=	sdl3
 
 MESON_ARGS=	-Dportable=false \
 		-Dprebuilt_server=${WRKSRC}/${SERVER_FILE}
 
 PLIST_FILES=	bin/scrcpy \
 		etc/bash_completion.d/scrcpy \
-		share/man/man1/scrcpy.1.gz \
 		share/applications/scrcpy-console.desktop \
 		share/applications/scrcpy.desktop \
+		share/icons/hicolor/256x256/apps/disconnected.png \
 		share/icons/hicolor/256x256/apps/scrcpy.png \
+		share/man/man1/scrcpy.1.gz \
 		${DATADIR}/scrcpy-server \
 		share/zsh/site-functions/_scrcpy
 PORTDOCS=	FAQ.md README.md

@@ -1,9 +1,9 @@
 PORTNAME=	flare
-DISTVERSION=	0.16.3
+DISTVERSION=	0.22.8
 PORTREVISION=	1
 CATEGORIES=	net-im
 
-MAINTAINER=	nxjoseph@protonmail.com
+MAINTAINER=	nxjoseph@FreeBSD.org
 COMMENT=	Electron-free Signal app written in Rust
 WWW=		https://gitlab.com/schmiddi-on-mobile/flare
 
@@ -13,8 +13,10 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 BUILD_DEPENDS=	blueprint-compiler:devel/blueprint-compiler \
 		protoc:devel/protobuf
 LIB_DEPENDS=	libdbus-1.so:devel/dbus \
-		libsecret-1.so:security/libsecret
-RUN_DEPENDS=	gnome-keyring:security/gnome-keyring
+		libsecret-1.so:security/libsecret \
+		libsqlcipher.so:databases/sqlcipher
+RUN_DEPENDS=	gnome-keyring:security/gnome-keyring \
+		noto-emoji>=0:x11-fonts/noto-emoji
 
 USES=		cargo gettext-tools gnome meson pkgconfig python:build
 USE_GITLAB=	yes
@@ -25,6 +27,8 @@ GLIB_SCHEMAS=	de.schmidhuberj.Flare.gschema.xml
 CARGO_BUILD=	no
 CARGO_INSTALL=	no
 CARGO_TEST=	no
+
+PORTSCOUT=	limit:^0\.
 
 OPTIONS_DEFINE=		FEEDBACK SPELLCHECK
 FEEDBACK_DESC=		for vibrating notifications
@@ -38,6 +42,8 @@ post-patch:
 	@${REINPLACE_CMD} -e "/cargo_options =/s/ '--/&verbose', &verbose', &/" \
 		-e "/cp/s,'target',& / '${CARGO_BUILD_TARGET}'," \
 		${WRKSRC}/src/meson.build
+	${REINPLACE_CMD} -e 's|bundled-sqlcipher|sqlcipher|g' \
+		${WRKDIR}/presage-*/presage-store-sqlite/Cargo.toml
 
 do-install:
 	${MKDIR} ${STAGEDIR}${PREFIX}/share/dbus-1/system-services \

@@ -1,5 +1,6 @@
 PORTNAME=	socat
-DISTVERSION=	1.8.0.3
+DISTVERSION=	1.8.1.3
+PORTREVISION=	1
 CATEGORIES=	net
 MASTER_SITES=	http://www.dest-unreach.org/socat/download/ \
 		LOCAL/ehaupt
@@ -8,7 +9,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Multipurpose relay and more
 WWW=		http://www.dest-unreach.org/socat/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 USES=		compiler cpe ssl tar:bzip2

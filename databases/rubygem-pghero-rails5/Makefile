@@ -1,5 +1,6 @@
 PORTNAME=	pghero
 PORTVERSION=	2.8.3
+PORTREVISION=	1
 CATEGORIES=	databases rubygems
 MASTER_SITES=	RG
 PKGNAMESUFFIX=	-rails5
@@ -18,5 +19,7 @@ USES=		cpe gem
 NO_ARCH=	yes
 
 CPE_VENDOR=	pghero_project
+
+PORTSCOUT=	limit:^2\.
 
 .include <bsd.port.mk>

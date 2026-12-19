@@ -1,6 +1,7 @@
 PORTNAME=	sslh
-PORTVERSION=	2.2.4
+PORTVERSION=	2.3.1
 DISTVERSIONPREFIX=	v
+PORTREVISION=	1
 CATEGORIES=	net
 
 MAINTAINER=	olivier@FreeBSD.org
@@ -14,7 +15,8 @@ LIB_DEPENDS=	libconfig.so:devel/libconfig \
 		libpcre2-8.so:devel/pcre2 \
 		libev.so:devel/libev
 
-USES=		gmake
+USES=		cpe gmake
+CPE_VENDOR=	sslh_project
 USE_RC_SUBR=	sslh
 USE_GITHUB=	yes
 GH_ACCOUNT=	yrutschle

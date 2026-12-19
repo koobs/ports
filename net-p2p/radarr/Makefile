@@ -1,5 +1,5 @@
 PORTNAME=	radarr
-DISTVERSION=	5.25.0.10024
+DISTVERSION=	7.0.3.10918
 CATEGORIES=	net-p2p
 MASTER_SITES=	https://github.com/Radarr/Radarr/releases/download/v${DISTVERSION}/
 DISTNAME=	Radarr.master.${DISTVERSION}.freebsd-core-x64
@@ -20,7 +20,7 @@ RUN_DEPENDS=	ca_root_nss>0:security/ca_root_nss \
 		libinotify>0:devel/libinotify \
 		libunwind>0:devel/libunwind
 
-USES=	sqlite:3 ssl:run
+USES=		sqlite:3 ssl:run
 
 USE_RC_SUBR=	${PORTNAME}
 
@@ -39,18 +39,17 @@ WRKSRC=		${WRKDIR}/Radarr
 USERS=		${PORTNAME}
 GROUPS=		${PORTNAME}
 
-.include <bsd.port.options.mk>
-
 post-extract:
 	${RM} -rf ${WRKSRC}/Radarr.Update
 
 do-install:
 	${INSTALL} -d -m 755 ${STAGEDIR}/${DATADIR}/bin/
 	cd ${WRKSRC} && ${COPYTREE_SHARE} \* ${STAGEDIR}/${DATADIR}/bin/ "! -name Radarr -and ! -name ffprobe"
-	${INSTALL_PROGRAM} ${WRKSRC}/Radarr ${STAGEDIR}/${DATADIR}/bin/
-	${INSTALL_PROGRAM} ${WRKSRC}/ffprobe ${STAGEDIR}/${DATADIR}/bin/
+	${INSTALL_PROGRAM} ${WRKSRC}/Radarr ${WRKSRC}/ffprobe ${STAGEDIR}/${DATADIR}/bin
 
 post-install:
 	${INSTALL_DATA} ${WRKDIR}/package_info ${STAGEDIR}/${DATADIR}/
+	@${ECHO_CMD} "e_sqlite3.so libsqlite3.so" \
+		>${STAGEDIR}${PREFIX}/etc/libmap.d/Radarr.conf
 
 .include <bsd.port.mk>

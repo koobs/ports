@@ -1,8 +1,12 @@
 [
 { type: install
   message: <<EOM
-To generate the snmp.yml configuration file for snmp_exporter,
-edit %%ETCDIR%%/generator.yml and add relevant MIBs, then run
+Upstream's default configuration file has been installed as
+%%ETCDIR%%/snmp.yml.
+This configuration is suitable for most situations.
+
+To generate a custom configuration, use the configuration generator:
+edit %%ETCDIR%%/generator.yml as required, then run
 
     snmp_exporter_generator generate
 
@@ -47,6 +51,26 @@ hardcode ${PREFIX}/etc in the paths used by snmp_exporter_generator.  If you
 were relying on this behaviour, you should update your scripts to specify the
 full pathname.
 
+EOM
+}
+{ type: upgrade
+  maximum_version: "0.31.0"
+  message: <<EOM
+BREAKING CHANGES in snmp_exporter 0.31.0:
+
+The generator now maps enum lookup columns to human-readable string labels by
+default, for example "ioMemory" instead of "2".  Upstream's default snmp.yml
+has been regenerated this way.  Dashboards, alerts and recording rules that
+match numeric enum label values may need updating.  To keep numeric values
+when generating a configuration, set the lookup's type to gauge in
+generator.yml.
+
+The generator also drops tables whose index type cannot be rendered as a
+label, and fails if a chained lookup would use such a type as an index.
+
+For details, see:
+
+    https://github.com/prometheus/snmp_exporter/releases/tag/v0.31.0
 EOM
 }
 ]

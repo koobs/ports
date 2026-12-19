@@ -1,8 +1,8 @@
 # CAVEAT cross-compilation (ex. CPUTYPE=znver3) fails, upstream needs to fix this: https://github.com/DISTRHO/Cardinal/issues/646
 
 PORTNAME=	cardinal
-DISTVERSION=	24.09
-PORTREVISION=	1
+DISTVERSION=	26.02
+PORTREVISION=	3
 CATEGORIES=	audio
 MASTER_SITES=	https://github.com/DISTRHO/Cardinal/releases/download/${DISTVERSION}/
 
@@ -14,7 +14,6 @@ WWW=		https://cardinal.kx.studio/ \
 LICENSE=	GPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BROKEN_FreeBSD_15=	compilation fails, error: static assertion failed due to requirement 'is_arithmetic<rack::simd::Vector<float, 4>>::value', see https://github.com/DISTRHO/Cardinal/issues/726
 BROKEN_armv7=	compilation fails due to the variable name conflict with base header, see https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=279134
 
 BUILD_DEPENDS=	${LOCALBASE}/include/FuzzySearchDatabase.hpp:textproc/fuzzysearchdatabase \
@@ -24,11 +23,13 @@ LIB_DEPENDS=	libasound.so:audio/alsa-lib \
 		libdbus-1.so:devel/dbus \
 		libfftw3f.so:math/fftw3-float \
 		libjansson.so:devel/jansson \
+		liblo.so:audio/liblo \
 		libpffft.so:math/pffft \
 		libpulse-simple.so:audio/pulseaudio \
 		libsamplerate.so:audio/libsamplerate \
 		libsndfile.so:audio/libsndfile \
 		libspeexdsp.so:audio/speexdsp
+RUN_DEPENDS=	xdg-desktop-portal>0:deskutils/xdg-desktop-portal
 
 USES=		compiler:c++17-lang gl gmake libarchive localbase:ldflags pkgconfig python sdl shebangfix tar:xz xorg
 USE_XORG=	x11 xcursor xext xrandr
@@ -38,6 +39,7 @@ USE_SDL=	sdl2
 SHEBANG_GLOB=	*.sh
 
 CXXFLAGS+=	-I${LOCALBASE}/include/pffft
+CXXFLAGS+=	-Wno-error=missing-template-arg-list-after-template-kw # workaround for surgext/src/VCO.cpp:1051:28: error: a template argument list is expected after a name prefixed by the template keyword [-Wmissing-template-arg-list-after-template-kw]
 CXXFLAGS_powerpc64le=	-DNO_WARN_X86_INTRINSICS
 LDFLAGS+=	-lpffft -lexecinfo
 
@@ -61,11 +63,25 @@ LIBLO_BROKEN=		fails to build with liblo, see https://github.com/DISTRHO/Cardina
 LTO_MAKE_ARGS=		WITH_LTO=true
 LTO_BROKEN=		Fails to build with LTO because it is gcc-centered
 
-.include <bsd.port.options.mk>
+LDFLAGS+=		-Wl,--allow-multiple-definition # for roundevenf fix below: multipl binaries are built with multiple modules, so we add roundevenf and alow multiple definitions of it
 
-# workaround for ld: error: undefined symbol: roundevenf
-.if ${OPSYS} == FreeBSD
-USES+=	llvm:max=15
-.endif
+post-patch:
+	# inject definition of missing function roundevenf, see https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=298503
+	@cd ${WRKSRC} && \
+		for f in \
+			plugins/ZZC/src/FN.cpp \
+			plugins/Fundamental/src/LFO.cpp \
+			plugins/Biset/src/Igc/Igc.cpp \
+			plugins/ML_modules/src/Quant.cpp \
+			plugins/HetrickCV/src/Bitshift.cpp \
+			plugins/Venom/src/XM_OP.cpp \
+			plugins/Venom/src/PolyOffset.cpp \
+			plugins/MindMeldModular/src/EqMaster/EqMaster.cpp \
+			plugins/AnimatedCircuits/src/Folding/Folding.cpp \
+			plugins/AnimatedCircuits/src/LFold/LFold.cpp \
+			plugins/dBiz/src/Bench.cpp \
+		; do \
+			cat ${FILESDIR}/roundevenf-definition.c $$f > $$f.tmp && mv $$f.tmp $$f; \
+		done
 
 .include <bsd.port.mk>

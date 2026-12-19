@@ -1,5 +1,5 @@
 PORTNAME=	commonmarker
-PORTVERSION=	0.23.11
+PORTVERSION=	0.23.12
 CATEGORIES=	textproc rubygems
 MASTER_SITES=	RG
 PKGNAMESUFFIX=	0
@@ -11,7 +11,9 @@ WWW=		https://github.com/gjtorikian/commonmarker
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
-USES=		gem
+USES=		cpe gem
+
+CPE_VENDOR=	gjtorikian
 
 PLIST_FILES=	bin/commonmarker
 

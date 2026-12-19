@@ -1,13 +1,13 @@
 PORTNAME=	sulis
 DISTVERSION=	1.0.0
-PORTREVISION=	7
+PORTREVISION=	19
 CATEGORIES=	games
 
 PATCH_SITES=	https://github.com/${GH_ACCOUNT}/${GH_PROJECT}/commit/
 PATCHFILES=	af773b9f09753ea8614ac82dd8033c870a5a779c.patch:-p1 \
 		fda9fbe830c0db6fbba153f3c2de34ccebf4630f.patch:-p1
 
-MAINTAINER=	alster@vinterdalen.se
+MAINTAINER=	alven@FreeBSD.org
 COMMENT=	Turn based tactical RPG with several campaigns, written in Rust
 WWW=		https://www.sulisgame.com/ \
 		https://github.com/Grokmoo/sulis/
@@ -24,6 +24,9 @@ USES=		cargo dos2unix
 DOS2UNIX_REGEX=	.*\.(rs|toml|yml)
 USE_GITHUB=	yes
 GH_ACCOUNT=	Grokmoo
+
+DEPRECATED=	build fails with rust 1.100.1, no more development upstream 
+EXPIRATION_DATE=2027-03-31
 
 CARGO_BUILD_ARGS=	--workspace	# to also build the editor
 CARGO_INSTALL=		no

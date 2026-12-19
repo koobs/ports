@@ -1,5 +1,5 @@
 PORTNAME=	qemu
-DISTVERSION=	10.0.2
+DISTVERSION=	11.1.4
 CATEGORIES=	emulators
 MASTER_SITES=	https://download.qemu.org/
 DIST_SUBDIR=	qemu/${PORTVERSION}
@@ -8,14 +8,21 @@ MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	QEMU CPU Emulator ${${FLAVOR}_COMMENT}
 WWW=		https://www.qemu.org/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only LGPL-3.0-only
+LICENSE_COMB=	multi
+LICENSE_FILE_GPL-2.0-only=	${WRKSRC}/COPYING
+LICENSE_FILE_LGPL-3.0-only=	${WRKSRC}/roms/seabios/COPYING.LESSER
 
 .if ${FLAVOR:U} != tools && ${FLAVOR:U} != guestagent
 ONLY_FOR_ARCHS=	aarch64 amd64 powerpc64 powerpc64le
 # We need to check if it build with other ARCHS
 .endif
 
-BUILD_DEPENDS=	bash:shells/bash
+BUILD_DEPENDS=	bash:shells/bash \
+		bison:devel/bison \
+		${PYTHON_PKGNAMEPREFIX}qemu.qmp>=0.0.5:emulators/py-qemu.qmp@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}wheel>=0:devel/py-wheel@${PY_FLAVOR} \
+		${PY_SETUPTOOLS}
 .if ${FLAVOR:U} != guestagent
 LIB_DEPENDS+=	libzstd.so:archivers/zstd
 .endif
@@ -51,7 +58,7 @@ guestagent_PLIST=		${.CURDIR}/pkg-plist-ga
 guestagent_CONFLICTS_INSTALL=	qemu qemu-devel qemu-nox11 qemu-tools qemu-utils qemu6* \
 				qemu7* qemu-guest-agent
 
-USES=		cpe gmake gnome ninja perl5 pkgconfig python:build shebangfix tar:xz
+USES=		cpe gmake gnome ninja perl5 pkgconfig python shebangfix tar:xz
 SHEBANG_FILES=	scripts/xml-preprocess.py
 USE_GNOME=	glib20
 USE_PERL5=	build
@@ -95,13 +102,13 @@ CONFIGURE_ARGS+=	--disable-attr \
 			--disable-curses \
 			--disable-fdt \
 			--disable-gcrypt \
-			--disable-glusterfs \
 			--disable-libnfs \
 			--disable-libusb \
 			--disable-lzo \
 			--disable-netmap \
 			--disable-nettle \
 			--disable-numa \
+			--disable-plugins \
 			--disable-rbd \
 			--disable-rdma \
 			--disable-seccomp \
@@ -112,7 +119,6 @@ CONFIGURE_ARGS+=	--disable-attr \
 			--disable-tpm \
 			--disable-user \
 			--disable-vhost-net \
-			--disable-virtfs \
 			--disable-vnc
 .endif
 .if ${FLAVOR:U} == tools
@@ -275,6 +281,7 @@ post-install:
 
 post-install-DOCS-on:
 	@(cd ${WRKSRC} && ${COPYTREE_SHARE} docs ${STAGEDIR}${DOCSDIR}/)
+	@${RMDIR} ${STAGEDIR}${DOCSDIR}/_sources
 .endif
 
 .include <bsd.port.mk>

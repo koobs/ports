@@ -1,9 +1,8 @@
 PORTNAME=	golly
-DISTVERSION=	4.3
-PORTREVISION=	2
+DISTVERSION=	5.1
 DISTVERSIONSUFFIX=	-src
 CATEGORIES=	games
-MASTER_SITES=	SF/${PORTNAME}/${PORTNAME}/${PORTNAME}-${PORTVERSION}
+MASTER_SITES=	SF/${PORTNAME}/${PORTNAME}/${PORTNAME}-${DISTVERSION}
 
 MAINTAINER=	eduardo@FreeBSD.org
 COMMENT=	Conway's Game of Life and other cellular automata
@@ -38,7 +37,6 @@ PORTDATA=	Help Patterns Rules Scripts
 pre-build:
 	@${REINPLACE_CMD} -e 's|%%DATADIR%%|${DATADIR}|g' \
 		${WRKSRC}/wxmain.cpp ${WRKSRC}/wxhelp.cpp
-	@${RMDIR} ${WRKSRC}/../Scripts/Python/glife/__pycache__
 
 # There is no install target at makefile-gtk
 do-install:

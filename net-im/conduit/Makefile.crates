@@ -161,7 +161,7 @@ CARGO_CRATES=	addr2line-0.24.2 \
 		konst_kernel-0.3.9 \
 		lazy_static-1.5.0 \
 		lazycell-1.3.0 \
-		libc-0.2.174 \
+		libc-0.2.186 \
 		libloading-0.8.8 \
 		libredox-0.1.3 \
 		libsqlite3-sys-0.33.0 \
@@ -424,4 +424,4 @@ CARGO_CRATES=	addr2line-0.24.2 \
 		zstd-sys-2.0.10+zstd.1.5.6 \
 		zune-core-0.4.12 \
 		zune-jpeg-0.4.11 \
-		ruma,ruma-appservice-api,ruma-client-api,ruma-common,ruma-events,ruma-federation-api,ruma-identifiers-validation,ruma-macros,ruma-push-gateway-api,ruma-signatures,ruma-state-res@git+https://github.com/ruma/ruma.git\#a0e8064064dbdc6c935394c72c6f43d7bd89b92d
+		ruma,ruma-appservice-api,ruma-client-api,ruma-common,ruma-events,ruma-federation-api,ruma-identifiers-validation,ruma-macros,ruma-push-gateway-api,ruma-signatures,ruma-state-res@git+https://github.com/ruma/ruma.git\#d879f7df16ba9928a73649f8149dabeee939691e

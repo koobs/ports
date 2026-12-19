@@ -1,5 +1,5 @@
 PORTNAME=	nano
-DISTVERSION=	8.4
+DISTVERSION=	9.3
 CATEGORIES=	editors
 MASTER_SITES=	https://www.nano-editor.org/dist/v${DISTVERSION:R:R}/ GNU
 
@@ -10,10 +10,10 @@ WWW=		https://www.nano-editor.org/
 LICENSE=	GPLv3
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		charsetfix ncurses pkgconfig tar:xz
+USES=		charsetfix cpe ncurses pkgconfig tar:xz
 GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=	${PREFIX}/share
-CONFIGURE_ARGS=	--docdir=${DOCSDIR} --enable-utf8 --mandir=${PREFIX}/share
+CONFIGURE_ARGS=	--docdir=${DOCSDIR} --enable-utf8
 MAKE_ARGS+=	install_htmlmanDATA=install-htmlmanDATA
 PORTSCOUT=	limitw:1,even
 INFO=		nano
@@ -21,6 +21,8 @@ OPTIONS_DEFINE=	DOCS EXAMPLES NLS
 OPTIONS_SUB=	yes
 NLS_USES=		gettext localbase
 NLS_CONFIGURE_ENABLE=	nls
+
+CPE_VENDOR=	gnu
 
 post-patch:
 	@${REINPLACE_CMD} -e 's/^groff.*/false/' ${WRKSRC}/configure

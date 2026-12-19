@@ -1,8 +1,9 @@
 PORTNAME=	libretro-nestopia
-DISTVERSION=	0.20250424
+DISTVERSION=	0.20260228
+PORTREVISION=	1
 CATEGORIES=	games
 
-MAINTAINER=	tilde@ultros.pro
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	NEStopia emulator for libretro
 WWW=		https://github.com/libretro/nestopia
 
@@ -12,7 +13,7 @@ USES=		compiler:c++11-lib gmake
 USE_GITHUB=	yes
 GH_ACCOUNT=	libretro
 GH_PROJECT=	nestopia
-GH_TAGNAME=	d2eefab298b0b9152d2934d6f0227b6803c877b3
+GH_TAGNAME=	c0ae3bcbe78a1a21a20384b96b70774cc165d2c2
 USE_LDCONFIG=	yes
 
 BUILD_WRKSRC=	${WRKSRC}/libretro

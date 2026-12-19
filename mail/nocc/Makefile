@@ -1,5 +1,6 @@
 PORTNAME=	nocc
 PORTVERSION=	1.9.13
+PORTREVISION=	1
 CATEGORIES=	mail www
 MASTER_SITES=	SF/${PORTNAME}/NOCC/${PORTVERSION}
 
@@ -14,6 +15,7 @@ USES=		cpe php:web
 OPTIONS_DEFINE=	DOCS
 
 USE_PHP=	ctype iconv imap mbstring session
+IGNORE_WITH_PHP=	86
 
 SUB_FILES=	pkg-message
 NO_ARCH=	yes

@@ -4,7 +4,7 @@ CATEGORIES=	devel plan9
 DIST_SUBDIR=	plan9port
 EXTRACT_ONLY=	${DISTNAME}${EXTRACT_SUFX}
 
-MAINTAINER=	tiago.gasiba@gmail.com
+MAINTAINER=	tiga@FreeBSD.org
 COMMENT=	Plan 9 from User Space
 WWW=		https://9fans.github.io/plan9port/
 
@@ -15,9 +15,11 @@ BUILD_DEPENDS=	as:devel/binutils
 LIB_DEPENDS=	libfontconfig.so:x11-fonts/fontconfig \
 		libfreetype.so:print/freetype2
 
-USES=		compiler:c11 localbase:ldflags perl5 shebangfix xorg
+USES=		compiler:c11 cpe localbase:ldflags perl5 shebangfix xorg
 USE_PERL5=	build
 USE_XORG=	x11 xext xt
+
+CPE_VENDOR=	9fans
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	9fans

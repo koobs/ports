@@ -1,3 +1,3 @@
-TIMESTAMP = 1749561365
-SHA256 (postfix/postfix-3.11-20250606.tar.gz) = 26b583b10df8cebaa36cdba61a3ce703b4c80877915cadf786d6454cd5adcb4b
-SIZE (postfix/postfix-3.11-20250606.tar.gz) = 5068951
+TIMESTAMP = 1795415709
+SHA256 (postfix/postfix-3.12-20261117.tar.gz) = 5a825858f29bed00d23fabd032b45b5e118b15854a3a79547096b9567633abc9
+SIZE (postfix/postfix-3.12-20261117.tar.gz) = 5507008

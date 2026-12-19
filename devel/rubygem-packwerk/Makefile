@@ -1,5 +1,5 @@
 PORTNAME=	packwerk
-PORTVERSION=	3.2.3
+PORTVERSION=	3.4.0
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
@@ -12,13 +12,13 @@ LICENSE_FILE=	${WRKSRC}/LICENSE.md
 
 RUN_DEPENDS=	rubygem-activesupport71>=6.0:devel/rubygem-activesupport71 \
 		rubygem-ast>=0:devel/rubygem-ast \
-		rubygem-better_html>=0:devel/rubygem-better_html \
+		rubygem-benchmark>=0:benchmarks/rubygem-benchmark \
 		rubygem-bundler>=0:sysutils/rubygem-bundler \
 		rubygem-constant_resolver>=0.3:devel/rubygem-constant_resolver \
+		rubygem-herb>=0.11:devel/rubygem-herb \
 		rubygem-parallel>=0:sysutils/rubygem-parallel \
 		rubygem-parser>=0:devel/rubygem-parser \
-		rubygem-prism>=0.25.0:textproc/rubygem-prism \
-		rubygem-sorbet-runtime>=0.5.9914:devel/rubygem-sorbet-runtime \
+		rubygem-prism>=1.4.0:textproc/rubygem-prism \
 		rubygem-zeitwerk>=2.6.1:devel/rubygem-zeitwerk
 
 USES=		gem

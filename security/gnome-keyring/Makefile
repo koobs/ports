@@ -1,5 +1,6 @@
 PORTNAME=	gnome-keyring
 PORTVERSION=	48.0
+PORTREVISION=	2
 CATEGORIES=	security gnome
 MASTER_SITES=	GNOME
 DIST_SUBDIR=	gnome
@@ -31,5 +32,10 @@ MESON_ARGS=	-Dssh-agent=true \
 GLIB_SCHEMAS=	org.gnome.crypto.cache.gschema.xml
 
 SUB_FILES=	pkg-message
+
+.if !exists(/usr/bin/ssh)
+BUILD_DEPENDS+=	${LOCALBASE}/bin/ssh:security/openssh-portable
+RUN_DEPENDS+=	${LOCALBASE}/bin/ssh:security/openssh-portable
+.endif
 
 .include <bsd.port.mk>

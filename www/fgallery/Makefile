@@ -1,13 +1,13 @@
 PORTNAME=	fgallery
 PORTVERSION=	1.9.1
-PORTREVISION=	6
+PORTREVISION=	7
 CATEGORIES=	www graphics
 
 MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Modern, static javascript photo gallery generator
 WWW=		https://www.thregr.org/~wavexx/software/fgallery/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 LICENSE_FILE=	${WRKSRC}/COPYING.txt
 
 LIB_DEPENDS=	liblcms2.so:graphics/lcms2

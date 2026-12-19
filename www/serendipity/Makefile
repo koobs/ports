@@ -1,9 +1,9 @@
 PORTNAME=	serendipity
-PORTVERSION=	2.5.0
+PORTVERSION=	2.6.1
 PORTREVISION=	1
 CATEGORIES=	www
 
-MAINTAINER=	joneum@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	PHP based weblog software
 WWW=		https://www.s9y.org/
 

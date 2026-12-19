@@ -1,26 +1,42 @@
-PORTNAME=	mod_wsgi
+PORTNAME=	mod_wsgi4
 DISTVERSION=	4.9.4
+PORTREVISION=	1
 CATEGORIES=	www python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${APACHE_PKGNAMEPREFIX}${PYTHON_PKGNAMEPREFIX}
+DISTNAME=	mod_wsgi-${DISTVERSION}
 
-MAINTAINER=	douglas@douglasthrift.net
-COMMENT=	Python WSGI adapter module for Apache
+MAINTAINER=	adrian@freebsd.org
+COMMENT=	Python WSGI 4.9.x adapter module for Apache
 WWW=		https://www.modwsgi.org/
 
 LICENSE=	APACHE20
 
-USES=		apache cpe gettext python
+DEPRECATED=	Uses expired lang/python27
+EXPIRATION_DATE=	2026-11-01
+
+USES=		apache autoreconf cpe python:2.7
 USE_PYTHON=	flavors
+
+.if !defined(WITH_CLUSTER_ALLOW_TECHNICAL_DEBTS)
+IGNORE=		python 2.7 is EOL; set WITH_CLUSTER_ALLOW_TECHNICAL_DEBTS=yes in make.conf to build it
+.endif
 
 CPE_VENDOR=	modwsgi
 
-GNU_CONFIGURE=	yes
-CONFIGURE_ARGS+=--with-apxs="${APXS}" --with-python="${PYTHON_CMD}"
+GNU_CONFIGURE=		yes
+CONFIGURE_ARGS+=	--with-apxs="${APXS}" \
+			--with-python="${PYTHON_CMD}"
 
-SUB_FILES=	pkg-message ${APMOD_FILE}
-APMOD_FILE=	270_${PORTNAME}.conf.sample
+CONFLICTS_INSTALL=	mod_wsgi
+
+MOD_NAME=	mod_wsgi
+AP_MOD_NAME=	mod_wsgi.so
+
+SUB_FILES=	${APMOD_FILE}
+APMOD_FILE=	270_${MOD_NAME}.conf.sample
 PLIST_SUB+=	APMOD_FILE=${APMOD_FILE}
+PLIST_SUB+=	APMODNAME_FILE=${AP_MOD_NAME}
 
 pre-everything::
 	@${ECHO_MSG} "======================= ATTENTION! ======================"
@@ -33,6 +49,6 @@ pre-everything::
 post-install:
 	@${MKDIR} ${STAGEDIR}${PREFIX}/${APACHEETCDIR}/modules.d
 	${INSTALL_DATA} ${WRKDIR}/${APMOD_FILE} ${STAGEDIR}${PREFIX}/${APACHEETCDIR}/modules.d
-	${STRIP_CMD} ${STAGEDIR}${PREFIX}/${APACHEMODDIR}/${PORTNAME}.so
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/${APACHEMODDIR}/${MOD_NAME}.so
 
 .include <bsd.port.mk>

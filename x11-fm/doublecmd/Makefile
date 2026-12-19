@@ -1,14 +1,8 @@
 PORTNAME=	doublecmd
-PORTVERSION=	1.1.24
+PORTVERSION=	1.2.12
 DISTVERSIONPREFIX=	v
-PORTREVISION=	1
 CATEGORIES=	x11-fm
 PKGNAMESUFFIX=	${LAZARUS_PKGNAMESUFFIX}
-
-PATCH_SITES+=	https://github.com/doublecmd/doublecmd/commit/
-PATCHFILES+=	11f8742da2464570b588865fffe6090107a7f543.patch:-p1
-PATCHFILES+=	e38813f8d5a1c0ea9696a9b8c4f5580b17681627.patch:-p1
-PATCHFILES+=	68d1c6e4e1dc0dd16755ee6209bf21bdf95c7690.patch:-p1
 
 MAINTAINER=	fluffy@FreeBSD.org
 COMMENT=	Total Commander like file manager for the X Window System
@@ -16,7 +10,7 @@ WWW=		https://doublecmd.sourceforge.io
 
 LICENSE=	GPLv2
 
-ONLY_FOR_ARCHS=	i386 amd64
+ONLY_FOR_ARCHS=	aarch64 i386 amd64 powerpc64 powerpc64le
 
 gtk2_CONFLICTS_INSTALL=	${PORTNAME}-qt5 ${PORTNAME}-qt6
 qt5_CONFLICTS_INSTALL=	${PORTNAME}-gtk2 ${PORTNAME}-qt6
@@ -29,23 +23,25 @@ GH_PROJECT=	doublecmd.github.io:help
 GH_TAGNAME=	${DISTVERSIONPREFIX}${DCHELP}:help
 USE_GNOME=	cairo glib20
 USE_XORG=	x11
+USE_BINUTILS=	yes
 
-DCHELP=		1.1.24
+DCHELP=		1.2.8
 
 LAZARUS_PROJECT_FILES=	components/chsdet/chsdet.lpk \
+			components/doublecmd/doublecmd_common.lpk \
 			components/multithreadprocs/multithreadprocslaz.lpk \
 			components/kascrypt/kascrypt.lpk \
-			components/doublecmd/doublecmd_common.lpk \
+			components/gifview/gifview.lpk \
 			components/Image32/Image32.lpk \
 			components/KASToolBar/kascomp.lpk \
-			components/viewer/viewerpackage.lpk \
-			components/gifanim/pkg_gifanim.lpk \
 			components/synunihighlighter/synuni.lpk \
+			components/viewer/viewerpackage.lpk \
 			components/virtualterminal/virtualterminal.lpk
 LAZBUILD_ARGS=		--pcp=${WRKSRC}/tmppcp -d
 LAZARUS_NO_FLAVORS=	gtk3
 
-MAKE_ENV+=	LDVER=ld.bfd # for DragonFly
+#MAKE_ENV+=	LDVER=ld.bfd # for DragonFly
+#MAKE_ENV+=	CPU_TARGET=x86_64
 
 PLIST=		${WRKDIR}/pkg-plist
 PORTDOCS=	*
@@ -53,7 +49,7 @@ PORTDOCS=	*
 OPTIONS_DEFINE=		DEBUG DOCS
 OPTIONS_DEFAULT=	DSX_LOCATE WCX_BASE64 WCX_CPIO WCX_DEB WCX_RPM WCX_UNRAR \
 			WCX_ZIP WDX_AUDIOINFO WDX_DEB WDX_RPM WDX_SCRIPTS \
-			WDX_TEXTLINE WFX_FTP WFX_SAMBA
+			WDX_TEXTLINE WFX_SAMBA
 
 OPTIONS_GROUP=		DSX WCX WDX WFX WLX
 OPTIONS_GROUP_DSX=	DSX_LOCATE
@@ -159,7 +155,7 @@ LAZARUS_PROJECT_FILES+=	plugins/wfx/samba/src/samba.lpi
 .endif
 
 .if ${PORT_OPTIONS:MWLX_MPLAYER}
-LAZARUS_PROJECT_FILES+=	plugins/wlx/WlxMplayer/src/wlxMplayer.lpi
+LAZARUS_PROJECT_FILES+=	plugins/wlx/wlxmplayer/src/wlxmplayer.lpi
 .endif
 
 .if ${PORT_OPTIONS:MDSX_LOCATE}
@@ -176,7 +172,7 @@ post-patch:
 	@${REINPLACE_CMD} -e 's|%%DOCSDIR%%|${DOCSDIR}|g' -e 's|%%DATADIR%%|${DATADIR}|g' \
 		${WRKSRC}/src/uGlobsPaths.pas
 	@${REINPLACE_CMD} -e 's|%%LOCALBASE%%|${LOCALBASE}|g' \
-		${WRKSRC}/plugins/wlx/WlxMplayer/src/wlxMplayer.lpr
+		${WRKSRC}/plugins/wlx/wlxmplayer/src/wlxMplayer.lpr
 	@${REINPLACE_CMD} -e 's| Default="True"||g' \
 		-e 's|Name="NoDebug Full Optimizations"|Name="NoDebug Full Optimizations" Default="True"|g' \
 			${WRKSRC}/src/${PORTNAME}.lpi
@@ -332,7 +328,7 @@ do-install:
 
 .if ${PORT_OPTIONS:MWLX_MPLAYER}
 	@${MKDIR} ${STAGEDIR}${DATADIR}/plugins/wlx/wlxmplayer/
-	${INSTALL_LIB} ${WRKSRC}/plugins/wlx/WlxMplayer/lib/wlxmplayer.wlx ${STAGEDIR}${DATADIR}/plugins/wlx/wlxmplayer/
+	${INSTALL_LIB} ${WRKSRC}/plugins/wlx/WlxMplayer/wlxmplayer.wlx ${STAGEDIR}${DATADIR}/plugins/wlx/wlxmplayer/
 .endif
 
 .if ${PORT_OPTIONS:MDSX_LOCATE}

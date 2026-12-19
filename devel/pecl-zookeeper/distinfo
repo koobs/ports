@@ -1,3 +1,3 @@
-TIMESTAMP = 1736671191
-SHA256 (PECL/zookeeper-1.2.2.tgz) = 8e2b21e4a8e4b8776245be291efdf34c7d785c30f5c63f49c12766a33fee1e6a
-SIZE (PECL/zookeeper-1.2.2.tgz) = 30592
+TIMESTAMP = 1793587216
+SHA256 (PECL/zookeeper-1.3.1.tgz) = 3ffd48fd0e179ae02cf100129c933ae4ecfac6b6be9af8c2dfd86331151a3bcf
+SIZE (PECL/zookeeper-1.3.1.tgz) = 31118

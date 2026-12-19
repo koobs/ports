@@ -1,8 +1,10 @@
 PORTNAME=	filepizza
-DISTVERSION=	2.0.20250701
+DISTVERSION=	2.0.20261130
 CATEGORIES=	www
-MASTER_SITES=	LOCAL/dtxdf/${PORTNAME}/
-DISTFILES=	${PORTNAME}-${GITID}${EXTRACT_SUFX}
+MASTER_SITES=	LOCAL/dtxdf/${PORTNAME}/:assets
+# For instructions on how to create assets:
+#   https://github.com/DtxdF/port-assets-makejails/tree/main/filepizza
+DISTFILES=	${PORTNAME}-${GITID}${EXTRACT_SUFX}:assets
 
 MAINTAINER=	dtxdf@FreeBSD.org
 COMMENT=	Peer-to-peer file transfers in your browser
@@ -24,7 +26,7 @@ WRKSRC=		${WRKDIR}/${PORTNAME}-files
 
 PLIST_SUB=	HOMEDIR=${FILEPIZZA_HOMEDIR}
 
-GITID=	4db3b94b68f0a7517842a54e590ab72e23293ebc
+GITID=		714aa8f22131896aaccc81d0e506d6a6e653b217
 
 FILEPIZZA_HOMEDIR=	${WWWDIR}
 FILEPIZZA_USER=		www

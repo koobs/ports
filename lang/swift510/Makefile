@@ -1,6 +1,6 @@
 PORTNAME=	swift510
 DISTVERSION=	5.10.1
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	lang
 DIST_SUBDIR=	${PORTNAME}
 
@@ -18,10 +18,12 @@ LIB_DEPENDS=	libcurl.so:ftp/curl \
 		libxml2.so:textproc/libxml2 \
 		libzstd.so:archivers/zstd
 
-USES=		libedit ninja:build perl5 pkgconfig python:3.6+ \
+USES=		cpe libedit ninja:build perl5 pkgconfig python:3.6+ \
 		shebangfix sqlite:3
 USE_GITHUB=	nodefault
 # The common tag which applies to most repos.
+CPE_VENDOR=	apple
+CPE_PRODUCT=	swift
 tag=		swift-${DISTVERSION}-RELEASE
 GH_TUPLE=\
 	swiftlang:indexstore-db:${tag}:indexstore_db/indexstore-db \
@@ -80,12 +82,6 @@ WRKSRC=		${WRKDIR}/swift-project
 PLIST_SUB=	SWIFT_ARCH=${swift_arch} \
 		SWIFT_TARGET_TRIPLE=${swift_arch}-unknown-freebsd${OSREL}
 
-.include <bsd.port.pre.mk>
-
-.if ${OSVERSION} >= 1304500 && ${OSVERSION} <= 1305502
-BROKEN=		Unbuildable due to a problem with libc++. See <https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=286342>
-.endif
-
 pre-patch:
 	@${MKDIR} ${WRKSRC}/llbuild/lib/LLBSQLite3
 
@@ -95,7 +91,9 @@ post-patch:
 do-build:
 	@${MKDIR} ${early_stage_dir}
 	${SETENV} \
-		CCACHE_WRAPPER_PATH=${CCACHE_WRAPPER_PATH} \
+		CCACHE_ENABLED=${CCACHE_ENABLED} \
+		CCACHE_BIN=${CCACHE_BIN} \
+		CCACHE_DIR=${CCACHE_DIR} \
 		MAKE_JOBS_NUMBER=${MAKE_JOBS_NUMBER} \
 		${SH} -x ${FILESDIR}/start-build.sh ${WRKSRC} ${early_stage_dir} \
 			${swift_install_prefix} ${WRKDIR}/clang-module-cache
@@ -107,7 +105,6 @@ do-install:
 	${COPYTREE_BIN} .${swift_install_prefix}/bin ${STAGEDIR} ; \
 	for subdir in include lib local share; do \
 		${COPYTREE_SHARE} .${swift_install_prefix}/$${subdir} ${STAGEDIR} ; \
-	done ; \
-	${RM} ${STAGEDIR}/var/run/libuuid/*
+	done
 
-.include <bsd.port.post.mk>
+.include <bsd.port.mk>

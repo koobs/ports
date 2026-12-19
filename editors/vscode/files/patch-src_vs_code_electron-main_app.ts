@@ -1,6 +1,6 @@
---- src/vs/code/electron-main/app.ts.orig	2025-06-23 07:50:00 UTC
+--- src/vs/code/electron-main/app.ts.orig	2026-12-09 05:19:55 UTC
 +++ src/vs/code/electron-main/app.ts
-@@ -990,6 +990,7 @@ export class CodeApplication extends Disposable {
+@@ -1241,6 +1241,7 @@ export class CodeApplication extends Disposable {
  				break;
  
  			case 'linux':

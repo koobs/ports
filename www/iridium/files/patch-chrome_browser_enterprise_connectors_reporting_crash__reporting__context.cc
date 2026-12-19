@@ -1,6 +1,6 @@
---- chrome/browser/enterprise/connectors/reporting/crash_reporting_context.cc.orig	2025-06-19 07:37:57 UTC
+--- chrome/browser/enterprise/connectors/reporting/crash_reporting_context.cc.orig	2026-06-10 12:51:34 UTC
 +++ chrome/browser/enterprise/connectors/reporting/crash_reporting_context.cc
-@@ -24,7 +24,7 @@
+@@ -30,7 +30,7 @@
  
  namespace enterprise_connectors {
  

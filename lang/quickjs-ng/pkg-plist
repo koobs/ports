@@ -1,8 +1,8 @@
 bin/qjs
 bin/qjsc
 include/quickjs.h
-lib/cmake/quickjs/qjsConfig-%%CMAKE_BUILD_TYPE%%.cmake
-lib/cmake/quickjs/qjsConfig.cmake
+lib/cmake/qjs/qjsConfig-%%CMAKE_BUILD_TYPE%%.cmake
+lib/cmake/qjs/qjsConfig.cmake
 lib/libqjs.so
 lib/libqjs.so.0
 lib/libqjs.so.%%PORTVERSION%%
@@ -16,3 +16,5 @@ lib/libqjs.so.%%PORTVERSION%%
 %%PORTDOCS%%%%DOCSDIR%%/examples/point.c
 %%PORTDOCS%%%%DOCSDIR%%/examples/test_fib.js
 %%PORTDOCS%%%%DOCSDIR%%/examples/test_point.js
+share/man/man1/qjs.1.gz
+share/man/man1/qjsc.1.gz

@@ -1,18 +1,18 @@
 PORTNAME=	festalon
 PORTVERSION=	0.5.5
-PORTREVISION=	15
+PORTREVISION=	17
 CATEGORIES=	audio
 MASTER_SITES=	http://projects.raphnet.net/festalon/ \
 		LOCAL/ehaupt
 
 MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Command line player for .nsf and .hes audio files
-WWW=		http://projects.raphnet.net/ #festalon
+WWW=		http://projects.raphnet.net/\#festalon
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-ONLY_FOR_ARCHS=	amd64 powerpc powerpc64 powerpc64le
+ONLY_FOR_ARCHS=	amd64 i386 powerpc powerpc64 powerpc64le
 
 LIB_DEPENDS=	libsamplerate.so:audio/libsamplerate
 

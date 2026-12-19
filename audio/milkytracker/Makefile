@@ -1,15 +1,17 @@
 PORTNAME=	milkytracker
-PORTVERSION=	1.05.01
+PORTVERSION=	1.06
 DISTVERSIONPREFIX=	v
+PORTREVISION=	1
 CATEGORIES=	audio
 
 MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Music creation tool inspired by Fast Tracker 2
-WWW=		https://milkytracker.titandemo.org/
+WWW=		https://milkytracker.titandemo.org/ \
+		https://github.com/milkytracker/MilkyTracker
 
-LICENSE=	BSD3CLAUSE GPLv3+
+LICENSE=	BSD-3-Clause GPL-3.0-or-later
 LICENSE_COMB=	multi
-LICENSE_FILE_GPLv3+ =	${WRKSRC}/COPYING
+LICENSE_FILE_GPL-3.0-or-later=	${WRKSRC}/COPYING
 
 LIB_DEPENDS=	libjack.so:audio/jack \
 		liblhasa.so:archivers/lhasa \
@@ -22,6 +24,8 @@ GH_PROJECT=	MilkyTracker
 USE_SDL=	sdl2
 
 ICONS=		carton.ico carton.png
+
+CXXFLAGS+=	-Wno-c++11-narrowing
 
 # ci pipeline creates transient tags
 PORTSCOUT=	ignore:1

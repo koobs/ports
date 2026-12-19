@@ -7,6 +7,7 @@ include/KF6/KCoreAddons/KBackup
 include/KF6/KCoreAddons/KCompositeJob
 include/KF6/KCoreAddons/KCoreAddons
 include/KF6/KCoreAddons/KDirWatch
+include/KF6/KCoreAddons/KFileDescriptor
 include/KF6/KCoreAddons/KFileSystemType
 include/KF6/KCoreAddons/KFileUtils
 include/KF6/KCoreAddons/KFormat
@@ -19,6 +20,7 @@ include/KF6/KCoreAddons/KLibexec
 include/KF6/KCoreAddons/KListOpenFilesJob
 include/KF6/KCoreAddons/KMacroExpander
 include/KF6/KCoreAddons/KMemoryInfo
+include/KF6/KCoreAddons/KNarrow
 include/KF6/KCoreAddons/KNetworkMounts
 include/KF6/KCoreAddons/KOSRelease
 include/KF6/KCoreAddons/KPluginFactory
@@ -27,6 +29,7 @@ include/KF6/KCoreAddons/KProcess
 include/KF6/KCoreAddons/KProcessList
 include/KF6/KCoreAddons/KRandom
 include/KF6/KCoreAddons/KRuntimePlatform
+include/KF6/KCoreAddons/KSafeStringError
 include/KF6/KCoreAddons/KSandbox
 include/KF6/KCoreAddons/KSharedDataCache
 include/KF6/KCoreAddons/KShell
@@ -44,6 +47,7 @@ include/KF6/KCoreAddons/kcoreaddons.h
 include/KF6/KCoreAddons/kcoreaddons_export.h
 include/KF6/KCoreAddons/kcoreaddons_version.h
 include/KF6/KCoreAddons/kdirwatch.h
+include/KF6/KCoreAddons/kfiledescriptor.h
 include/KF6/KCoreAddons/kfilesystemtype.h
 include/KF6/KCoreAddons/kfileutils.h
 include/KF6/KCoreAddons/kformat.h
@@ -56,14 +60,16 @@ include/KF6/KCoreAddons/klibexec.h
 include/KF6/KCoreAddons/klistopenfilesjob.h
 include/KF6/KCoreAddons/kmacroexpander.h
 include/KF6/KCoreAddons/kmemoryinfo.h
+include/KF6/KCoreAddons/knarrow.h
 include/KF6/KCoreAddons/knetworkmounts.h
-include/KF6/KCoreAddons/kos%%CMAKE_BUILD_TYPE%%.h
+include/KF6/KCoreAddons/kosrelease.h
 include/KF6/KCoreAddons/kpluginfactory.h
 include/KF6/KCoreAddons/kpluginmetadata.h
 include/KF6/KCoreAddons/kprocess.h
 include/KF6/KCoreAddons/kprocesslist.h
 include/KF6/KCoreAddons/krandom.h
 include/KF6/KCoreAddons/kruntimeplatform.h
+include/KF6/KCoreAddons/ksafestringerror.h
 include/KF6/KCoreAddons/ksandbox.h
 include/KF6/KCoreAddons/kshareddatacache.h
 include/KF6/KCoreAddons/kshell.h
@@ -81,6 +87,7 @@ lib/cmake/KF6CoreAddons/KF6CoreAddonsTargets.cmake
 lib/libKF6CoreAddons.so
 lib/libKF6CoreAddons.so.6
 lib/libKF6CoreAddons.so.%%KDE_FRAMEWORKS_VERSION%%
+%%QT_LIBDIR%%/metatypes/qt6kf6coreaddons_metatypes.json
 %%QT_QMLDIR%%/org/kde/coreaddons/kcoreaddonsplugin.qmltypes
 %%QT_QMLDIR%%/org/kde/coreaddons/kde-qmlmodule.version
 %%QT_QMLDIR%%/org/kde/coreaddons/libkcoreaddonsplugin.so
@@ -88,6 +95,7 @@ lib/libKF6CoreAddons.so.%%KDE_FRAMEWORKS_VERSION%%
 libdata/pkgconfig/KF6CoreAddons.pc
 share/kf6/jsonschema/kpluginmetadata.schema.json
 share/locale/af/LC_MESSAGES/kcoreaddons6_qt.qm
+share/locale/am/LC_MESSAGES/kcoreaddons6_qt.qm
 share/locale/ar/LC_MESSAGES/kcoreaddons6_qt.qm
 share/locale/as/LC_MESSAGES/kcoreaddons6_qt.qm
 share/locale/ast/LC_MESSAGES/kcoreaddons6_qt.qm
@@ -153,6 +161,8 @@ share/locale/ml/LC_MESSAGES/kcoreaddons6_qt.qm
 share/locale/mr/LC_MESSAGES/kcoreaddons6_qt.qm
 share/locale/ms/LC_MESSAGES/kcoreaddons6_qt.qm
 share/locale/my/LC_MESSAGES/kcoreaddons6_qt.qm
+share/locale/nan_TW/LC_MESSAGES/kcoreaddons6_qt.qm
+share/locale/nan_TW@latin/LC_MESSAGES/kcoreaddons6_qt.qm
 share/locale/nb/LC_MESSAGES/kcoreaddons6_qt.qm
 share/locale/nds/LC_MESSAGES/kcoreaddons6_qt.qm
 share/locale/ne/LC_MESSAGES/kcoreaddons6_qt.qm

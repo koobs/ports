@@ -1,6 +1,6 @@
 PORTNAME=	grub2-efi
 PORTVERSION=	2.02
-PORTREVISION=	21
+PORTREVISION=	22
 CATEGORIES=	sysutils
 MASTER_SITES=	LOCAL/kevlo
 DISTNAME=	grub-${PORTVERSION}_7
@@ -19,6 +19,7 @@ BUILD_DEPENDS=	${LOCALBASE}/bin/flex:textproc/flex \
 
 ONLY_FOR_ARCHS=	amd64
 USES=		autoreconf:build bison cpe gettext gmake python tar:xz
+USE_CSTD=	gnu11
 
 WRKSRC=		${WRKDIR}/grub-${PORTVERSION}
 INSTALL_WRKSRC=	${WRKSRC}/grub-core

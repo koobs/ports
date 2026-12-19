@@ -1,7 +1,7 @@
 PORTNAME=	natscli
-PORTVERSION=	0.2.3
 DISTVERSIONPREFIX=	v
-PORTREVISION=	2
+DISTVERSION=	0.5.2
+PORTREVISION=	1
 CATEGORIES=	net
 
 MAINTAINER=	olgeni@FreeBSD.org
@@ -15,6 +15,7 @@ USES=		go:modules
 
 GO_MODULE=	github.com/nats-io/natscli
 GO_TARGET=	./nats
+GO_LDFLAGS=	-X main.version=${DISTVERSION}
 #GO_BUILDFLAGS=	-buildvcs=false
 
 PLIST_FILES=	bin/nats \

@@ -1,11 +1,10 @@
 PORTNAME=	clojure-mode.el
-PORTVERSION=	5.11.0
-PORTREVISION=	16
+PORTVERSION=	5.24.0
+DISTVERSIONPREFIX=	v
 PORTEPOCH=	1
 CATEGORIES=	lang elisp
-PKGNAMESUFFIX=	${EMACS_PKGNAMESUFFIX}
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	yudikur245@gmail.com
 COMMENT=	Emacs lisp module for the Clojure language
 WWW=		https://github.com/clojure-emacs/clojure-mode
 
@@ -15,6 +14,8 @@ USES=		emacs
 USE_GITHUB=	yes
 GH_ACCOUNT=	clojure-emacs
 GH_PROJECT=	clojure-mode
+
+CONFLICTS_INSTALL=	clojure-mode.el-emacs_*
 
 NO_ARCH=	yes
 NO_BUILD=	yes

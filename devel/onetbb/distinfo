@@ -1,3 +1,5 @@
-TIMESTAMP = 1751298824
-SHA256 (uxlfoundation-oneTBB-v2022.2.0_GH0.tar.gz) = f0f78001c8c8edb4bddc3d4c5ee7428d56ae313254158ad1eec49eced57f6a5b
-SIZE (uxlfoundation-oneTBB-v2022.2.0_GH0.tar.gz) = 4244148
+TIMESTAMP = 1793828832
+SHA256 (uxlfoundation-oneTBB-v2023.2.0_GH0.tar.gz) = 80cb62e62defeee67ea1885a6f72d97ac81404f8fde9cded62fb51524808a30c
+SIZE (uxlfoundation-oneTBB-v2023.2.0_GH0.tar.gz) = 8043540
+SHA256 (2deef980fcae7c141f11ba8fd6cefd262fcb01d0.patch) = 807070cf3767d66891304f4364da2e93c7f5b4b699ca9b8924b04fcd331b94f4
+SIZE (2deef980fcae7c141f11ba8fd6cefd262fcb01d0.patch) = 1266

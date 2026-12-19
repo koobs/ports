@@ -1,6 +1,5 @@
 PORTNAME=	chez-scheme
-PORTVERSION=	10.2.0
-PORTREVISION=	1
+PORTVERSION=	10.4.0
 DISTVERSIONPREFIX=	v
 CATEGORIES=	lang
 MASTER_SITES=	https://github.com/cisco/ChezScheme/releases/download/${DISTVERSIONPREFIX}${DISTVERSION}/
@@ -13,7 +12,8 @@ WWW=		https://cisco.github.io/ChezScheme
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-ONLY_FOR_ARCHS=	amd64 i386 aarch64 armv7 powerpc
+ONLY_FOR_ARCHS=	amd64 i386 aarch64 armv7 powerpc powerpc64 powerpc64le
+BROKEN_armv7=	No suitable machine type found in "./boot".
 
 LIB_DEPENDS=	libuuid.so:misc/libuuid \
 		libossp-uuid.so:misc/ossp-uuid
@@ -55,6 +55,12 @@ CHEZ_ARCH=	tarm64fb
 CHEZ_ARCH=	tarm32fb
 .elif (${ARCH} == "powerpc")
 CHEZ_ARCH=	tppc32fb
+.elif ${ARCH:Mpowerpc64*}
+# no native backend, build the portable bytecode variant
+# pb needs libffi for foreign procedures not used by the kernel itself
+CHEZ_ARCH=	tpb64${ARCH:S/powerpc64le/l/:S/powerpc64/b/}
+CONFIGURE_ARGS+=	--enable-libffi --pbarch
+LIB_DEPENDS+=	libffi.so:devel/libffi
 .endif
 
 .if defined(NCURSES_RPATH)

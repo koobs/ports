@@ -1,6 +1,6 @@
---- tools/grit/grit/node/base.py.orig	2025-06-19 07:37:57 UTC
+--- tools/grit/grit/node/base.py.orig	2026-11-17 21:17:00 UTC
 +++ tools/grit/grit/node/base.py
-@@ -497,7 +497,8 @@ class Node:
+@@ -511,7 +511,8 @@ class Node:
          value = defs
  
        elif name == 'is_linux':

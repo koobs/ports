@@ -1,13 +1,13 @@
 PORTNAME=	xdg-terminal-exec
 DISTVERSIONPREFIX=v
-DISTVERSION=	0.13.2
+DISTVERSION=	0.14.4
 CATEGORIES=	deskutils
 
 MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Command line interface to launch graphical terminal applications
 WWW=		https://gitlab.freedesktop.org/terminal-wg/specifications/-/merge_requests/3
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	ginstall:sysutils/coreutils
@@ -18,7 +18,6 @@ USES=		gmake
 USE_GITHUB=	yes
 GH_ACCOUNT=	Vladimir-csp
 
-MAKE_ARGS=	prefix=${STAGEDIR}${PREFIX}
 TEST_ENV=	HOME=${WRKDIR}
 TEST_TARGET=	test
 

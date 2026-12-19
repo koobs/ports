@@ -1,0 +1,21 @@
+-- Relax the setuptools requirement to match devel/py-setuptools in the ports tree
+-- and drop the SPDX license fields that older setuptools do not support.
+
+--- pyproject.toml.orig
++++ pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools>=77", "setuptools-scm"]
++requires = ["setuptools>=63.1.0", "setuptools-scm"]
+ build-backend = "setuptools.build_meta"
+ 
+ [project]
+@@ -13,8 +13,6 @@
+     "phonopy>=4.14.0,<4.15.0",
+     "phonors>=0.9.0",
+ ]
+-license = "BSD-3-Clause"
+-license-files = ["LICENSE"]
+ 
+ [project.urls]
+ Homepage = "https://phonopy.github.io/phono3py/"

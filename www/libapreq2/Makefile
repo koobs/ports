@@ -1,6 +1,6 @@
 PORTNAME=	libapreq2
 PORTVERSION=	2.17
-PORTREVISION=	0
+PORTREVISION=	1
 CATEGORIES=	www devel
 MASTER_SITES=	APACHE_HTTPD/libapreq
 
@@ -9,6 +9,9 @@ COMMENT=	Generic Apache2 Request Library
 WWW=		https://metacpan.org/dist/libapreq2
 
 LICENSE=	APACHE20
+
+DEPRECATED=	Project is retired by Apache HTTP Server project
+EXPIRATION_DATE=2026-12-31
 
 LIB_DEPENDS=	libapr-1.so:devel/apr1 \
 		libaprutil-1.so:devel/apr1 \

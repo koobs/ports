@@ -1,5 +1,6 @@
 PORTNAME=	haproxy
-DISTVERSION=	3.3-dev6
+DISTVERSION=	3.5-dev8
+PORTREVISION=	1
 CATEGORIES=	net www
 MASTER_SITES=	https://www.haproxy.org/download/${PORTVERSION:R}/src/devel/
 PKGNAMESUFFIX=	-devel
@@ -19,9 +20,9 @@ USE_RC_SUBR=	haproxy
 
 default_CONFLICTS_INSTALL=	haproxy-devel-lua
 lua_CONFLICTS_INSTALL=		haproxy-devel
-lua_PKGNAMESUFFIX=		devel-lua
+lua_PKGNAMESUFFIX=		-devel-lua
 
-CONFLICTS_INSTALL=	haproxy haproxy17 haproxy18 haproxy20 haproxy22 haproxy23 haproxy24 haproxy25 haproxy26
+CONFLICTS_INSTALL=	haproxy*
 
 ALL_TARGET=	all admin/halog/halog
 MAKE_ARGS=	TARGET=freebsd DEFINE=-DFREEBSD_PORTS USE_GETADDRINFO=1 \
@@ -72,6 +73,8 @@ OPTIONS_DEFAULT+=	LUA
 .if ${SSL_DEFAULT:M*base*}
 MAKE_ARGS+=	PCRE2DIR=/dummy
 CFLAGS+=	-idirafter${LOCALBASE}/include
+.elif ${SSL_DEFAULT:M*aws-lc*}
+MAKE_ARGS+=USE_OPENSSL_AWSLC=1
 .endif
 .endif
 
@@ -79,7 +82,7 @@ CFLAGS+=	-idirafter${LOCALBASE}/include
 #SPCRE2_CFLAGS=		-idirafter${LOCALBASE}/include
 #OPENSSL_CFLAGS=         -isystem${LOCALBASE}/include
 
-.if ${SSL_DEFAULT:Mlibressl*} || ${SSL_DEFAULT:M*quictls} || ${SSL_DEFAULT:M*aws-lc*}
+.if ${SSL_DEFAULT:Mlibressl*} || ${SSL_DEFAULT:M*quictls} || ${SSL_DEFAULT:M*aws-lc*} || (${SSL_DEFAULT:Mbase} && ${OSVERSION} >= 1500000)
 OPENSSL_MAKE_ARGS+=	USE_QUIC=1
 .else
 OPENSSL_MAKE_ARGS+=	USE_QUIC=1 USE_QUIC_OPENSSL_COMPAT=1

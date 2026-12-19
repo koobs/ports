@@ -1,5 +1,5 @@
-TIMESTAMP = 1743489333
-SHA256 (go/dns_coredns/coredns-v1.12.1/v1.12.1.mod) = ce863e161a6a15293957151d86b1475bacd4b2778263b8fd32683672c56fb19a
-SIZE (go/dns_coredns/coredns-v1.12.1/v1.12.1.mod) = 9409
-SHA256 (go/dns_coredns/coredns-v1.12.1/v1.12.1.zip) = c18af1c8b0b2ed1a87e04864bd95490bfeaec9dcb88b27e578caf40248f5339a
-SIZE (go/dns_coredns/coredns-v1.12.1/v1.12.1.zip) = 1052380
+TIMESTAMP = 1792567933
+SHA256 (go/dns_coredns/coredns-v1.15.0/v1.15.0.mod) = 067c6455891b8d0c05eede64c968d8bedec704ce1da6349186913bdb641c06f7
+SIZE (go/dns_coredns/coredns-v1.15.0/v1.15.0.mod) = 11493
+SHA256 (go/dns_coredns/coredns-v1.15.0/v1.15.0.zip) = 93b678a0c96186816c03f1867286098aa7b00eb05cfa469ca7eccfa6c78ec0ab
+SIZE (go/dns_coredns/coredns-v1.15.0/v1.15.0.zip) = 1620871

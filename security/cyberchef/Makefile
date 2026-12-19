@@ -1,9 +1,8 @@
 PORTNAME=	cyberchef
-PORTVERSION=	10.19.4
-DISTVERSIONPREFIX=	v
+DISTVERSION=	11.7.0
 CATEGORIES=	security
-MASTER_SITES=	https://github.com/${GH_ACCOUNT}/${GH_PROJECT}/releases/download/${GH_TAGNAME}/
-DISTNAME=	CyberChef_${DISTVERSIONPREFIX}${PORTVERSION}
+MASTER_SITES=	https://github.com/gchq/CyberChef/releases/download/v${DISTVERSION}/
+DISTNAME=	CyberChef_2380912b8dc8bff57db7bee5826f03ce1ea9cbba
 
 MAINTAINER=	dvl@FreeBSD.org
 COMMENT=	Cyber operations within a web browser
@@ -14,18 +13,15 @@ LICENSE=	APACHE20
 USES=		cpe zip
 CPE_VENDOR=	gchq
 
-USE_GITHUB=	nodefault
-GH_ACCOUNT=	gchq
-GH_PROJECT=	CyberChef
-
 NO_BUILD=	yes
 NO_ARCH=	yes
+NO_WRKSUBDIR=	yes
 
 do-install:
 	${MKDIR} ${STAGEDIR}${WWWDIR}
-	${INSTALL} ${WRKDIR}/${DISTNAME}.html ${STAGEDIR}${WWWDIR}/index.html
-	${CP} -R ${WRKDIR}/images ${STAGEDIR}${WWWDIR}/
-	${CP} -R ${WRKDIR}/modules ${STAGEDIR}${WWWDIR}/
-	${CP} -R ${WRKDIR}/assets ${STAGEDIR}${WWWDIR}/
+	${INSTALL_DATA} ${WRKSRC}/CyberChef_v${DISTVERSION}.html \
+		${STAGEDIR}${WWWDIR}/index.html
+	cd ${WRKSRC} && ${COPYTREE_SHARE} "images modules assets" \
+		${STAGEDIR}${WWWDIR}/
 
 .include <bsd.port.mk>

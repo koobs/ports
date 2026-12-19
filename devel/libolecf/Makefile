@@ -9,7 +9,9 @@ COMMENT=	Library and tools to access the OLE 2 Compound File (OLECF) format
 WWW=		https://github.com/libyal/libolecf
 
 LICENSE=	LGPL3+
-LICENSE_FILE=	${WRKSRC}/COPYING
+LICENSE_FILE=	${WRKSRC}/COPYING.LESSER
+
+BUILD_DEPENDS=	${PY_SETUPTOOLS}
 
 GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=${PREFIX}/share

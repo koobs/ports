@@ -1,4 +1,4 @@
---- autogen.sh.orig	2022-07-19 08:13:10 UTC
+--- autogen.sh.orig	2026-09-22 07:53:34 UTC
 +++ autogen.sh
 @@ -8,31 +8,6 @@ PKG_CONFIG=$(command -v pkg-config)
  AUTORECONF=$(command -v autoreconf)
@@ -32,15 +32,10 @@
  ##########################################
  
  TODAY=`date +%y%m%d`
-@@ -74,13 +49,3 @@ rm -f config.h config.h.in *~ #*
-     > configure.ac
+@@ -84,8 +59,3 @@ fi
+ fi
  
- rm -f config.h config.h.in *~ #*
--
--git submodule init
--git submodule update --remote
--
--# git submodule update --init --recursive
+ # git submodule update --init --recursive
 -
 -echo "Wait please..."
 -autoreconf -if

@@ -1,7 +1,7 @@
 PORTNAME=	mbuffer
-PORTVERSION=	20250429
+DISTVERSION=	20261024
 CATEGORIES=	misc
-MASTER_SITES=	http://www.maier-komor.de/software/mbuffer/
+MASTER_SITES=	https://www.maier-komor.de/software/mbuffer/
 
 MAINTAINER=	loader@FreeBSD.org
 COMMENT=	Tool for buffering data streams
@@ -12,10 +12,9 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 TEST_DEPENDS=	gtar:archivers/gtar
 
-USES=		localbase ssl tar:tgz autoreconf gmake
+USES=		autoreconf gmake localbase ssl tar:tgz
 
 GNU_CONFIGURE=	yes
-GNU_CONFIGURE_MANPREFIX=	${PREFIX}/share
 
 # for --ignore-failed-read
 TEST_ARGS=	TAR=gtar
@@ -32,9 +31,12 @@ GCRYPT_RUN_DEPENDS=	libgcrypt>=1.8.4_1:security/libgcrypt
 MHASH_RUN_DEPENDS=	mhash>=0.9.9.9_5:security/mhash
 RHASH_RUN_DEPENDS=	rhash>=1.3.5:security/rhash
 
+FORTIFY_UNSAFE=	yes
+
 post-patch:
-	${REINPLACE_CMD} \
-		-e 's@bash@sh@' ${WRKSRC}/Makefile.in
+	${REINPLACE_CMD} -e 's@bash@sh@' \
+		${WRKSRC}/Makefile.in \
+		${WRKSRC}/mkversion.sh
 
 post-install:
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/mbuffer

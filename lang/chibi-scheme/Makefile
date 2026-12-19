@@ -1,12 +1,12 @@
 PORTNAME=	chibi-scheme
-DISTVERSION=	0.11.0
+DISTVERSION=	0.12.0
 CATEGORIES=	lang
 
 MAINTAINER=	gahr@FreeBSD.org
 COMMENT=	Minimal Scheme implementation for use as a C extension language
 WWW=		https://github.com/ashinn/chibi-scheme
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 USES=		gmake

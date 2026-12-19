@@ -5,6 +5,7 @@ bin/cf-key
 bin/cf-monitord
 bin/cf-net
 bin/cf-promises
+bin/cf-reactor
 bin/cf-runagent
 bin/cf-secret
 bin/cf-serverd
@@ -15,7 +16,6 @@ libexec/cfengine/libpromises.so
 libexec/cfengine/libpromises.so.3
 libexec/cfengine/libpromises.so.3.0.6
 libexec/python/README
-%%DOCSDIR%%/ChangeLog
 %%DOCSDIR%%/README.md
 %%DOCSDIR%%/examples/abort.cf
 %%DOCSDIR%%/examples/accessed_before.cf

@@ -1,7 +1,7 @@
 PORTNAME=	flipperbit
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.1.2
-PORTREVISION=	15
+DISTVERSION=	0.1.3 # version only on crates.io, not on GitHub
+PORTREVISION=	7
 CATEGORIES=	sysutils
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -15,6 +15,7 @@ USES=		cargo
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	0xor0ne
+GH_TAGNAME=	9faf1d8
 
 CARGO_CRATES=	atty-0.2.14 \
 		autocfg-1.1.0 \
@@ -26,7 +27,7 @@ CARGO_CRATES=	atty-0.2.14 \
 		const-random-0.1.13 \
 		const-random-macro-0.1.13 \
 		crunchy-0.2.2 \
-		debugoff-0.2.1 \
+		debugoff-0.2.2 \
 		getrandom-0.2.6 \
 		goldberg-0.1.0 \
 		hashbrown-0.11.2 \
@@ -34,7 +35,7 @@ CARGO_CRATES=	atty-0.2.14 \
 		hermit-abi-0.1.19 \
 		indexmap-1.8.1 \
 		lazy_static-1.4.0 \
-		libc-0.2.125 \
+		libc-0.2.186 \
 		moisture-0.1.0 \
 		os_str_bytes-6.0.0 \
 		ppv-lite86-0.2.16 \

@@ -16,14 +16,14 @@ RUN_DEPENDS=	rubygem-actionpack-gitlab>=${PORTVERSION}<${PORTVERSION}_99:www/rub
 		rubygem-actionview-gitlab>=${PORTVERSION}<${PORTVERSION}_99:devel/rubygem-actionview-gitlab \
 		rubygem-activejob-gitlab>=${PORTVERSION}<${PORTVERSION}_99:devel/rubygem-activejob-gitlab \
 		rubygem-activesupport-gitlab>=${PORTVERSION}<${PORTVERSION}_99:devel/rubygem-activesupport-gitlab \
-		rubygem-mail>=2.5.4,2<3,2:mail/rubygem-mail \
+		rubygem-mail-gitlab>=2.8.0:mail/rubygem-mail-gitlab \
 		rubygem-rails-dom-testing-rails-gitlab>=2.2<3:textproc/rubygem-rails-dom-testing-rails-gitlab
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	rubyonrails
+CPE_PRODUCT=	rails
 
 NO_ARCH=	yes
-
-PORTSCOUT=	limit:^7\.1\.
 
 .include "${.CURDIR}/../../www/gitlab/Makefile.common"
 .include <bsd.port.mk>

@@ -1,7 +1,7 @@
-TIMESTAMP = 1751801683
-SHA256 (go/net-mgmt_prometheus3/prometheus-prometheus-v3.4.2_GH0/go.mod) = 3ed91ee289b2fb7afbfa04428fe90901fb3cd66335335fd92ce33f97f7abcd1b
-SIZE (go/net-mgmt_prometheus3/prometheus-prometheus-v3.4.2_GH0/go.mod) = 11087
-SHA256 (go/net-mgmt_prometheus3/prometheus-prometheus-v3.4.2_GH0/prometheus-web-ui-3.4.2.tar.gz) = dda5cfefd69e03fa9ef7db15b099f49cd46082bcc559399a44eddd073391e945
-SIZE (go/net-mgmt_prometheus3/prometheus-prometheus-v3.4.2_GH0/prometheus-web-ui-3.4.2.tar.gz) = 3488170
-SHA256 (go/net-mgmt_prometheus3/prometheus-prometheus-v3.4.2_GH0/prometheus-prometheus-v3.4.2_GH0.tar.gz) = 242fa5c91f41edf6cd68fea1c6cd896f0bf3ae577a45c33ea9af3643dcc71766
-SIZE (go/net-mgmt_prometheus3/prometheus-prometheus-v3.4.2_GH0/prometheus-prometheus-v3.4.2_GH0.tar.gz) = 5078495
+TIMESTAMP = 1795363733
+SHA256 (go/net-mgmt_prometheus3/prometheus-prometheus-v3.16.0_GH0/go.mod) = a80cd539556a0a0e1d6367b81f08bc557258e8dc8696b172ab1293949116b636
+SIZE (go/net-mgmt_prometheus3/prometheus-prometheus-v3.16.0_GH0/go.mod) = 13044
+SHA256 (go/net-mgmt_prometheus3/prometheus-prometheus-v3.16.0_GH0/prometheus-web-ui-3.16.0.tar.gz) = 000a45231f6dd22a5703218aad3ee11da125c8a44d1824a27670416c07531001
+SIZE (go/net-mgmt_prometheus3/prometheus-prometheus-v3.16.0_GH0/prometheus-web-ui-3.16.0.tar.gz) = 3380430
+SHA256 (go/net-mgmt_prometheus3/prometheus-prometheus-v3.16.0_GH0/prometheus-prometheus-v3.16.0_GH0.tar.gz) = 2709a3bd43f9d15e0cecfc33ab473d011e2a69ab29265b91398cc1b8561403c0
+SIZE (go/net-mgmt_prometheus3/prometheus-prometheus-v3.16.0_GH0/prometheus-prometheus-v3.16.0_GH0.tar.gz) = 6409589

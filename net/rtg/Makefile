@@ -15,8 +15,9 @@ LIB_DEPENDS=	libnetsnmp.so:net-mgmt/net-snmp \
 RUN_DEPENDS=	p5-DBI>=0:databases/p5-DBI \
 		${DBD_MYSQL}
 
-USES=		mysql:client perl5 shebangfix ssl
+USES=		cpe mysql:client perl5 shebangfix ssl
 USE_RC_SUBR=	rtgpoll
+CPE_VENDOR=	adrian_chadd
 
 SHEBANG_FILES=	etc/95.pl etc/report.pl etc/rtgtargmkr.pl.in
 GNU_CONFIGURE=	yes
@@ -34,7 +35,7 @@ USERS=		rtg
 GROUPS=		rtg
 
 OPTIONS_DEFINE=	WEB MYSQL
-MYSQL_DESC=	Pull MySQL server in as a dependancy for local setups
+MYSQL_DESC=	Pull MySQL server in as a dependency for local setups
 WEB_DESC=	Include PHP-based web client interface pre-requisites
 
 MYSQL_USES=	mysql:server

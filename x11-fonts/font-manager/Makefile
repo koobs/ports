@@ -1,13 +1,12 @@
 PORTNAME=	font-manager
-DISTVERSION=	0.9.4
-PORTREVISION=	1
+DISTVERSION=	0.9.6
 CATEGORIES=	x11-fonts gnome
 
 MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Font management application for the GNOME desktop
 WWW=		https://fontmanager.github.io/
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	cmake:devel/cmake-core \

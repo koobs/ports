@@ -1,26 +1,18 @@
 PORTNAME=	mueval
-PORTVERSION=	0.9.4
+DISTVERSION=	0.9.4
+PORTREVISION=	2
 CATEGORIES=	devel haskell
 
 MAINTAINER=	haskell@FreeBSD.org
 COMMENT=	Safely evaluate pure Haskell expressions
-WWW=		https://github.com/gwern/mueval
+WWW=		https://github.com/TerenceNg03/mueval/
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause-HP
 
-BUILD_DEPENDS=	ghc-9.4.8:lang/ghc94
+BROKEN=		ld: error: relocation ... cannot be used against symbol
+DEPRECATED=	Broken, no releases in years
+EXPIRATION_DATE=2027-01-30
 
 USES=		cabal
-
-USE_CABAL=	QuickCheck-2.14.3 \
-		extensible-exceptions-0.1.1.4 \
-		ghc-paths-0.1.0.12_5 \
-		hint-0.9.0.8 \
-		random-1.2.1.1_1 \
-		show-0.6 \
-		simple-reflect-0.3.3 \
-		splitmix-0.1.0.5 \
-		syb-0.7.2.4 \
-		temporary-1.3
 
 .include <bsd.port.mk>

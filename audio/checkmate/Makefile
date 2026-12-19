@@ -1,6 +1,5 @@
 PORTNAME=	checkmate
-DISTVERSION=	0.21
-PORTREVISION=	1
+DISTVERSION=	0.22
 CATEGORIES=	audio
 MASTER_SITES=	http://checkmate.gissen.nl/ \
 		LOCAL/ehaupt
@@ -9,7 +8,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Command-line utility for checking mp3 files for errors
 WWW=		https://checkmate.gissen.nl/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 GNU_CONFIGURE=			yes
 

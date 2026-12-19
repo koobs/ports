@@ -1,4 +1,4 @@
---- src/command.C.orig	2021-05-13 19:40:55 UTC
+--- src/command.C.orig	2026-11-10 05:26:30 UTC
 +++ src/command.C
 @@ -57,6 +57,7 @@
  #endif
@@ -8,7 +8,7 @@
  
  #if LINUX_YIELD_HACK
  # include <time.h>
-@@ -2368,7 +2369,9 @@ rxvt_term::next_char () noexcept
+@@ -2386,7 +2387,9 @@ rxvt_term::next_char () noexcept
        if (len == (size_t)-2)
          {
            // the mbstate stores incomplete sequences. didn't know this :/

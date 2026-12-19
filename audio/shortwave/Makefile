@@ -1,6 +1,6 @@
 PORTNAME=	shortwave
-DISTVERSION=	5.0.0
-PORTREVISION=	2
+DISTVERSION=	5.1.0
+PORTREVISION=	7
 CATEGORIES=	audio
 
 MAINTAINER=	decke@FreeBSD.org
@@ -11,11 +11,12 @@ LICENSE=	GPLv3+
 LICENSE_FILE=	${WRKSRC}/COPYING.md
 
 LIB_DEPENDS=	libdbus-1.so:devel/dbus \
+		libgraphene-1.0.so:graphics/graphene \
 		libshumate-1.0.so:x11-toolkits/libshumate
 
 USES=		cargo desktop-file-utils gettext gnome gstreamer meson pkgconfig sqlite ssl
 USE_GITLAB=	yes
-USE_GNOME=	gdkpixbuf gtk40 libadwaita
+USE_GNOME=	gtk40 libadwaita
 USE_GSTREAMER=	good libav soup vorbis
 GL_SITE=	https://gitlab.gnome.org
 GL_ACCOUNT=	World
@@ -30,10 +31,5 @@ OPTIONS_DEFINE=	PULSEAUDIO
 OPTIONS_DEFAULT=PULSEAUDIO
 
 PULSEAUDIO_USE=	GSTREAMER=pulse
-
-post-patch:
-	@${REINPLACE_CMD} -e '/gstreamer.*bad/d' \
-		-e "/vcs_tag/s/=.*/= '${DISTVERSIONFULL}'/" \
-		${WRKSRC}/meson.build
 
 .include <bsd.port.mk>

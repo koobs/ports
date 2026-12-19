@@ -1,11 +1,11 @@
 PORTNAME=	pbkrtest
-DISTVERSION=	0.5.4
+DISTVERSION=	0.5.5
 CATEGORIES=	math
 DISTNAME=	${PORTNAME}_${DISTVERSION}
 
 MAINTAINER=	tota@FreeBSD.org
 COMMENT=	Parametric bootstrap and Kenward-Roger-based methods for mixed model comparison
-WWW=		https://cran.r-project.org/web/packages/pbkrtest/
+WWW=		https://cran.r-project.org/package=pbkrtest
 
 LICENSE=	GPLv2+
 

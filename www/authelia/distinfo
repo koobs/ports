@@ -1,7 +1,7 @@
-TIMESTAMP = 1749936230
-SHA256 (go/www_authelia/authelia-v4.39.4/authelia-v4.39.4-public_html.tar.gz) = 157aeea40ced9f6dd451e9571179849cc88373031410e53de6a286835352b097
-SIZE (go/www_authelia/authelia-v4.39.4/authelia-v4.39.4-public_html.tar.gz) = 1363396
-SHA256 (go/www_authelia/authelia-v4.39.4/v4.39.4.mod) = a24e2eb512c82b33da326eda529319dbc8eaa9567924e38e2a515660234a6e5c
-SIZE (go/www_authelia/authelia-v4.39.4/v4.39.4.mod) = 5256
-SHA256 (go/www_authelia/authelia-v4.39.4/v4.39.4.zip) = eae956be084daca48ee81012d748c465dea7904d4d1e33fe9dfd369009740b1f
-SIZE (go/www_authelia/authelia-v4.39.4/v4.39.4.zip) = 11354147
+TIMESTAMP = 1792933891
+SHA256 (go/www_authelia/authelia-v4.39.28/authelia-v4.39.28-public_html.tar.gz) = 2009c5f499f92179c0b4c8a3185a8bc4f3e1666d169818d382242103c09a380f
+SIZE (go/www_authelia/authelia-v4.39.28/authelia-v4.39.28-public_html.tar.gz) = 1383824
+SHA256 (go/www_authelia/authelia-v4.39.28/v4.39.28.mod) = 3f930698bd2ce6c0141005545c173274a2fe1a40f2449852c3532990f08050db
+SIZE (go/www_authelia/authelia-v4.39.28/v4.39.28.mod) = 4907
+SHA256 (go/www_authelia/authelia-v4.39.28/v4.39.28.zip) = 8b419a702171c0ad4f8e7ccabf4e6323b8c45ef7ea7f8a136fe50f68054d4785
+SIZE (go/www_authelia/authelia-v4.39.28/v4.39.28.zip) = 15567025

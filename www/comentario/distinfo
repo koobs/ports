@@ -1,0 +1,9 @@
+TIMESTAMP = 1797113119
+SHA256 (go/www_comentario/comentario-v3.20.1/go.mod) = 756f9b79d7d35ee0e4d2c708fdc4a1c404829a7334edc1d72366e7f417ca1dd8
+SIZE (go/www_comentario/comentario-v3.20.1/go.mod) = 3447
+SHA256 (go/www_comentario/comentario-v3.20.1/yarn-4.19.0.tgz) = ed2666b902785e714e7227d912efc6b432ee6eef8bacf6d417aae4b4dd2f5300
+SIZE (go/www_comentario/comentario-v3.20.1/yarn-4.19.0.tgz) = 1306415
+SHA256 (go/www_comentario/comentario-v3.20.1/comentario-3.20.1-node-modules-x64.tar.gz) = 8d5511b2776689e3d33e46e1ee782350b01d252cbff8ba10d9bcc3aa43365f07
+SIZE (go/www_comentario/comentario-v3.20.1/comentario-3.20.1-node-modules-x64.tar.gz) = 118088344
+SHA256 (go/www_comentario/comentario-v3.20.1/comentario-v3.20.1.tar.bz2) = 671ab02f583d16a59e5fe522bbcf27bfb4f12d9b6b543a73344478a59bec153e
+SIZE (go/www_comentario/comentario-v3.20.1/comentario-v3.20.1.tar.bz2) = 3925700

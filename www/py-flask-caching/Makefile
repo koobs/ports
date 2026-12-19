@@ -1,6 +1,5 @@
 PORTNAME=	flask-caching
-PORTVERSION=	2.2.0
-PORTREVISION=	1
+PORTVERSION=	2.5.0
 CATEGORIES=	www python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -13,11 +12,14 @@ WWW=		https://github.com/pallets-eco/flask-caching
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}flask>=0.8:www/py-flask@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}cachelib>0:www/py-cachelib@${PY_FLAVOR}
+BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}flit-core>=3.11:devel/py-flit-core@${PY_FLAVOR}
+RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}flask>=3.0:www/py-flask@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}cachelib>=0.17.0:www/py-cachelib@${PY_FLAVOR}
 
-USES=		python
-USE_PYTHON=	autoplist distutils
+USES=		cpe python:3.11+
+USE_PYTHON=	autoplist pep517
+CPE_VENDOR=	flask-caching_project
+CPE_TARGET_SW=	flask
 
 NO_ARCH=	yes
 

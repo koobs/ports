@@ -1,5 +1,5 @@
 PORTNAME=	colordiff
-PORTVERSION=	1.0.21
+PORTVERSION=	1.0.22
 CATEGORIES=	textproc
 MASTER_SITES=	http://www.colordiff.org/ LOCAL/ehaupt
 
@@ -7,7 +7,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Tool to colorize diff output
 WWW=		https://www.colordiff.org/
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 USES=		shebangfix perl5

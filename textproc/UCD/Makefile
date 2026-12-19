@@ -1,11 +1,12 @@
 PORTNAME=	UCD
-PORTVERSION=	16.0.0 # must sync with deskutils/gucharmap
-PORTEPOCH=	1
+PORTVERSION=	18.0.0 # must sync with deskutils/gucharmap
+PORTREVISION=	2
+PORTEPOCH=	2
 CATEGORIES=	textproc
-MASTER_SITES=	https://www.unicode.org/Public/zipped/${DISTVERSION}/:src	\
-		https://raw.githubusercontent.com/unicode-org/unihan-database/0da97601945f29dbd34ebc1a2f3bbd28bf3f8462/:lic
+MASTER_SITES=	https://www.unicode.org/Public/${PORTVERSION}/${PORTNAME:tl}/:src	\
+		https://raw.githubusercontent.com/unicode-org/unihan-database/12da7b1f81ef6055b43d640095602e31bac4a17b/:lic
 DISTFILES=	${PORTNAME}.zip:src	\
-		LICENSE.md:lic
+		LICENSE:lic
 DIST_SUBDIR=	unicode-${PORTNAME}/${DISTVERSION}
 EXTRACT_ONLY=
 
@@ -13,10 +14,8 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Unicode Character Database
 WWW=		https://unicode.org/ucd/
 
-LICENSE=	Unicode_License_Agreement
-LICENSE_NAME=	Unicode License Agreement
-LICENSE_FILE=	${_DISTDIR}/LICENSE.md
-LICENSE_PERMS=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
+LICENSE=	Unicode-3.0
+LICENSE_FILE=	${_DISTDIR}/LICENSE
 
 OPTIONS_DEFINE=	HAN
 OPTIONS_DEFAULT=HAN

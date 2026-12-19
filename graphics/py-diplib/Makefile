@@ -1,11 +1,12 @@
 PORTNAME=	diplib
-DISTVERSION=	3.5.1
+DISTVERSION=	3.6.1
 CATEGORIES=	graphics python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
 MAINTAINER=	yuri@FreeBSD.org
 COMMENT=	Library and development environment for quantitative image analysis
-WWW=		https://diplib.org/
+WWW=		https://diplib.org/ \
+		https://github.com/DIPlib/diplib
 
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/../LICENSE.txt
@@ -33,5 +34,9 @@ do-install:
 			-m installer --destdir ${STAGEDIR} --prefix ${PREFIX} ${BUILD_WRKSRC}/staging/dist/${PORTNAME:C|[-_]+|_|g}-${DISTVERSION}*.whl
 	# remove the file conficting with the C++ diplib package
 	@${RM} ${STAGEDIR}${PREFIX}/bin/dipview
+
+post-install: # dist-info contents differ between setuptools versions (licenses/ subdirectory)
+	@cd ${STAGEDIR}${PREFIX} && ${FIND} ${PYTHON_SITELIBDIR:S|^${PREFIX}/||}/*.dist-info \
+		-type f >> ${TMPPLIST}
 
 .include <bsd.port.mk>

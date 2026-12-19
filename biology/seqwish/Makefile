@@ -1,36 +1,28 @@
 PORTNAME=	seqwish
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.7.11
-PORTREVISION=	1
+DISTVERSION=	0.7.12
+PORTREVISION=	2
 CATEGORIES=	biology
-MASTER_SITES=	https://github.com/ekg/seqwish/releases/download/v${DISTVERSION}/
+MASTER_SITES=	https://github.com/pangenome/seqwish/releases/download/v${DISTVERSION}/
+DISTFILES=	seqwish-v0.7.12.tar.gz
 
 MAINTAINER=	yuri@FreeBSD.org
 COMMENT=	Alignment to variation graph inducer
-WWW=		https://github.com/ekg/seqwish
+WWW=		https://github.com/pangenome/seqwish
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BROKEN_FreeBSD_13=	compilation fails: undefined symbol: __sync_val_compare_and_swap_16 ... referenced by transclosure.cpp
-BROKEN_FreeBSD_15=	compilation fails with clang-19, see https://github.com/ekg/seqwish/issues/126
-BROKEN_i386=	compilation fails: error: use of undeclared identifier '_pdep_u64'
+BROKEN_i386=	compilaiton fails: error: `target_pointer_width` must be 64
 
-USES=		cmake:noninja compiler:c++14-lang
+LIB_DEPENDS=	libzstd.so:archivers/zstd
 
-CMAKE_ARGS=	-DEXTRA_FLAGS="" # disable -march=native
+USES=		cargo pkgconfig
+
+WRKSRC=		${WRKDIR}/${PORTNAME}-${DISTVERSION}
 
 PLIST_FILES=	bin/${PORTNAME}
 
-OPTIONS_DEFINE=		OPENMP
-.if exists(/usr/include/omp.h)
-OPTIONS_DEFAULT=	OPENMP
-.else
-OPENMP_BROKEN=	OpenMP isn't available on this architecture
-.endif
-
-OPENMP_CMAKE_BOOL=	USE_OPENMP
-OPENMP_CXXFLAGS=	-fopenmp
-OPENMP_BROKEN_OFF=	https://github.com/ekg/seqwish/issues/114
+# tests as of 0.7.12: test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 
 .include <bsd.port.mk>

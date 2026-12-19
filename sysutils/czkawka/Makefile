@@ -1,6 +1,6 @@
 PORTNAME=	czkawka
-DISTVERSION=	9.0.0
-PORTREVISION=	3
+DISTVERSION=	12.0.2
+PORTREVISION=	2
 CATEGORIES=	sysutils
 
 MAINTAINER=	uzsolt@FreeBSD.org
@@ -9,11 +9,12 @@ WWW=		https://github.com/qarmin/czkawka
 
 LICENSE=	CC-BY-4.0 MIT
 LICENSE_COMB=	multi
-LICENSE_FILE_MIT=	${WRKSRC}/${PORTNAME}_core/LICENSE
+LICENSE_FILE_CC-BY-4.0=	${WRKSRC}/LICENSE_CC_BY_4_ICONS
+LICENSE_FILE_MIT=	${WRKSRC}/${PORTNAME}_core/LICENSE_MIT
 
 BROKEN_i386=	the trait bound [u64; 4]: BitViewSized is not satisfied
 
-USES=		cargo gnome
+USES=		cargo desktop-file-utils gnome
 USE_GITHUB=	yes
 GH_ACCOUNT=	qarmin
 USE_GNOME=	gdkpixbuf gtk40
@@ -24,15 +25,20 @@ CARGO_INSTALL_PATH=	${PLIST_FILES:Mbin/*:T}
 PLIST_FILES=	bin/${PORTNAME}_cli \
 		bin/${PORTNAME}_gui \
 		share/applications/com.github.qarmin.czkawka.desktop \
+		share/applications/io.github.qarmin.krokiet.desktop \
 		share/icons/hicolor/scalable/apps/com.github.qarmin.czkawka-symbolic.svg \
 		share/icons/hicolor/scalable/apps/com.github.qarmin.czkawka.Devel.svg \
 		share/icons/hicolor/scalable/apps/com.github.qarmin.czkawka.svg \
+		share/icons/hicolor/scalable/apps/io.github.qarmin.krokiet.svg \
 		share/metainfo/com.github.qarmin.czkawka.metainfo.xml \
-		${NULL}
+		share/metainfo/io.github.qarmin.krokiet.metainfo.xml
 
-post-patch:
-# XXX Skip the new GUI until runtime is tested
-	@${REINPLACE_CMD} '/krokiet/d' ${WRKSRC}/Cargo.toml
+.include <bsd.port.pre.mk>
+
+.if ${ARCH:Marmv?}
+LTO_UNSAFE=	yes
+CARGO_ENV+=	CARGO_PROFILE_RELEASE_LTO=false
+.endif
 
 post-install:
 	${INSTALL_DATA} ${WRKSRC}/data/*.desktop \
@@ -44,4 +50,4 @@ post-install:
 	${INSTALL_DATA} ${WRKSRC}/data/*.metainfo.xml \
 		${STAGEDIR}${PREFIX}/share/metainfo
 
-.include <bsd.port.mk>
+.include <bsd.port.post.mk>

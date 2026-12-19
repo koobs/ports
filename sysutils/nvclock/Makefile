@@ -6,12 +6,15 @@ MASTER_SITES=	SF/${PORTNAME}/${PORTNAME}/0.8%20%28beta4%29
 DISTNAME=	nvclock${DISTVERSION}
 
 MAINTAINER=	danfe@FreeBSD.org
-COMMENT=	NVidia graphic card status and overclocking tool
+COMMENT=	NVIDIA graphics status and overclocking tool
 WWW=		https://www.linuxhardware.org/nvclock/
 
 LICENSE=	GPLv2+
 
-USES=		gmake
+USES=		cpe gmake
+CPE_VENDOR=	gentoo
+CPE_VERSION=	0.8
+CPE_UPDATE=	beta4
 GNU_CONFIGURE=	yes
 MAKE_ARGS=	mandir=${STAGEDIR}${PREFIX}/share/man
 

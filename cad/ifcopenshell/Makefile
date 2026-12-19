@@ -1,7 +1,7 @@
 PORTNAME=	ifcopenshell
 PORTVERSION=	0.7.0.231127
-PORTREVISION=	4
 DISTVERSIONPREFIX=	v
+PORTREVISION=	7
 CATEGORIES=	cad
 
 PATCH_SITES=	https://github.com/IfcOpenShell/IfcOpenShell/commit/
@@ -19,7 +19,7 @@ LICENSE_FILE=	${WRKSRC}/COPYING.LESSER
 BUILD_DEPENDS=	${LOCALBASE}/include/CGAL/Cartesian.h:math/cgal \
 		${LOCALBASE}/include/nlohmann/json.hpp:devel/nlohmann-json \
 		${LOCALBASE}/include/svgpp/svgpp.hpp:graphics/svgpp
-LIB_DEPENDS=	libboost_system.so:devel/boost-libs \
+LIB_DEPENDS=	libboost_thread.so:devel/boost-libs \
 		libgmp.so:math/gmp libmpfr.so:math/mpfr \
 		libTKernel.so:cad/opencascade740
 
@@ -40,7 +40,8 @@ OPTIONS_SUB=		yes
 
 PYTHON_CMAKE_BOOL=	BUILD_IFCPYTHON
 PYTHON_USES=		python
-PYTHON_BUILD_DEPENDS=	swig>=3.0.0:devel/swig
+PYTHON_BUILD_DEPENDS=	swig>=3.0.0:devel/swig \
+			${PY_SETUPTOOLS}
 
 CMAKE_SOURCE_PATH=	${WRKSRC}/cmake
 

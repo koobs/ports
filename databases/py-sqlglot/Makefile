@@ -1,5 +1,5 @@
 PORTNAME=	sqlglot
-PORTVERSION=	26.31.0
+PORTVERSION=	30.40.0
 CATEGORIES=	databases python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -13,7 +13,7 @@ LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}setuptools>=61.0:devel/py-setuptools@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}setuptools-scm>=0:devel/py-setuptools-scm@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}setuptools-scm>=9.2:devel/py-setuptools-scm@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}wheel>=0:devel/py-wheel@${PY_FLAVOR}
 
 USES=		python
@@ -21,9 +21,10 @@ USE_PYTHON=	autoplist concurrent pep517
 
 NO_ARCH=	yes
 
-OPTIONS_DEFINE=	RS
-RS_DESC=	SQL parser and transpiler in Rust
+OPTIONS_DEFINE=	C
+OPTIONS_DEFAULT=C
+C_DESC=		SQL parser and transpiler in C
 
-RS_RUN_DEPENDS=		${PYTHON_PKGNAMEPREFIX}sqlglotrs>=0.6.1<0.6.1_99:databases/py-sqlglotrs@${PY_FLAVOR}
+RS_RUN_DEPENDS=		${PYTHON_PKGNAMEPREFIX}sqlglotc>=${PORTVERSION}<${PORTVERSION}_99:databases/py-sqlglotc@${PY_FLAVOR}
 
 .include <bsd.port.mk>

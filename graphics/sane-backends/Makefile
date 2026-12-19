@@ -1,6 +1,6 @@
 PORTNAME=	sane-backends
 DISTVERSION=	1.4.0
-PORTREVISION=	1
+PORTREVISION=	3
 CATEGORIES=	graphics
 MASTER_SITES=	https://gitlab.com/-/project/429008/uploads/843c156420e211859e974f78f64c3ea3/
 
@@ -14,11 +14,12 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 LIB_DEPENDS=	libpng.so:graphics/png \
 		libtiff.so:graphics/tiff
 
-USES=		compiler:c++11-lang gmake gnome jpeg libtool localbase:ldflags \
+USES=		compiler:c++11-lang cpe gmake gnome jpeg libtool localbase:ldflags \
 		pathfix pkgconfig python:build
 USE_GNOME=	libxml2
 USE_LDCONFIG=	yes
 USE_RC_SUBR=	saned
+CPE_VENDOR=	sane-backends_project
 
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	--disable-locking \

@@ -1,6 +1,6 @@
---- src/abg-tools-utils.cc.orig	2021-03-07 00:11:55 UTC
+--- src/abg-tools-utils.cc.orig	2026-09-11 07:45:33 UTC
 +++ src/abg-tools-utils.cc
-@@ -1713,6 +1713,16 @@ struct malloced_char_star_deleter
+@@ -2173,6 +2173,16 @@ struct malloced_char_star_deleter
    {free(ptr);}
  };
  

@@ -1,8 +1,9 @@
 PORTNAME=	encryptpad
-DISTVERSIONPREFIX=	v
-DISTVERSION=	0.5.0.4
-PORTREVISION=	2
+DISTVERSION=	0.6.0.0
+PORTREVISION=	1
 CATEGORIES=	editors security
+MASTER_SITES=	https://github.com/evpo/EncryptPad/releases/download/v${DISTVERSION}/
+DISTNAME=	${PORTNAME}${DISTVERSION:S/./_/g}_src
 
 MAINTAINER=	eduardo@FreeBSD.org
 COMMENT=	Minimalist secure text editor and binary encryptor
@@ -15,15 +16,8 @@ LIB_DEPENDS=	libbotan-3.so:security/botan3
 
 USES=		compiler:c++11-lang desktop-file-utils gl gmake pkgconfig \
 		python:build qt:6 shared-mime-info
-
-USE_GITHUB=	yes
-GH_ACCOUNT=	evpo
-GH_PROJECT=	EncryptPad
-GH_TAGNAME=	a0360d132b1367a9ba5328253a1c4d402266b4bd # qt6 branch (plus botan3 support) 20250623
 USE_GL=		opengl
 USE_QT=		base svg
-
-BINARY_ALIAS=	python3=${PYTHON_CMD} qmake=${QMAKE}
 
 PORTDOCS=	*
 
@@ -46,7 +40,7 @@ post-patch:
 .endif
 
 do-configure:
-	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} ./configure.py ${CONFIGURE_ARGS}
+	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} ${PYTHON_CMD} ./configure.py ${CONFIGURE_ARGS}
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/bin/release/* ${STAGEDIR}${PREFIX}/bin

@@ -1,6 +1,5 @@
 PORTNAME=	elk
-DISTVERSION=	10.3.12
-PORTREVISION=	3
+DISTVERSION=	11.2.3
 CATEGORIES=	science
 MASTER_SITES=	SF/${PORTNAME}
 PKGNAMESUFFIX=	-chemistry
@@ -19,12 +18,14 @@ LIB_DEPENDS=	libblas.so:math/blas \
 		libfftw3f.so:math/fftw3-float \
 		liblapack.so:math/lapack \
 		libopenblas.so:math/openblas \
-		libwannier.so:science/wannier90 \
+		libwannier90.so:science/wannier90 \
 		libxc.so:science/libxc
 
 USES=		fortran gmake tar:tgz
 
 BINARY_ALIAS=	make=${GMAKE}
+
+MAKE_ARGS=	FREEBSD_FILESDIR=${FILESDIR}
 
 LDFLAGS+=	${LOCALBASE}/lib/gcc${GCC_DEFAULT}/libgcc_s.so
 

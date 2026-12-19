@@ -1,7 +1,6 @@
 PORTNAME=	openvdb
 DISTVERSIONPREFIX=	v
-DISTVERSION=	12.0.1
-PORTREVISION=	1
+DISTVERSION=	14.0.0
 CATEGORIES=	misc
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -14,11 +13,11 @@ LICENSE=	MPL20
 LICENSE_FILE=	${WRKSRC}/../../../LICENSE
 
 BUILD_DEPENDS=	nanobind>0:devel/nanobind \
-		${PYNUMPY}
+		${PYTHON_PKGNAMEPREFIX}numpy>=1.16:math/py-numpy@${PY_FLAVOR}
 LIB_DEPENDS=	libboost_iostreams.so:devel/boost-libs \
 		libopenvdb.so:misc/openvdb \
 		libtbb.so:devel/onetbb
-RUN_DEPENDS=	${PYNUMPY}
+RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numpy>=1.16:math/py-numpy@${PY_FLAVOR}
 
 USES=		cmake compiler:c++17-lang localbase:ldflags python
 USE_LDCONFIG=	yes
@@ -35,13 +34,22 @@ CMAKE_ARGS=	-DPython_EXECUTABLE=${PYTHON_CMD} \
 WRKSRC_SUBDIR=	openvdb/openvdb/python
 
 TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
+TEST_WRKSRC=	${WRKSRC}/test
 
 PLIST_FILES=	${PYTHON_SITELIBDIR}/openvdb${PYTHON_TAG}.so
 
-do-test: # run an example, since the supplied test appears to be only for Windows
+do-test:
+	@cd ${TEST_WRKSRC} && \
+		${SETENV} ${TEST_ENV} ${PYTHON_CMD} TestOpenVDB.py -v
+
+test-quick:
 	@cd ${WRKSRC} && \
 		${SETENV} ${TEST_ENV} ${PYTHON_CMD} ${FILESDIR}/example.py && \
 		[ -f ${WRKSRC}/mygrids.vdb ] && \
 		${ECHO} "Test has succeeded."
+
+# tests as of 14.0.0:
+# Ran 19 tests in 5.473s
+# OK
 
 .include <bsd.port.mk>

@@ -1,10 +1,9 @@
 PORTNAME=	seafile-client
 DISTVERSIONPREFIX=	v
-DISTVERSION=	9.0.6
-PORTREVISION=	1
+DISTVERSION=	9.0.22
 CATEGORIES=	net-mgmt
 
-MAINTAINER=	ultima@FreeBSD.org
+MAINTAINER=	d.stoye@cms.hu-berlin.de
 COMMENT=	Open Source Cloud Storage (Client)
 WWW=		https://github.com/haiwen/seafile
 
@@ -16,15 +15,17 @@ LIB_DEPENDS=	libsearpc.so:devel/libsearpc \
 		libinotify.so:devel/libinotify \
 		libevent.so:devel/libevent \
 		libuuid.so:misc/libuuid \
+		libargon2.so:security/libargon2 \
 		libjansson.so:devel/jansson \
 		libwebsockets.so:net/libwebsockets
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}sqlite3>0:databases/py-sqlite3@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}urllib3>0:net/py-urllib3@${PY_FLAVOR} \
 		bash:shells/bash
 
-USES=		autoreconf gnome iconv libarchive libtool localbase \
+USES=		autoreconf cpe gnome iconv libarchive libtool localbase \
 		pathfix pkgconfig python shebangfix sqlite ssl vala:build
 USE_GITHUB=	yes
+CPE_PRODUCT=	seafile
 GH_ACCOUNT=	haiwen
 GH_PROJECT=	seafile
 

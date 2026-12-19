@@ -1,5 +1,5 @@
 PORTNAME=	icalendar
-PORTVERSION=	2.11.2
+PORTVERSION=	2.14.0
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
@@ -12,10 +12,11 @@ LICENSE_COMB=	dual
 
 RUN_DEPENDS=	rubygem-base64>=0:converters/rubygem-base64 \
 		rubygem-ice_cube>=0.16<1:devel/rubygem-ice_cube \
-		rubygem-logger>=0:devel/rubygem-logger \
-		rubygem-ostruct>=0:devel/rubygem-ostruct
+		rubygem-logger>=0:devel/rubygem-logger
 
-USES=		gem
+USES=		cpe gem
+
+CPE_VENDOR=	icalendar_project
 
 NO_ARCH=	yes
 

@@ -13,6 +13,7 @@ bin/mariadb-client-test-embedded
 bin/mariadb-embedded
 bin/mariadb-fix-extensions
 bin/mariadb-install-db
+bin/mariadb-migrate-config-file
 %%ROCKSDB%%bin/mariadb-ldb
 bin/mariadb-test-embedded
 bin/mariadb-tzinfo-to-sql
@@ -64,17 +65,12 @@ bin/test-connect-t
 @comment %%ETCDIR%%/my.cnf
 @comment %%ETCDIR%%/conf.d/client.cnf
 @sample %%ETCDIR%%/user_map.conf.sample
-include/mysql/server/big_endian.h
-include/mysql/server/byte_order_generic.h
-include/mysql/server/byte_order_generic_x86.h
-include/mysql/server/byte_order_generic_x86_64.h
 include/mysql/server/decimal.h
 include/mysql/server/errmsg.h
 include/mysql/server/handler_ername.h
 include/mysql/server/handler_state.h
 include/mysql/server/json_lib.h
 include/mysql/server/keycache.h
-include/mysql/server/little_endian.h
 include/mysql/server/m_ctype.h
 include/mysql/server/m_string.h
 include/mysql/server/ma_dyncol.h
@@ -179,6 +175,7 @@ lib/mysql/plugin/auth_0x0100.so
 lib/mysql/plugin/auth_ed25519.so
 @comment lib/mysql/plugin/auth_gssapi_client.so
 %%NO_GSSAPI_NONE%%lib/mysql/plugin/auth_gssapi.so
+lib/mysql/plugin/auth_mysql_sha2.so
 lib/mysql/plugin/auth_pam.so
 lib/mysql/plugin/auth_pam_tool_dir/auth_pam_tool
 lib/mysql/plugin/auth_pam_v1.so
@@ -205,6 +202,8 @@ lib/mysql/plugin/locales.so
 lib/mysql/plugin/metadata_lock_info.so
 @comment lib/mysql/plugin/parsec.so
 lib/mysql/plugin/password_reuse_check.so
+lib/mysql/plugin/plugin_name_ascii.so
+lib/mysql/plugin/plugin_name_non_ascii.so
 lib/mysql/plugin/provider_bzip2.so
 lib/mysql/plugin/provider_lz4.so
 lib/mysql/plugin/provider_lzma.so
@@ -226,6 +225,10 @@ lib/mysql/plugin/type_test.so
 %%WSREP%%lib/mysql/plugin/wsrep_info.so
 libexec/mariadbd
 libexec/mysqld
+share/cmake/mariadb-plugin/mariadb-plugin-config.cmake
+share/cmake/mariadb-plugin/mariadb-plugin-defines.cmake
+share/cmake/mariadb-plugin/mariadb-plugin-targets-release.cmake
+share/cmake/mariadb-plugin/mariadb-plugin-targets.cmake
 @comment %%S3%%share/man/man1/aria_s3_copy.1.gz
 share/man/man1/aria_chk.1.gz
 share/man/man1/aria_dump_log.1.gz
@@ -275,7 +278,6 @@ share/man/man8/mysqld.8.gz
 share/aclocal/mysql.m4
 %%PORTDOCS%%%%DOCSDIR%%/CREDITS
 %%PORTDOCS%%%%DOCSDIR%%/INSTALL-BINARY
-%%PORTDOCS%%%%WSREP%%%%DOCSDIR%%/README-wsrep
 %%PORTDOCS%%%%DOCSDIR%%/README.md
 %%PORTDOCS%%%%DOCSDIR%%/THIRDPARTY
 %%MROONGA%%%%PORTDOCS%%%%DOCSDIR%%/README-groonga.md

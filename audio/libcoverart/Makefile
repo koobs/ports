@@ -1,6 +1,6 @@
 PORTNAME=	libcoverart
 PORTVERSION=	1.0.0
-PORTREVISION=	6
+PORTREVISION=	7
 CATEGORIES=	audio
 MASTER_SITES=	https://github.com/metabrainz/${PORTNAME}/releases/download/release-${PORTVERSION}/
 
@@ -10,10 +10,13 @@ WWW=		https://coverartarchive.org/
 
 LICENSE=	LGPL20
 
+DEPRECATED=	Abandoned upstream, does not build with CMake 4
+EXPIRATION_DATE=2026-11-30
+
 LIB_DEPENDS=	libjansson.so:devel/jansson \
 		libneon.so:www/neon
 
-USES=		compiler:c11 cmake:insource pathfix
+USES=		compiler:c11 cmake:insource
 USE_CSTD=	c99
 USE_CXXSTD=	c++98
 USE_LDCONFIG=	yes

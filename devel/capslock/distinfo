@@ -1,5 +1,5 @@
-TIMESTAMP = 1737089598
-SHA256 (go/devel_capslock/capslock-v0.2.7/v0.2.7.mod) = 04149d3bb2743c153638232fef17be7662e5645edef461207d82927a48060121
-SIZE (go/devel_capslock/capslock-v0.2.7/v0.2.7.mod) = 414
-SHA256 (go/devel_capslock/capslock-v0.2.7/v0.2.7.zip) = 5988ef1679a62dd0a2a03e2381144ef9403971198a01bf9f2d56cb15ef2e3b23
-SIZE (go/devel_capslock/capslock-v0.2.7/v0.2.7.zip) = 151587
+TIMESTAMP = 1792420259
+SHA256 (go/devel_capslock/capslock-v0.3.4/v0.3.4.mod) = 59aa4a7fa221ccedfa04d7d13bffd40a7c2cfb58dde809cfc535fa525f45375c
+SIZE (go/devel_capslock/capslock-v0.3.4/v0.3.4.mod) = 415
+SHA256 (go/devel_capslock/capslock-v0.3.4/v0.3.4.zip) = 795a3d84494d128c1cd58b094d8ad1500f5d2d7e9dec7661c9e02e47f9eeb78c
+SIZE (go/devel_capslock/capslock-v0.3.4/v0.3.4.zip) = 161366

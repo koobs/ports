@@ -1,7 +1,7 @@
 PORTNAME=	gnuradio
 DISTVERSIONPREFIX=	v
 DISTVERSION=	3.10.12.0
-PORTREVISION=	1
+PORTREVISION=	16
 CATEGORIES=	comms astro hamradio
 
 MAINTAINER=	hamradio@FreeBSD.org
@@ -10,7 +10,7 @@ WWW=		https://www.gnuradio.org/
 
 LICENSE=	GPLv3
 
-BUILD_DEPENDS=	${PYNUMPY} \
+BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numpy>=1.16:math/py-numpy@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}jsonschema>0:devel/py-jsonschema@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}lxml>0:devel/py-lxml@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pyqtgraph>0:graphics/py-pyqtgraph@${PY_FLAVOR} \
@@ -36,7 +36,7 @@ BUILD_DEPENDS=	${PYNUMPY} \
 		xdg-open:devel/xdg-utils
 LIB_DEPENDS=	libad9361.so:misc/libad9361-iio \
 		libasound.so:audio/alsa-lib \
-		libboost_system.so:devel/boost-libs \
+		libboost_thread.so:devel/boost-libs \
 		libcodec2.so:audio/codec2 \
 		libfftw3f.so:math/fftw3-float \
 		libfmt.so:devel/libfmt \
@@ -55,7 +55,7 @@ LIB_DEPENDS=	libad9361.so:misc/libad9361-iio \
 RUN_DEPENDS:=	${BUILD_DEPENDS}
 
 USES=		cmake compiler:c++14-lang desktop-file-utils fortran gnome \
-		iconv localbase:ldflags pathfix perl5 pkgconfig pyqt:5 python \
+		iconv localbase:ldflags perl5 pkgconfig pyqt:5 python \
 		qt:5 shared-mime-info shebangfix
 
 SHEBANG_FILES=	gnuradio-runtime/python/gnuradio/ctrlport/gr-ctrlport-monitor \
@@ -71,7 +71,10 @@ CMAKE_ARGS+=	-DCMAKE_INSTALL_RPATH:STRING="${LOCALBASE}/lib/gcc${_GCC_VER}" \
 		-DICONV_PREFIX:STRING="${ICONV_PREFIX}" \
 		-DLOCALBASE:STRING="${LOCALBASE}" \
 		-DPYTHON_EXECUTABLE:STRING="${PYTHON_CMD}" \
-		-DXMLTO_EXECUTABLE:STRING=minixmlto
+		-DXMLTO_EXECUTABLE:STRING=minixmlto \
+		-DQWT_LIBRARIES=${LOCALBASE}/lib/qt5/libqwt.so \
+		-DQWT_INCLUDE_DIRS=${LOCALBASE}/include/qt5/qwt6 \
+		-DENABLE_GR_QTGUI=ON
 # for detailed debugging uncomment the next line
 #CMAKE_ARGS+=	--debug-output --trace
 CFLAGS+=	-Wno-deprecated
@@ -81,9 +84,12 @@ USE_GNOME=	gtk30
 USE_GITHUB=	yes
 USE_PYQT=	pyqt5
 USE_QT=		buildtools core gui qmake widgets
+#USE_QT=		base svg tools
 USE_LDCONFIG=	yes
 LIBSTRIP_FILES=	analog audio blocks channels digital dtv fec fft filter pmt \
 		qtgui runtime trellis video-sdl vocoder wavelet
+
+PORTDOCS=	*
 
 OPTIONS_DEFINE=	DOCS UHD
 OPTIONS_SUB=	yes

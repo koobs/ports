@@ -1,5 +1,5 @@
 PORTNAME=	jh2
-PORTVERSION=	5.0.9
+PORTVERSION=	5.0.15
 PORTREVISION=	2
 CATEGORIES=	www python
 MASTER_SITES=	PYPI \
@@ -22,5 +22,6 @@ USE_PYTHON=	autoplist concurrent pep517
 
 CARGO_BUILD=	no
 CARGO_INSTALL=	no
+CARGO_TEST=	no
 
 .include <bsd.port.mk>

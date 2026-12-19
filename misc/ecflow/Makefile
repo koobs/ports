@@ -1,6 +1,6 @@
 PORTNAME=	ecflow
-DISTVERSION=	5.13.0
-PORTREVISION=	3
+DISTVERSION=	5.17.0
+PORTREVISION=	1
 CATEGORIES=	misc
 MASTER_SITES=	https://confluence.ecmwf.int/download/attachments/8650755/
 DISTNAME=	ecFlow-${DISTVERSION}-Source
@@ -11,8 +11,6 @@ WWW=		https://confluence.ecmwf.int/display/ECFLOW/ecflow+home
 
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
-
-BROKEN=		fails to build with boost-1.86+
 
 PY_DEPENDS=	${PYTHON_PKGNAMEPREFIX}boost-libs>0:devel/boost-python-libs@${PY_FLAVOR}
 BUILD_DEPENDS=	bash:shells/bash \
@@ -26,7 +24,10 @@ USE_GL=		gl opengl
 
 SHEBANG_GLOB=	*.sh *.in *.py
 
-CMAKE_OFF=	ENABLE_STATIC_BOOST_LIBS ENABLE_TESTS ENABLE_ALL_TESTS
+CMAKE_OFF=	ENABLE_STATIC_BOOST_LIBS \
+		ENABLE_PYTHON \
+		ENABLE_TESTS \
+		ENABLE_ALL_TESTS
 
 CXXFLAGS_armv7=	-fPIC # attempt to work around compilation failure, see https://jira.ecmwf.int/browse/SUP-3688
 CXXFLAGS_i386=	-fPIC # attempt to work around compilation failure, see https://jira.ecmwf.int/browse/SUP-3688

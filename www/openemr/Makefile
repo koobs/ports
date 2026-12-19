@@ -1,7 +1,8 @@
 PORTNAME=	openemr
-PORTVERSION=	7.0.3
+PORTVERSION=	8.5.0
+PORTREVISION=	1
 CATEGORIES=	www
-MASTER_SITES=	SF/openemr/OpenEMR%20Current/${PORTVERSION}/
+MASTER_SITES=	SF/openemr/v${PORTVERSION:S|.|_|g}/
 PKGNAMESUFFIX=	${PHP_PKGNAMESUFFIX}
 
 MAINTAINER=	wen@FreeBSD.org
@@ -15,6 +16,7 @@ USES=		cpe php:flavors
 USE_PHP=	ctype curl gd json ldap mcrypt \
 		mbstring openssl pdo pdo_mysql \
 		session xml xmlreader xmlrpc xsl zip zlib
+IGNORE_WITH_PHP=	86
 
 NO_BUILD=	yes
 PLIST=		${WRKDIR}/plist

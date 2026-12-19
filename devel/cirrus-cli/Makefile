@@ -1,13 +1,14 @@
 PORTNAME=	cirrus-cli
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.139.2
+DISTVERSION=	1.0.0
+PORTREVISION=	5
 CATEGORIES=	devel
 
 MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Command line interface for Cirrus CI
 WWW=		https://github.com/cirruslabs/cirrus-cli
 
-LICENSE=	AGPLv3
+LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		go:modules

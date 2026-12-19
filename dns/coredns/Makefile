@@ -1,7 +1,7 @@
 PORTNAME=	coredns
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.12.1
-PORTREVISION=	1
+DISTVERSION=	1.15.0
+PORTREVISION=	2
 CATEGORIES=	dns
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -12,7 +12,9 @@ WWW=		https://coredns.io \
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:1.23,modules
+USES=		cpe go:modules
+
+CPE_VENDOR=	coredns.io
 
 GO_MODULE=	github.com/${PORTNAME}/${PORTNAME}
 

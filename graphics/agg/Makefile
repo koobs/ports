@@ -1,9 +1,9 @@
 PORTNAME=	agg
 DISTVERSION=	2.7.0
-PORTREVISION=	0
+PORTREVISION=	1
 CATEGORIES=	graphics
 
-MAINTAINER=	dinoex@FreeBSD.org
+MAINTAINER=	fuz@FreeBSD.org
 COMMENT=	High Quality Rendering Engine for C++
 WWW=		https://github.com/clausecker/agg
 

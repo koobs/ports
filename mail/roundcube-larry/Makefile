@@ -1,5 +1,6 @@
 PORTNAME=	larry
-DISTVERSION=	1.6.1
+DISTVERSION=	1.6.1-3
+DISTVERSIONSUFFIX=	-g03ccd35
 CATEGORIES?=	mail www
 PKGNAMEPREFIX=	roundcube-
 PKGNAMESUFFIX=	${PHP_PKGNAMESUFFIX}
@@ -10,14 +11,11 @@ WWW=		https://github.com/roundcube/larry/
 
 LICENSE=	GPLv3+
 
-USES=		cpe php:flavors
+USES=		php:flavors
 
 RUN_DEPENDS=	roundcube${PHP_PKGNAMESUFFIX}>=1.6.0:mail/roundcube@${PHP_FLAVOR}
 NO_ARCH=	yes
 NO_BUILD=	yes
-
-CPE_PRODUCT=	webmail
-CPE_VENDOR=	roundcube
 
 WWWDIR=		${PREFIX}/www/${PKGNAMEPREFIX:S/-//}/skins/${PORTNAME}
 

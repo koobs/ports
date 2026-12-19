@@ -20,6 +20,8 @@ rcvar=${name}_enable
 
 load_rc_config $name
 
+export PATH="${PATH}:%%LOCALBASE%%/bin:%%LOCALBASE%%/sbin"
+
 : ${bareos_dir_enable="NO"}
 : ${bareos_dir_flags="-u bareos -g bareos -v"}
 : ${bareos_dir_config="%%PREFIX%%/etc/bareos/"}
@@ -42,7 +44,7 @@ bareos_start_precmd() {
 
 bareos_dir_configtest() {
 	echo "Performing sanity check on ${bareos_dir_config} configuration:"
-	eval ${command} -t
+	eval ${command} -c ${bareos_dir_config} -t
 }
 
 bareos_dir_reload() {

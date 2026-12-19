@@ -1,5 +1,5 @@
 PORTNAME=	minisign
-PORTVERSION=	0.12
+PORTVERSION=	2.0.1
 CATEGORIES=	security
 MASTER_SITES=	https://github.com/jedisct1/minisign/releases/download/${PORTVERSION}/
 
@@ -16,7 +16,6 @@ LIB_DEPENDS=	libsodium.so:security/libsodium
 USES=		cmake localbase pkgconfig
 
 CMAKE_OFF=	BUILD_STATIC_EXECUTABLES STATIC_LIBSODIUM
-NO_WRKSUBDIR=	yes
 
 PLIST_FILES=	bin/minisign \
 		share/man/man1/minisign.1.gz

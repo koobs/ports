@@ -1,6 +1,6 @@
---- base/synchronization/lock_impl.h.orig	2025-05-06 12:23:00 UTC
+--- base/synchronization/lock_impl.h.orig	2026-12-02 00:03:02 UTC
 +++ base/synchronization/lock_impl.h
-@@ -110,6 +110,10 @@ void LockImpl::Unlock() {
+@@ -132,6 +132,10 @@ void LockImpl::Unlock() {
  }
  
  #elif BUILDFLAG(IS_POSIX) || BUILDFLAG(IS_FUCHSIA)
@@ -10,8 +10,8 @@
 +#endif
  
  #if DCHECK_IS_ON()
- BASE_EXPORT void dcheck_trylock_result(int rv);
-@@ -130,6 +134,9 @@ void LockImpl::Unlock() {
+ BASE_EXPORT void LogTryLockFailure(int rv);
+@@ -164,6 +168,9 @@ void LockImpl::Unlock() {
    dcheck_unlock_result(rv);
  #endif
  }

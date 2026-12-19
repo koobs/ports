@@ -1,5 +1,6 @@
 PORTNAME=	pgpdump
-PORTVERSION=	0.36
+PORTVERSION=	0.38
+PORTREVISION=	1
 CATEGORIES=	security
 MASTER_SITES=	https://www.mew.org/~kazu/proj/pgpdump/
 
@@ -9,7 +10,6 @@ WWW=		https://www.mew.org/~kazu/proj/pgpdump/en/ \
 		https://github.com/kazu-yamamoto/pgpdump
 
 LICENSE=	BSD3CLAUSE
-LICENSE_FILE=	${WRKSRC}/COPYRIGHT
 
 USES=		cpe
 

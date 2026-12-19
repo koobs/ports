@@ -1,6 +1,6 @@
 PORTNAME=	guake
 PORTVERSION=	3.7.0
-PORTREVISION=	2
+PORTREVISION=	4
 CATEGORIES=	x11 python
 MASTER_SITES=	PYPI
 
@@ -14,11 +14,11 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pbr>0:devel/py-pbr@${PY_FLAVOR} \
 		gsettings-desktop-schemas>0:devel/gsettings-desktop-schemas
 
-RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}cairo>0:graphics/py-cairo@${PY_FLAVOR} \
+RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pycairo>0:graphics/py-pycairo@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}dbus>0:devel/py-dbus@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}notify2>0:devel/py-notify2@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pbr>0:devel/py-pbr@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}xdg>0:devel/py-xdg@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}pyxdg>0:devel/py-pyxdg@${PY_FLAVOR} \
 		gnome-settings-daemon>0:sysutils/gnome-settings-daemon \
 		gsettings-desktop-schemas>0:devel/gsettings-desktop-schemas \
 		keybinder-gtk3>0:x11/keybinder-gtk3 \
@@ -26,7 +26,7 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}cairo>0:graphics/py-cairo@${PY_FLAVOR} \
 		libnotify>0:devel/libnotify \
 		libwnck3>0:x11-toolkits/libwnck3
 
-USES=		desktop-file-utils gettext gmake gnome libtool localbase \
+USES=		cpe desktop-file-utils gettext gmake gnome libtool localbase \
 		pkgconfig python shebangfix
 USE_GNOME=	cairo dconf glib20 gtk30 pygobject3 vte3
 USE_PYTHON=	distutils noflavors

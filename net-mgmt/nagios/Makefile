@@ -1,10 +1,10 @@
 PORTNAME=	nagios
 PORTVERSION=	3.5.1
-PORTREVISION=	12
+PORTREVISION=	13
 CATEGORIES=	net-mgmt
 MASTER_SITES=	SF/${PORTNAME}/${PORTNAME}-3.x/${PORTNAME}-${PORTVERSION}
 
-MAINTAINER=	joneum@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Powerful network monitoring system
 WWW=		https://www.nagios.org/
 

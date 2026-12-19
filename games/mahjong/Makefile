@@ -1,5 +1,6 @@
 PORTNAME=	mahjong
-PORTVERSION=	1.17
+PORTVERSION=	1.17.2
+PORTREVISION=	1
 CATEGORIES=	games net
 MASTER_SITES=	http://mahjong.julianbradfield.org/Source/%SUBDIR%/
 DISTNAME=	mj-${PORTVERSION}-src
@@ -10,9 +11,13 @@ WWW=		https://mahjong.julianbradfield.org/
 
 LICENSE=	GPLv2+
 
-USES=		compiler:c++11-lang gmake gnome perl5 pkgconfig
+RUN_DEPENDS=	gdk-pixbuf-extra>0:graphics/gdk-pixbuf-extra
+
+USES=		compiler:c++11-lang cpe gmake gnome perl5 pkgconfig
 USE_GNOME=	gtk20
 USE_PERL5=	build
+CPE_VENDOR=	nicolas_boullis
+CPE_PRODUCT=	mah-jong
 MAKE_ENV=	CCLINK="${CC}" CDEBUGFLAGS="${CFLAGS}" PERL="${PERL}"
 
 PLIST_FILES=	bin/mj-server bin/mj-player bin/xmj \

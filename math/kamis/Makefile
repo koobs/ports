@@ -1,11 +1,12 @@
 PORTNAME=	kamis
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.1
+DISTVERSION=	3.2
 CATEGORIES=	math
 
 MAINTAINER=	yuri@FreeBSD.org
 COMMENT=	Maximum independent sets and vertex covers of large sparse graphs
-WWW=		https://karlsruhemis.github.io/
+WWW=		https://karlsruhemis.github.io/ \
+		https://github.com/KarlsruheMIS/KaMIS
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
@@ -27,5 +28,7 @@ PLIST_FILES=	bin/graphchecker \
 		bin/online_mis \
 		bin/redumis \
 		bin/sort_adjacencies
+
+CMAKE_ARGS=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5 # CMake 4.5 compatibility, see https://github.com/KarlsruheMIS/KaMIS/issues/58
 
 .include <bsd.port.mk>

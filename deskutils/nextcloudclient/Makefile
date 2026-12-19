@@ -1,6 +1,7 @@
 PORTNAME=	nextcloudclient
-PORTVERSION=	3.16.6
+PORTVERSION=	35.0.3
 DISTVERSIONPREFIX=	v
+PORTREVISION=	2
 CATEGORIES=	deskutils
 
 MAINTAINER=	mr@FreeBSD.org
@@ -11,20 +12,24 @@ LICENSE=	GPLv2
 
 BUILD_DEPENDS=	inkscape:graphics/inkscape
 LIB_DEPENDS=	libinotify.so:devel/libinotify \
-		libqt6keychain.so:security/qtkeychain@qt6 \
+		libkdsingleapplication-qt6.so:devel/kdsingleapplication \
+		libqt6keychain.so:security/qtkeychain \
 		libxkbcommon.so:x11/libxkbcommon \
 		libp11.so:security/libp11
 
-USES=		cmake:noninja compiler:c++20-lang desktop-file-utils gl gmake \
+USES=		cmake:noninja compiler:c++20-lang cpe desktop-file-utils gl gmake \
 		gnome iconv kde:6 localbase:ldflags pkgconfig qt:6 shared-mime-info \
 		sqlite ssl
+CPE_PRODUCT=	desktop
+CPE_VENDOR=	nextcloud
 USE_CXXSTD=	c++20
 USE_GL=		opengl
-USE_KDE=	archive
+USE_KDE=	archive ecm:build
 USE_LDCONFIG=	yes
-USE_QT=		5compat base declarative positioning svg websockets
+USE_QT=		5compat base declarative positioning svg websockets tools:build
 CMAKE_ARGS=	-DBUILD_UPDATER:BOOL=OFF \
 		-DWITH_STACK_PROTECTOR:BOOL=OFF
+CXXFLAGS+=	-fPIC
 
 PLIST_SUB=	VERSION=${PORTVERSION}
 
@@ -32,24 +37,18 @@ USE_GITHUB=	yes
 GH_ACCOUNT=	nextcloud
 GH_PROJECT=	desktop
 
-OPTIONS_DEFINE=			DOCS DEBUG GNOME GUIADDONS KDE WEBENGINE
+OPTIONS_DEFINE=			DEBUG GNOME GUIADDONS KDE WEBENGINE
 OPTIONS_DEFAULT=		GNOME GUIADDONS
 OPTIONS_DEFAULT_aarch64=	WEBENGINE
 OPTIONS_DEFAULT_amd64=		WEBENGINE
 OPTIONS_DEFAULT_i386=		WEBENGINE
+OPTIONS_DEFAULT_powerpc64le=	WEBENGINE
 
 OPTIONS_SUB=	yes
 
 GUIADDONS_DESC=		Use KDE guiaddons (implies KDE)
 KDE_DESC=		KDE desktop environment support
 WEBENGINE_DESC=		Use Webengine to provide web login flow
-
-DOCS_BUILD_DEPENDS=	sphinx-build:textproc/py-sphinx \
-			doxygen:devel/doxygen
-DOCS_USES=		tex
-DOCS_USE=		TEX=dvipsk:build,latex:build
-DOCS_CMAKE_BOOL=	WITH_DOC
-DOCS_VARS=		PORTDOCS=*
 
 GNOME_CMAKE_BOOL=	BUILD_SHELL_INTEGRATION_NAUTILUS
 
@@ -80,9 +79,5 @@ post-patch-GUIADDONS-off:
 
 pre-configure:
 	@(cd ${WRKSRC} && ${CP} -f sync-exclude.lst sync-exclude.lst.sample)
-
-post-install:
-	@${MKDIR} ${STAGEDIR}${EXAMPLESDIR}
-	${INSTALL_DATA} ${WRKSRC}/sync-exclude.lst ${STAGEDIR}${EXAMPLESDIR}
 
 .include <bsd.port.post.mk>

@@ -1,0 +1,41 @@
+PORTNAME=		register-dnsclient
+PORTVERSION=	20261215
+CATEGORIES=		dns
+DISTFILES=
+
+MAINTAINER=		michaelo@FreeBSD.org
+COMMENT=		Perform dynamic DNS registration of this host via GSS-TSIG
+
+LICENSE=	APACHE20
+
+RUN_DEPENDS=		nsupdate:dns/bind-tools
+
+NO_ARCH=		yes
+NO_BUILD=		yes
+
+SUB_FILES=		crontab pkg-install ${PORTNAME} ${PORTNAME}.8 ${PORTNAME}.conf.5
+SUB_LIST=		PORTNAME=${PORTNAME} GSSAPIBASE=${GSSAPIBASEDIR}
+
+PLIST_SUB=		PORTNAME=${PORTNAME}
+
+OPTIONS_DEFAULT=	GSSAPI_BASE
+OPTIONS_SINGLE=		GSSAPI
+OPTIONS_SINGLE_GSSAPI=	GSSAPI_BASE GSSAPI_HEIMDAL GSSAPI_MIT
+
+GSSAPI_BASE_USES=		gssapi
+GSSAPI_HEIMDAL_USES=	gssapi:heimdal
+GSSAPI_MIT_USES=		gssapi:mit
+
+do-install:
+	@${MKDIR} ${STAGEDIR}${PREFIX}/etc/cron.d
+	@${MKDIR} ${STAGEDIR}${PREFIX}/share/man/man8
+	@${MKDIR} ${STAGEDIR}${PREFIX}/share/man/man5
+	${INSTALL_SCRIPT} ${WRKDIR}/${PORTNAME} ${STAGEDIR}${PREFIX}/sbin
+	${INSTALL_DATA} ${FILESDIR}/${PORTNAME}.nsupdate.sample ${STAGEDIR}${PREFIX}/etc
+	${INSTALL_DATA} ${WRKDIR}/crontab ${STAGEDIR}${PREFIX}/etc/cron.d/${PORTNAME}
+	${INSTALL_MAN} ${WRKDIR}/${PORTNAME}.8 ${STAGEDIR}${PREFIX}/share/man/man8
+	${INSTALL_MAN} ${WRKDIR}/${PORTNAME}.conf.5 ${STAGEDIR}${PREFIX}/share/man/man5
+	${GZIP_CMD} ${STAGEDIR}${PREFIX}/share/man/man8/${PORTNAME}.8
+	${GZIP_CMD} ${STAGEDIR}${PREFIX}/share/man/man5/${PORTNAME}.conf.5
+
+.include <bsd.port.mk>

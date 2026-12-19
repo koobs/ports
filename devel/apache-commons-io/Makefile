@@ -1,5 +1,5 @@
 PORTNAME=	commons-io
-DISTVERSION=	2.19.0
+DISTVERSION=	2.22.0
 CATEGORIES=	devel java
 MASTER_SITES=	APACHE_COMMONS_BINARIES
 PKGNAMEPREFIX=	apache-
@@ -12,7 +12,10 @@ WWW=		https://commons.apache.org/proper/commons-io/
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
-USES=		java
+USES=		cpe java
+
+CPE_VENDOR=	apache
+CPE_PRODUCT=	${PORTNAME:tl:S/-/_/g}
 
 NO_ARCH=	yes
 NO_BUILD=	yes

@@ -1,16 +1,19 @@
 PORTNAME=	ansi
-PORTVERSION=	1.5.0
+PORTVERSION=	1.6.1
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
 MAINTAINER=	ruby@FreeBSD.org
 COMMENT=	Gem enabling ANSI code based colorization and stylization of output
-WWW=		https://rubyworks.github.io/ansi/
+WWW=		https://github.com/rubyworks/ansi
 
 LICENSE=	BSD2CLAUSE
+LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
-NO_ARCH=	yes
+RUN_DEPENDS=	rubygem-logger>=0:devel/rubygem-logger
 
 USES=		gem
+
+NO_ARCH=	yes
 
 .include <bsd.port.mk>

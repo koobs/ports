@@ -1,5 +1,5 @@
 PORTNAME=	conky
-PORTVERSION=	1.22.2
+PORTVERSION=	1.27.1
 DISTVERSIONPREFIX=	v
 CATEGORIES=	sysutils
 
@@ -16,6 +16,7 @@ LIB_DEPENDS=	libinotify.so:devel/libinotify
 
 USES=		cmake compiler:c++11-lib cpe gettext-runtime iconv \
 		localbase:ldflags lua:53 pkgconfig tar:bzip2
+
 USE_GITHUB=	yes
 GH_ACCOUNT=	brndnmtthws
 
@@ -24,7 +25,8 @@ CMAKE_ARGS=	-DAPP_SED=${LOCALBASE}/bin/gsed \
 		-DBUILD_HDDTEMP:BOOL=false \
 		-DBUILD_IBM:BOOL=false \
 		-DBUILD_IOSTATS:BOOL=false \
-		-DBUILD_PORT_MONITORS:BOOL=false
+		-DBUILD_PORT_MONITORS:BOOL=false \
+		-DRELEASE:BOOL=true
 CONFLICTS?=	conky-awesome
 
 SLAVEDIRS=	sysutils/conky-awesome

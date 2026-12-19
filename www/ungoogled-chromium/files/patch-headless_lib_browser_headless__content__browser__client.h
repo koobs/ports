@@ -1,6 +1,6 @@
---- headless/lib/browser/headless_content_browser_client.h.orig	2025-04-15 08:30:07 UTC
+--- headless/lib/browser/headless_content_browser_client.h.orig	2026-11-30 23:13:45 UTC
 +++ headless/lib/browser/headless_content_browser_client.h
-@@ -47,7 +47,7 @@ class HeadlessContentBrowserClient : public content::C
+@@ -49,7 +49,7 @@ class HeadlessContentBrowserClient : public content::C
    CreateDevToolsManagerDelegate() override;
    content::GeneratedCodeCacheSettings GetGeneratedCodeCacheSettings(
        content::BrowserContext* context) override;

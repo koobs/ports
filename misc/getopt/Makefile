@@ -1,9 +1,8 @@
 PORTNAME=	getopt
-PORTVERSION=	1.1.6
-PORTREVISION=	2
+PORTVERSION=	2.42.4
 CATEGORIES=	misc
-MASTER_SITES=	KERNEL_ORG/linux/utils/util-linux/v${UTIL_LINUX_PORTVERSION:R}/
-DISTNAME=	util-linux-${UTIL_LINUX_PORTVERSION}
+MASTER_SITES=	KERNEL_ORG/linux/utils/util-linux/v${PORTVERSION:R}/
+DISTNAME=	util-linux-${PORTVERSION}
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	Replacement for getopt(1) that supports GNU-style long options
@@ -12,7 +11,9 @@ WWW=		https://github.com/util-linux/util-linux
 LICENSE=	GPLv2
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		gmake pkgconfig shebangfix tar:xz
+USES=		cpe pkgconfig shebangfix tar:xz
+CPE_VENDOR=	kernel
+CPE_PRODUCT=	util-linux
 
 CONFIGURE_ARGS=	--disable-asciidoc \
 		--disable-all-programs \
@@ -20,13 +21,14 @@ CONFIGURE_ARGS=	--disable-asciidoc \
 		--disable-nls \
 		--disable-makeinstall-chown \
 		--disable-makeinstall-setuid \
-		--with-pkgconfigdir=${PREFIX}/libdata/pkgconfig
+		--with-pkgconfigdir=${PREFIX}/libdata/pkgconfig \
+		${CONFIGURE_ARGS_${ARCH}}
+CONFIGURE_ARGS_i386=	--disable-year2038
 GNU_CONFIGURE=	yes
 
 SHEBANG_FILES=	misc-utils/getopt-example.bash
 
-UTIL_LINUX_PORTVERSION=	2.39.4
-
-OPTIONS_DEFINE=	DOCS
+OPTIONS_DEFINE=	EXAMPLES
+OPTIONS_SUB=	yes
 
 .include <bsd.port.mk>

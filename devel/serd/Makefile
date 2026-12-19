@@ -1,9 +1,9 @@
 PORTNAME=	serd
-DISTVERSION=	0.32.4
+DISTVERSION=	0.32.10
 CATEGORIES=	devel
 MASTER_SITES=	http://download.drobilla.net/
 
-MAINTAINER=	meka@tilda.center
+MAINTAINER=	meka@sys.it.com
 COMMENT=	C library for RDF syntax
 WWW=		https://drobilla.net/software/serd.html
 
@@ -16,6 +16,6 @@ USE_LDCONFIG=	yes
 MESON_ARGS=	-Ddocs=disabled
 BINARY_ALIAS=	python3=${PYTHON_CMD}
 
-PLIST_SUB=	VERSION=${PORTVERSION}
+PLIST_SUB=	VERSION=${DISTVERSION}
 
 .include <bsd.port.mk>

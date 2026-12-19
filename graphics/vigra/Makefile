@@ -1,10 +1,10 @@
 PORTNAME=	vigra
-DISTVERSIONPREFIX=v
-DISTVERSION=	1.12.1
-PORTREVISION=	1
+DISTVERSIONPREFIX=	Version-
+DISTVERSION=	1-12-4
+PORTREVISION=	2
 CATEGORIES=	graphics
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	fuz@FreeBSD.org
 COMMENT=	VIGRA stands for "Vision with Generic Algorithms"
 WWW=		https://ukoethe.github.io/vigra/
 
@@ -14,17 +14,21 @@ LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 LIB_DEPENDS=	libImath.so:math/Imath \
 		libsz.so:science/libaec
 
-USES=		cmake compiler:c++14-lang python:run shebangfix
+USES=		cmake compiler:c++14-lang cpe python:run shebangfix
 USE_GITHUB=	yes
 GH_ACCOUNT=	ukoethe
-GH_TAGNAME=	8acd73a
 USE_LDCONFIG=	yes
+
+CPE_VENDOR=	vigra_computer_vision_library_project
+CPE_PRODUCT=	vigra_computer_vision_library
 
 CFLAGS+=	-I${LOCALBASE}/include/Imath
 
 CMAKE_ARGS=	-DDEPENDENCY_SEARCH_PREFIX:PATH=${LOCALBASE} \
 		-DDOCINSTALL:PATH=${DOCSDIR_REL}
 SHEBANG_FILES=	config/vigra-config.in
+
+PLIST_SUB=	PORTVERSION=${PORTVERSION}
 
 OPTIONS_DEFINE=		HDF5 OPENEXR NUMPY DOCS FFTW
 OPTIONS_DEFAULT=	HDF5 OPENEXR FFTW ${OPTIONS_GROUP_IMAGEFORMATS}
@@ -42,10 +46,8 @@ OPENEXR_LIB_DEPENDS=	libOpenEXR.so:graphics/openexr
 NUMPY_DESC=		NumPy mathematical computing (USE Fortran/GCC47+)
 NUMPY_CMAKE_BOOL=	WITH_VIGRANUMPY
 NUMPY_USES=		compiler:gcc-c++11-lib python:build
-NUMPY_BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}nose>0:devel/py-nose@${PY_FLAVOR} \
-			${PYNUMPY}
-NUMPY_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}nose>0:devel/py-nose@${PY_FLAVOR} \
-			${PYNUMPY}
+NUMPY_BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numpy>=1.16:math/py-numpy@${PY_FLAVOR}
+NUMPY_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}numpy>=1.16:math/py-numpy@${PY_FLAVOR}
 NUMPY_LIB_DEPENDS=	${PY_BOOST}
 # On FreeBSD < 11 libc++ lacks support for sized delete operators.
 # GCC dropped the builtin version of these operators in 6+ by

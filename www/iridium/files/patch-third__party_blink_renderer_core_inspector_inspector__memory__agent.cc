@@ -1,6 +1,6 @@
---- third_party/blink/renderer/core/inspector/inspector_memory_agent.cc.orig	2025-05-07 06:48:23 UTC
+--- third_party/blink/renderer/core/inspector/inspector_memory_agent.cc.orig	2026-11-17 21:17:00 UTC
 +++ third_party/blink/renderer/core/inspector/inspector_memory_agent.cc
-@@ -192,7 +192,7 @@ InspectorMemoryAgent::GetSamplingProfileById(uint32_t 
+@@ -210,7 +210,7 @@ InspectorMemoryAgent::GetSamplingProfileById(
  
  Vector<String> InspectorMemoryAgent::Symbolize(
      const std::vector<const void*>& addresses) {

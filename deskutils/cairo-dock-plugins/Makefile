@@ -1,27 +1,30 @@
 PORTNAME=	cairo-dock-plugins
-DISTVERSION=	3.5.2
-PORTREVISION=	1
+DISTVERSION=	3.7.0
 CATEGORIES=	deskutils
 
-MAINTAINER=	nxjoseph@protonmail.com
+MAINTAINER=	laurent@FreeBSD.org
 COMMENT=	Cairo-Dock-Plugins for Cairo-Dock
-WWW=		https://www.glx-dock.org/
+WWW=		https://github.com/Cairo-Dock/cairo-dock-core/wiki/
 
 LICENSE=	GPLv3+
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-LIB_DEPENDS=	libcurl.so:ftp/curl \
-		libdbus-1.so:devel/dbus \
-		libdbus-glib-1.so:devel/dbus-glib \
+BUILD_DEPENDS=	cairo-dock=${PKGVERSION}:deskutils/cairo-dock
+LIB_DEPENDS=	libayatana-ido3-0.4.so:devel/ayatana-ido \
+		libayatana-indicator3.so:devel/libayatana-indicator \
+		libcurl.so:ftp/curl \
 		libdbusmenu-glib.so:devel/libdbusmenu \
 		libdbusmenu-gtk3.so:devel/libdbusmenu \
-		libgldi.so:deskutils/cairo-dock \
+		libgio-2.0.so:devel/glib20 \
 		libharfbuzz.so:print/harfbuzz \
+		libjson-c.so:devel/json-c \
+		libsecret-1.so:security/libsecret \
 		libwayland-client.so:graphics/wayland
-RUN_DEPENDS=	wget:ftp/wget
+RUN_DEPENDS=	cairo-dock=${PKGVERSION}:deskutils/cairo-dock \
+		wget:ftp/wget
 
-USES=		cmake gettext-tools gl gnome localbase:ldflags pkgconfig python \
-		ssl xorg
+USES=		cmake gettext-tools gl gnome libarchive localbase:ldflags \
+		pkgconfig python xorg
 USE_GITHUB=	yes
 GH_ACCOUNT=	Cairo-Dock
 GH_PROJECT=	cairo-dock-plug-ins
@@ -107,6 +110,11 @@ post-patch:
 		${WRKSRC}/Dbus/data/cairo-dock-launcher-API-daemon.py
 	@${FIND} ${WRKSRC} -type f \( -name "*.c" -o -name "*.conf" -o -name netspeed \
 		-o -name nvidia-config -o -name "*.sh" -o -name "*.rb" \) | \
-		${XARGS} ${REINPLACE_CMD} -i.orig -e 's|/bin/bash|${LOCALBASE}/bin/bash|g; s|/usr/bin/python|${PYTHON_CMD}|g; s|/usr/bin/ruby|${LOCALBASE}/bin/ruby|g; s|/usr/share/applications|${LOCALBASE}/share/applications|g; s|/usr/share/cairo-dock|${LOCALBASE}/share/cairo-dock|g'
+		${XARGS} ${REINPLACE_CMD} -i.orig -e '\
+				s|/bin/bash|${LOCALBASE}/bin/bash|g; \
+				s|/usr/bin/python|${PYTHON_CMD}|g; \
+				s|/usr/bin/ruby|${LOCALBASE}/bin/ruby|g; \
+				s|/usr/share/applications|${LOCALBASE}/share/applications|g; \
+				s|/usr/share/cairo-dock|${LOCALBASE}/share/cairo-dock|g'
 
 .include <bsd.port.mk>

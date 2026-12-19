@@ -1,6 +1,6 @@
---- remoting/host/policy_watcher.cc.orig	2025-05-31 17:16:41 UTC
+--- remoting/host/policy_watcher.cc.orig	2026-10-31 12:09:36 UTC
 +++ remoting/host/policy_watcher.cc
-@@ -182,7 +182,7 @@ base::Value::Dict PolicyWatcher::GetDefaultPolicies() 
+@@ -182,7 +182,7 @@ base::DictValue PolicyWatcher::GetDefaultPolicies() {
    result.Set(key::kRemoteAccessHostAllowEnterpriseFileTransfer, false);
    result.Set(key::kClassManagementEnabled, "disabled");
  #endif

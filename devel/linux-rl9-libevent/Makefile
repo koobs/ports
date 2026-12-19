@@ -1,7 +1,7 @@
 PORTNAME=	libevent
-PORTVERSION=	2.1.12
-DISTVERSIONSUFFIX=	-8.el9_4
-PORTREVISION=	2
+PORTVERSION=	2.1.13
+DISTVERSIONSUFFIX=	-1.el9_8
+PORTREVISION=	1
 CATEGORIES=	devel
 
 MAINTAINER=	emulation@FreeBSD.org
@@ -10,7 +10,8 @@ WWW=		https://libevent.org/
 
 LICENSE=	BSD3CLAUSE
 
-USES=		linux:rl9
+USES=		cpe linux:rl9
+CPE_VENDOR=	libevent_project
 USE_LDCONFIG=	yes
 USE_LINUX_RPM=	yes
 WANT_LINUX32=	yes

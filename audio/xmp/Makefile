@@ -1,6 +1,5 @@
 PORTNAME=	xmp
-DISTVERSION=	4.2.0
-PORTREVISION=	3
+DISTVERSION=	4.3.1
 PORTEPOCH=	1
 CATEGORIES=	audio
 MASTER_SITES=	https://github.com/libxmp/xmp-cli/releases/download/${PORTNAME}-${PORTVERSION}/
@@ -9,12 +8,15 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Player for many different Amiga and PC module formats
 WWW=		https://xmp.sourceforge.net/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 LIB_DEPENDS=	libxmp.so:audio/libxmp
 
-USES=		gmake localbase:ldflags pkgconfig
+USES=		cpe gmake localbase:ldflags pkgconfig
 GNU_CONFIGURE=	yes
+
+CPE_VENDOR=	extended_module_player_project
+CPE_PRODUCT=	extended_module_player
 
 CONFIGURE_ARGS+=	--sysconfdir=${PREFIX}/etc
 

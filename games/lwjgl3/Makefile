@@ -1,5 +1,5 @@
 PORTNAME=	lwjgl
-DISTVERSION=	3.3.6
+DISTVERSION=	3.4.3
 PORTREVISION=	3
 CATEGORIES=	games java
 MASTER_SITES=	https://repo1.maven.org/:source1
@@ -7,10 +7,10 @@ PKGNAMESUFFIX=	3
 DISTFILES=	maven2/com/beust/jcommander/1.78/jcommander-1.78.jar:source1 \
 		maven2/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar:source1 \
 		maven2/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar:source1 \
-		maven2/org/joml/joml/1.10.8/joml-1.10.8-sources.jar:source1 \
-		maven2/org/joml/joml/1.10.8/joml-1.10.8.jar:source1 \
-		maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0-sources.jar:source1 \
-		maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar:source1 \
+		maven2/org/joml/joml/1.10.9/joml-1.10.9-sources.jar:source1 \
+		maven2/org/joml/joml/1.10.9/joml-1.10.9.jar:source1 \
+		maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1-sources.jar:source1 \
+		maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar:source1 \
 		maven2/org/openjdk/jmh/jmh-core/1.37/jmh-core-1.37-sources.jar:source1 \
 		maven2/org/openjdk/jmh/jmh-core/1.37/jmh-core-1.37.jar:source1 \
 		maven2/org/openjdk/jmh/jmh-generator-annprocess/1.37/jmh-generator-annprocess-1.37.jar:source1 \
@@ -27,7 +27,7 @@ WWW=		https://www.lwjgl.org
 
 LICENSE=	BSD3CLAUSE
 
-ONLY_FOR_ARCHS=		amd64
+ONLY_FOR_ARCHS=		amd64 powerpc64le
 ONLY_FOR_ARCHS_REASON=	Upstream support FreeBSD on amd64 only: https://github.com/LWJGL/lwjgl3/issues/421
 
 BUILD_DEPENDS=		${LOCALBASE}/openjdk8/bin/java:java/openjdk8 \
@@ -38,32 +38,37 @@ LIB_DEPENDS=		libdraco.so:archivers/draco \
 			libdbus-1.so:devel/dbus \
 			libhwloc.so:devel/hwloc2 \
 			libffi.so:devel/libffi \
+			libmimalloc.so:devel/mimalloc \
+			libOpenCL.so:devel/ocl-icd \
 			libbgfx.so:graphics/bgfx \
 			libglfw.so:graphics/glfw \
+			libglslang.so:graphics/glslang \
+			libglslang-default-resource-limits.so:graphics/glslang \
 			libktx.so:graphics/khronos-texture \
 			libopenxr_loader.so:graphics/openxr \
 			libshaderc_shared.so:graphics/shaderc \
 			libspirv-cross-c-shared.so:graphics/spirv-cross \
+			libSPIRV-Tools-shared.so:graphics/spirv-tools \
 			libassimp.so:multimedia/assimp \
 			libfreetype.so:print/freetype2 \
 			libharfbuzz.so:print/harfbuzz
 
 USES=		gl gnome java:ant,run
-JAVA_VERSION=	17+
 USE_GITHUB=	yes
 GH_ACCOUNT=	${PORTNAME:tu}
 GH_PROJECT=	${PORTNAME}${PKGNAMESUFFIX}
 USE_GL=		gl
 USE_GNOME=	glib20 gtk30
+JAVA_VERSION=	25+
 
 MAKE_ARGS=	-Dbuild.offline=true \
 		-Djavadoc.skip=true \
 		-Duse.libffi.so=true \
 		-Dlibffi.path=${LOCALBASE}/lib \
 		-Dlocal.kotlin=${LOCALBASE}/share/kotlin
-MAKE_ENV+=	JAVA8_HOME=${LOCALBASE}/openjdk8
+MAKE_ENV=	JAVA8_HOME=${LOCALBASE}/openjdk8
 
-PLIST_SUB+=	MAJORVERSION=${PKGNAMESUFFIX}
+PLIST_SUB=	MAJORVERSION=${PKGNAMESUFFIX}
 
 LIBSDIR=	${WRKSRC}/bin/libs/native/freebsd/*/org/lwjgl
 
@@ -81,13 +86,13 @@ post-extract:
 		${WRKSRC}/bin/libs/java/jopt-simple.jar
 	${LN} -s ${DISTDIR}/maven2/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar \
 		${WRKSRC}/bin/libs/java/commons-math3.jar
-	${LN} -s ${DISTDIR}/maven2/org/joml/joml/1.10.8/joml-1.10.8-sources.jar \
+	${LN} -s ${DISTDIR}/maven2/org/joml/joml/1.10.9/joml-1.10.9-sources.jar \
 		${WRKSRC}/bin/libs/java/joml-sources.jar
-	${LN} -s ${DISTDIR}/maven2/org/joml/joml/1.10.8/joml-1.10.8.jar \
+	${LN} -s ${DISTDIR}/maven2/org/joml/joml/1.10.9/joml-1.10.9.jar \
 		${WRKSRC}/bin/libs/java/joml.jar
-	${LN} -s ${DISTDIR}/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0-sources.jar \
+	${LN} -s ${DISTDIR}/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1-sources.jar \
 		${WRKSRC}/bin/libs/java/jspecify-sources.jar
-	${CP}    ${DISTDIR}/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar \
+	${CP}    ${DISTDIR}/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar \
 		${WRKSRC}/bin/libs/java/jspecify.jar
 	${LN} -s ${DISTDIR}/maven2/org/openjdk/jmh/jmh-core/1.37/jmh-core-1.37-sources.jar \
 		${WRKSRC}/bin/libs/java/jmh-core-sources.jar
@@ -107,18 +112,16 @@ post-extract:
 		${WRKSRC}/bin/libs/java/jquery.jar
 
 post-patch:
-	@${REINPLACE_CMD} -e 's|/usr/local|${LOCALBASE}|g' ${WRKSRC}/config/freebsd/build.xml \
-		${WRKSRC}/modules/lwjgl/cuda/src/main/java/org/lwjgl/cuda/CUDA.java
+	@${REINPLACE_CMD} -e 's|/usr/local|${LOCALBASE}|g' ${WRKSRC}/config/freebsd/build.xml
 
 do-install:
 	@cd ${BUILD_WRKSRC} && ${SETENV} ${MAKE_ENV} ${ANT} release ${MAKE_ARGS}
-	@${MKDIR} ${STAGEDIR}${JAVAJARDIR}/${PORTNAME}${PKGNAMESUFFIX}
-	@${MKDIR} ${STAGEDIR}${PREFIX}/lib/${PORTNAME}${PKGNAMESUFFIX}
-.for x in ${WRKSRC}/bin/RELEASE/lwjgl*/*.jar
-	${INSTALL_DATA} ${WRKSRC}${x} ${STAGEDIR}${JAVAJARDIR}/${PORTNAME}${PKGNAMESUFFIX}/
-.endfor
-.for x in ${LIBSDIR}/liblwjgl.so ${LIBSDIR}/*/liblwjgl*.so
-	${INSTALL_LIB} ${WRKSRC}${x} ${STAGEDIR}${PREFIX}/lib/${PORTNAME}${PKGNAMESUFFIX}/
-.endfor
+	${MKDIR} ${STAGEDIR}${JAVAJARDIR}/${PORTNAME}${PKGNAMESUFFIX} \
+		 ${STAGEDIR}${PREFIX}/lib/${PORTNAME}${PKGNAMESUFFIX}
+	${RM} -r ${WRKSRC}/bin/RELEASE/lwjgl-jemalloc
+	${INSTALL_DATA} ${WRKSRC}/bin/RELEASE/lwjgl*/*.jar \
+		${STAGEDIR}${JAVAJARDIR}/${PORTNAME}${PKGNAMESUFFIX}
+	${INSTALL_LIB} ${LIBSDIR}/liblwjgl.so ${LIBSDIR}/*/liblwjgl*.so \
+		${STAGEDIR}${PREFIX}/lib/${PORTNAME}${PKGNAMESUFFIX}
 
 .include <bsd.port.post.mk>

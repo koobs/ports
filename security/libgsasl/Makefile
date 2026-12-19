@@ -1,12 +1,13 @@
 PORTNAME=	gsasl
-PORTVERSION=	2.2.2
+PORTVERSION=	2.2.5
 CATEGORIES=	security
 MASTER_SITES=	GNU
 PKGNAMEPREFIX=	lib
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	GNU SASL library
-WWW=		https://www.gnu.org/software/gsasl/
+WWW=		https://www.gnu.org/software/gsasl/ \
+		https://gitlab.com/gsasl/gsasl
 
 LICENSE=	LGPL21
 
@@ -15,7 +16,10 @@ LIB_DEPENDS=	libgcrypt.so:security/libgcrypt \
 		libidn.so:dns/libidn \
 		libntlm.so:security/libntlm
 
-USES=		charsetfix libtool pathfix pkgconfig ssl
+USES=		charsetfix cpe libtool pkgconfig ssl
+
+CPE_VENDOR=	gnu
+CPE_PRODUCT=	gnu_sasl
 
 GNU_CONFIGURE=	yes
 INSTALL_TARGET=	install-strip

@@ -1,6 +1,6 @@
 PORTNAME=	couchdb3
-DISTVERSION=	3.5.0
-PORTREVISION=	2
+DISTVERSION=	3.5.3
+PORTREVISION=	3
 CATEGORIES=	databases
 MASTER_SITES=	APACHE/couchdb/source/${DISTVERSION}
 DISTNAME=	apache-couchdb-${DISTVERSION}
@@ -18,9 +18,10 @@ NOT_FOR_ARCHS=	i386
 BUILD_DEPENDS=	erlang-runtime${_ERLVER}>=${_ERLVER}.0:lang/erlang-runtime${_ERLVER} \
 		rebar:devel/rebar
 LIB_DEPENDS=	libicudata.so:devel/icu \
-		libmozjs-102.so:lang/spidermonkey102
+		libmozjs-128.so:lang/spidermonkey128
+RUN_DEPENDS=	ca_root_nss>=0:security/ca_root_nss
 
-USES=		compiler:c++17-lang cpe gmake libtool ncurses
+USES=		compiler:c++17-lang cpe gmake libtool ncurses ssl
 CPE_VENDOR=	apache
 CPE_PRODUCT=	couchdb
 USE_RC_SUBR=	${PORTNAME}
@@ -29,12 +30,12 @@ HAS_CONFIGURE=	yes
 CONFIGURE_ARGS=	--skip-deps \
 		--user ${USERS} \
 		--rebar ${LOCALBASE}/bin/rebar \
-		--spidermonkey-version 102
+		--spidermonkey-version 128
 
 MAKE_ENV=	PATH=${LOCALBASE}/lib/erlang${_ERLVER}/bin:${PATH}
 ALL_TARGET=	release
 
-CONFLICTS=	couchdb[24]*
+CONFLICTS=	couchdb4*
 
 SUB_FILES=	pkg-message
 SUB_LIST=	APPDIR=${_APPDIR} \
@@ -43,17 +44,30 @@ SUB_LIST=	APPDIR=${_APPDIR} \
 		RELDIR=${_RELDIR} \
 		WWWDIR=${WWWDIR}
 
+_ERL_LIBDIR=	${LOCALBASE}/lib/erlang${_ERLVER}
+_OTP_APPS=	asn1 compiler crypto inets kernel os_mon public_key \
+		runtime_tools sasl ssl stdlib syntax_tools xmerl
+
 USERS=		couchdb
 GROUPS=		couchdb
 
-PLIST_SUB=	VERSION=${DISTVERSION}
+PLIST_SUB=	VERSION=${DISTVERSION} \
+		ERTS_VER=${:!cd ${_ERL_LIBDIR} 2>/dev/null && \
+			${ECHO_CMD} erts-* || ${TRUE}!:S/erts-//}
+# erts and the OTP applications below are copied into the release from
+# lang/erlang-runtime${_ERLVER}; resolve their versions at plist time so
+# an OTP update does not require touching pkg-plist.
+.for _app in ${_OTP_APPS}
+PLIST_SUB+=	${_app:tu}_VER=${:!cd ${_ERL_LIBDIR}/lib 2>/dev/null && \
+			${ECHO_CMD} ${_app}-* || ${TRUE}!:S/${_app}-//}
+.endfor
 
 OPTIONS_DEFINE=	DOCS
 OPTIONS_SUB=	yes
 
 _APPDIR=	${LOCALBASE}/libexec/${PORTNAME}
 _DBDIR?=	/var/db/${PORTNAME}
-_ERLVER?=	27
+_ERLVER?=	28
 _LOGDIR?=	/var/log/${PORTNAME}
 _LOGFILE?=	${_LOGDIR}/couch.log
 _RELDIR=	${_APPDIR}/releases/${DISTVERSION}

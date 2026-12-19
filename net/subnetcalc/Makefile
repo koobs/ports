@@ -1,5 +1,5 @@
 PORTNAME=	subnetcalc
-DISTVERSION=	2.6.4
+DISTVERSION=	3.0.2
 CATEGORIES=	net
 MASTER_SITES=	https://www.nntb.no/~dreibh/subnetcalc/download/
 
@@ -10,12 +10,22 @@ WWW=		https://www.nntb.no/~dreibh/subnetcalc/
 LICENSE=	GPLv3+
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		cmake gettext tar:xz
+LIB_DEPENDS=	libidn2.so:dns/libidn2
 
-PLIST_FILES=	bin/subnetcalc \
-		share/bash-completion/completions/subnetcalc \
-		share/locale/de/LC_MESSAGES/subnetcalc.mo \
-		share/locale/nb/LC_MESSAGES/subnetcalc.mo \
-		share/man/man1/subnetcalc.1.gz
+USES=		cmake:testing tar:xz
+
+CMAKE_TESTING_ARGS=	-DCMAKE_CTEST_ARGUMENTS:STRING="-LE;network;--output-on-failure"
+
+OPTIONS_DEFINE=		GEOIP NLS
+OPTIONS_DEFAULT=	GEOIP
+OPTIONS_SUB=		yes
+
+GEOIP_DESC=		Build with GeoIP support
+
+GEOIP_LIB_DEPENDS=	libmaxminddb.so:net/libmaxminddb
+GEOIP_CMAKE_BOOL=	WITH_GEOIP
+
+NLS_USES=		gettext
+NLS_CMAKE_BOOL=		WITH_I18N
 
 .include <bsd.port.mk>

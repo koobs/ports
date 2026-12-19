@@ -1,7 +1,7 @@
 PORTNAME=	ecal
 DISTVERSIONPREFIX=	v
-DISTVERSION=	5.13.3
-PORTREVISION=	6
+DISTVERSION=	6.0.1
+PORTREVISION=	5
 CATEGORIES=	net devel
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -25,23 +25,27 @@ LIB_DEPENDS=	libabsl_hash.so:devel/abseil \
 		libftxui-component.so:devel/ftxui \
 		libhdf5.so:science/hdf5 \
 		libprotobuf.so:devel/protobuf \
-		libqwt.so:x11-toolkits/qwt6@qt5 \
+		libqwt.so:x11-toolkits/qwt6@qt6 \
 		libspdlog.so:devel/spdlog \
 		libsysinfo.so:devel/libsysinfo \
 		libtinyxml2.so:textproc/tinyxml2 \
 		libyaml-cpp.so:devel/yaml-cpp
 		# binaries aren't linked with libfineftp-server.so, see https://github.com/continental/ecal/issues/381; same with libcurl.so
 
-USES=		cmake compiler:c++17-lang desktop-file-utils localbase:ldflags pkgconfig qt:5 shared-mime-info
-USE_QT=		concurrent core gui widgets buildtools:build qmake:build
+USES=		cmake compiler:c++17-lang desktop-file-utils gl localbase:ldflags pkgconfig qt:6 shared-mime-info
+USE_QT=		base tools:build
+USE_GL=		gl
 USE_LDCONFIG=	yes
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	eclipse-ecal
-GH_TUPLE=	eclipse-ecal:tcp_pubsub:b0393e4:tcp_pubsub/thirdparty/tcp_pubsub/tcp_pubsub \
+GH_TUPLE=	eclipse-ecal:tcp_pubsub:352e711:tcp_pubsub/thirdparty/tcp_pubsub/tcp_pubsub \
 		brofield:simpleini:9b3ed7e:simpleini/thirdparty/simpleini/simpleini \
-		steinwurf:recycle:c542570:recycle/thirdparty/recycle/recycle \
-		xguerin:tclap:349170a:tclap/thirdparty/tclap/tclap
+		steinwurf:recycle:3f3d27e:recycle/thirdparty/recycle/recycle \
+		xguerin:tclap:349170a:tclap/thirdparty/tclap/tclap \
+		eclipse-ecal:ecaludp:96e29b8:ecaludp/thirdparty/ecaludp/ecaludp \
+		wjakob:nanobind:9b3afa9:nanobind/thirdparty/nanobind/nanobind \
+		Tessil:robin-map:4ec1bf1:robin_map/thirdparty/tsl-robin-map/tsl-robin-map
 
 CMAKE_ON=	BUILD_SHARED_LIBS
 CMAKE_OFF=	BUILD_SAMPLES \
@@ -53,8 +57,9 @@ CMAKE_ARGS=	-DGIT_REVISION_MAJOR=${DISTVERSION:R:R} \
 		-DGIT_REVISION_MINOR=${DISTVERSION:R:E} \
 		-DGIT_REVISION_PATCH=${DISTVERSION:E} \
 		-Dasio_INCLUDE_DIR=${LOCALBASE}/include \
-		-Dqwt_INCLUDE_DIR=${LOCALBASE}/include/qt5/qwt6 \
-		-Dqwt_LIBRARY=${LOCALBASE}/lib/qt5/libqwt.so
+		-Dqwt_INCLUDE_DIR=${LOCALBASE}/include/qt6/qwt6 \
+		-Dqwt_LIBRARY=${LOCALBASE}/lib/qt6/libqwt.so \
+		-Dtclap_INCLUDE_DIR=${WRKSRC}/thirdparty/tclap/tclap/include
 
 CXXFLAGS+=	-pthread # see https://github.com/eclipse-ecal/ecal/issues/933
 LDFLAGS+=	-labsl_hash -labsl_log_internal_message -labsl_log_internal_nullguard -labsl_spinlock_wait
@@ -63,8 +68,5 @@ USE_CXXSTD=	c++17
 PLIST_SUB=	VERSION=${DISTVERSION}
 
 CONFLICTS_BUILD=	tclap simpleini # epub isn't compatible with tclap-1.4rc1, epub isn't compatible with simpleini, because some header isn't installed
-
-post-install: # not sure why isn't this installed automatically
-	${INSTALL_LIB} ${BUILD_WRKSRC}/lib/libsys_core.so ${STAGEDIR}${PREFIX}/lib
 
 .include <bsd.port.mk>

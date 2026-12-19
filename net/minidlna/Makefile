@@ -1,6 +1,6 @@
 PORTNAME=	minidlna
 PORTVERSION=	1.3.3
-PORTREVISION=	6
+PORTREVISION=	11
 PORTEPOCH=	1
 CATEGORIES=	net multimedia www
 
@@ -10,8 +10,7 @@ WWW=		https://minidlna.sourceforge.net
 
 LICENSE=	GPLv2
 
-LIB_DEPENDS=	libsqlite3.so:databases/sqlite3	\
-		libexif.so:graphics/libexif	\
+LIB_DEPENDS=	libexif.so:graphics/libexif	\
 		libid3tag.so:audio/libid3tag	\
 		libogg.so:audio/libogg		\
 		libvorbis.so:audio/libvorbis	\
@@ -21,13 +20,13 @@ LIB_DEPENDS=	libsqlite3.so:databases/sqlite3	\
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	--with-db-path=/var/db/minidlna \
 		--with-os-url="http://www.FreeBSD.org"
-USES=		autoreconf cpe gettext-tools iconv jpeg localbase
+USES=		autoreconf cpe gettext-tools iconv jpeg localbase sqlite
 
 CPE_VENDOR=	minidlna_project
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	glebius
-GH_TAGNAME=	5b88c1b
+GH_TAGNAME=	cf671a7
 
 PKGMESSAGE=	${WRKSRC}/pkg-message
 SUB_FILES+=	pkg-message

@@ -1,6 +1,6 @@
 PORTNAME=	cilium
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.16.24
+DISTVERSION=	0.20.1
 PORTREVISION=	3
 CATEGORIES=	sysutils
 
@@ -11,7 +11,10 @@ WWW=		https://github.com/cilium/cilium-cli
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:1.23,modules
+USES=		cpe go:modules
+
+CPE_VENDOR=	${PORTNAME:tl}
+CPE_PRODUCT=	cilium-cli
 
 GO_MODULE=	github.com/cilium/cilium-cli
 GO_BUILDFLAGS=	-ldflags="\

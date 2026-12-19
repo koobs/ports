@@ -1,6 +1,5 @@
 PORTNAME=	seed7
-DISTVERSION=	05_20250111
-PORTREVISION=	0
+DISTVERSION=	05_20260711
 CATEGORIES=	lang
 MASTER_SITES=	SF/${PORTNAME}/${PORTNAME}/${DISTNAME}/
 DISTNAME=	${PORTNAME}_${DISTVERSION}
@@ -11,7 +10,7 @@ WWW=		https://seed7.sourceforge.net/
 
 # The interpreter and the example programs use the GPL license, while the
 # runtime library uses the LGPL license.
-LICENSE=	GPLv2 LGPL21
+LICENSE=	GPL-2.0-only LGPL-2.1-only
 LICENSE_COMB=	multi
 
 ONLY_FOR_ARCHS=	amd64 armv7 i386 powerpc powerpc64 powerpc64le
@@ -25,6 +24,7 @@ OPTIONS_DEFINE=	DOCS EXAMPLES
 USE_XORG=	x11 xrender
 WANT_PGSQL=	client
 
+PATCH_WRKSRC=	${WRKDIR}/${PORTNAME}
 WRKSRC=		${WRKDIR}/${PORTNAME}/src
 MAKE_ENV+=	S7_LIB_DIR=${S7_LIB_DIR} \
 		SEED7_LIBRARY=${SEED7_LIBRARY} \

@@ -1,5 +1,5 @@
 PORTNAME=	audacious
-DISTVERSION=	4.4.2
+DISTVERSION=	4.6.2
 PORTREVISION=	1
 CATEGORIES=	multimedia audio
 MASTER_SITES=	https://distfiles.audacious-media-player.org/
@@ -8,22 +8,17 @@ MAINTAINER=	madpilot@FreeBSD.org
 COMMENT=	Lightweight and versatile audio player
 WWW=		https://audacious-media-player.org/
 
-LICENSE=	BSD2CLAUSE BSD3CLAUSE
+LICENSE=	BSD-2-Clause BSD-3-Clause CC-BY-SA-4.0
 LICENSE_COMB=	multi
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-LIB_DEPENDS=	libfontconfig.so:x11-fonts/fontconfig \
-		libfreetype.so:print/freetype2
-
-FLAVORS=	qt6 qt5 gtk3 gtk2
+FLAVORS=	qt6 gtk3 qt5 gtk2
 FLAVOR?=	${FLAVORS:[1]}
 
 gtk2_PKGNAMESUFFIX=	-gtk2
-gtk2_LIB_DEPENDS=	libharfbuzz.so:print/harfbuzz
 gtk2_CONFLICTS_INSTALL=	audacious audacious-gtk3 audacious-qt6
 
 gtk3_PKGNAMESUFFIX=	-gtk3
-gtk3_LIB_DEPENDS=	libharfbuzz.so:print/harfbuzz
 gtk3_CONFLICTS_INSTALL=	audacious audacious-gtk2 audacious-qt6
 
 qt5_PKGNAMESUFFIX=	-qt5
@@ -43,6 +38,9 @@ MAKE_ENV=	LIBRARY_PATH="${LOCALBASE}/lib"
 SUB_FILES=	pkg-message
 
 .if ${FLAVOR} == qt5
+DEPRECATED=		Depends on unsupported Qt 5
+EXPIRATION_DATE=	2027-01-01
+
 MESON_ARGS+=	-Dgtk2=false \
 		-Dgtk=false \
 		-Dqt5=true \
@@ -78,11 +76,9 @@ PLIST_SUB=	GTK="" \
 		QT="@comment "
 .endif
 
-OPTIONS_DEFINE=		EXECINFO LIBARCHIVE NLS
-OPTIONS_DEFAULT=	EXECINFO
+OPTIONS_DEFINE=		LIBARCHIVE NLS
 OPTIONS_SUB=		yes
 
-EXECINFO_DESC=		Build with libexecinfo support
 LIBARCHIVE_DESC=	Build with libarchive support
 
 LIBARCHIVE_USES=	libarchive
@@ -90,18 +86,12 @@ LIBARCHIVE_MESON_TRUE=	libarchive
 
 NLS_USES=	gettext-runtime
 
-post-patch-EXECINFO-on:
-	@${REINPLACE_CMD} 's|-lm |-lm -lexecinfo |' \
-		${WRKSRC}/src/audacious/Makefile
-	@${REINPLACE_CMD} 's|-laudcore|-laudcore -lexecinfo|' \
-		${WRKSRC}/audacious.pc.in
-
 post-patch-NLS-off:
 	@${REINPLACE_CMD} -e "/^subdir('po')/d" ${WRKSRC}/meson.build
 
 post-install:
 	${MKDIR} ${STAGEDIR}${PREFIX}/share/metainfo
-	${INSTALL_DATA} ${WRKSRC}/contrib/audacious.appdata.xml \
+	${INSTALL_DATA} ${WRKSRC}/audacious.metainfo.xml \
 		${STAGEDIR}${PREFIX}/share/metainfo/
 
 .include <bsd.port.mk>

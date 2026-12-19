@@ -1,5 +1,5 @@
 PORTNAME=	fasm
-PORTVERSION=	1.73.32
+PORTVERSION=	1.73.35
 CATEGORIES=	lang devel
 MASTER_SITES=	https://flatassembler.net/ \
 		LOCAL/sunpoet
@@ -20,6 +20,11 @@ PLIST_FILES=	bin/fasm
 PORTDOCS=	fasm.txt readme.txt whatsnew.txt
 
 CONFLICTS_INSTALL=	fasm-fpga SASM # bin/fasm
+
+USES=		cpe
+
+CPE_VENDOR=	flatassembler
+CPE_PRODUCT=	flat_assembler
 
 OPTIONS_DEFINE=	DOCS
 

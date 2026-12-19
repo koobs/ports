@@ -1,7 +1,6 @@
 PORTNAME=	xrdp
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.10.80.b20241229
-PORTREVISION=	2
+DISTVERSION=	0.10.80.b20261209
 PORTEPOCH=	1
 CATEGORIES=	net
 PKGNAMESUFFIX=	-devel
@@ -18,18 +17,16 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	${LOCALBASE}/bin/nasm:devel/nasm
 LIB_DEPENDS=	libImlib2.so:graphics/imlib2
-RUN_DEPENDS=	${LOCALBASE}/lib/xorg/modules/libxorgxrdp.so:x11-drivers/xorgxrdp-devel \
-		xterm:x11/xterm
+RUN_DEPENDS=	xterm:x11/xterm
 
 USES=		autoreconf:build compiler:c11 cpe jpeg libtool localbase \
 		pkgconfig ssl xorg
 CPE_VENDOR=	neutrinolabs
 USE_GITHUB=	yes
 GH_ACCOUNT=	neutrinolabs
-GH_TAGNAME=	4e378c9
-GH_TUPLE=	neutrinolabs:librfxcodec:e8208bf:librfxcodec/librfxcodec \
-		neutrinolabs:libpainter:2255b38:libpainter/libpainter \
-		neutrinolabs:ulalaca-xrdp:f683d17:ulalaca/ulalaca
+GH_TAGNAME=	2ffb909
+GH_TUPLE=	neutrinolabs:librfxcodec:0badc06:librfxcodec/librfxcodec \
+		neutrinolabs:libpainter:19e7099:libpainter/libpainter
 USE_LDCONFIG=	${PREFIX}/lib/xrdp
 USE_XORG=	ice pixman sm x11 xfixes xkbfile xrandr
 
@@ -51,7 +48,7 @@ INSTALL_TARGET=	install-strip
 LDFLAGS+=	-lssl
 CONFLICTS=	xrdp
 ETCDIR=		${PREFIX}/etc/${PORTNAME}${PKGNAMESUFFIX}
-SUB_FILES=	pkg-deinstall pkg-install pkg-message
+SUB_FILES=	pkg-message
 SUB_LIST=	OPENSSLBASE=${OPENSSLBASE}
 
 OPTIONS_DEFINE=			DEBUG FUSE IPV6
@@ -82,8 +79,8 @@ X264_CONFIGURE_ENABLE=		x264
 
 GNU_CONFIGURE_MANPREFIX=	${PREFIX}/share
 
-GROUP=		_xrdp
-USER=		_xrdp
+GROUPS=		_xrdp
+USERS=		_xrdp
 
 .include <bsd.port.pre.mk>
 
@@ -105,7 +102,12 @@ post-patch:
 		-e "s|^LogFile=xrdp-sesman\.log|LogFile=xrdp-sesman${PKGNAMESUFFIX}.log|" \
 		${WRKSRC}/sesman/sesman.ini.in
 	${REINPLACE_CMD} -e "s|^LogFile=xrdp\.log|LogFile=xrdp${PKGNAMESUFFIX}.log|" \
+		-e "s|runtime_user=xrdp|runtime_user=_xrdp|" \
+		-e "s|runtime_group=xrdp|runtime_group=_xrdp|" \
 		${WRKSRC}/xrdp/xrdp.ini.in
+	${REINPLACE_CMD} \
+		-e "s|SessionSockdirGroup=xrdp|SessionSockdirGroup=_xrdp|" \
+		${WRKSRC}/sesman/sesman.ini.in
 
 post-install:
 	${INSTALL_SCRIPT} ${FILESDIR}/startwm.sh ${STAGEDIR}${ETCDIR}
@@ -114,7 +116,7 @@ post-stage:
 	@${RM} ${STAGEDIR}${ETCDIR}/rsakeys.ini
 	@${RM} ${STAGEDIR}${ETCDIR}/cert.pem
 	@${RM} ${STAGEDIR}${ETCDIR}/key.pem
-.for f in sesman.ini startwm.sh reconnectwm.sh xrdp.ini xrdp_keyboard.ini \
+.for f in sesman.ini startwm.sh reconnectwm.sh xrdp.ini xrdp_keyboard.toml \
 	gfx.toml
 	@${MV} ${STAGEDIR}${ETCDIR}/$f \
 		${STAGEDIR}${ETCDIR}/$f.sample

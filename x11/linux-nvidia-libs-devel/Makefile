@@ -1,4 +1,4 @@
-DISTVERSION=	575.64.03
+DISTVERSION?=	620.85.02
 # Explicitly set PORTREVISION as it can be overridden by the master port
 PORTREVISION=	0
 

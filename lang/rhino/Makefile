@@ -1,6 +1,6 @@
 PORTNAME=	rhino
 DISTVERSION=	1_7R4
-PORTREVISION=	2
+PORTREVISION=	5
 CATEGORIES=	lang java
 MASTER_SITES=	GHC \
 		LOCAL/nivit/${PORTNAME}/:swingex \
@@ -31,10 +31,13 @@ MAKE_ARGS=	-Dxmlbeans.url=file://${DISTDIR}/${DIST_SUBDIR}/xmlbeans-2.5.0.zip \
 OPTIONS_DEFAULT=	LINEDIT
 OPTIONS_DEFINE=	LINEDIT
 
-USES=		zip
+USES=		cpe zip
 USE_GITHUB=	yes
 GH_ACCOUNT=	mozilla
-JAVA_VERSION=	8
+
+CPE_VENDOR=	mozilla
+CPE_VERSION=	${DISTVERSION:C/R.*//:S/_/./g}
+CPE_UPDATE=	${DISTVERSION:C/^[^R]*//:tl}
 
 .include <bsd.port.options.mk>
 

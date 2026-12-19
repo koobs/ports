@@ -1,6 +1,6 @@
---- components/constrained_window/constrained_window_views.cc.orig	2025-05-31 17:16:41 UTC
+--- components/constrained_window/constrained_window_views.cc.orig	2026-08-13 07:41:05 UTC
 +++ components/constrained_window/constrained_window_views.cc
-@@ -385,7 +385,7 @@ bool SupportsGlobalScreenCoordinates() {
+@@ -419,7 +419,7 @@ bool SupportsGlobalScreenCoordinates() {
  }
  
  bool PlatformClipsChildrenToViewport() {

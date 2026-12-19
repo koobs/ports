@@ -1,10 +1,11 @@
 PORTNAME=	quickjs
-DISTVERSION=	2025.04.26-20250426
+DISTVERSION=	2026.06.04
+PORTREVISION=	1
 CATEGORIES=	lang devel
-#MASTER_SITES=	https://bellard.org/${PORTNAME}/
-#DISTNAME=	${PORTNAME}-${DISTVERSION:S/./-/g}
+MASTER_SITES=	https://bellard.org/${PORTNAME}/
+DISTNAME=	${PORTNAME}-${DISTVERSION:S/./-/g}
 
-MAINTAINER=	yuri@FreeBSD.org
+MAINTAINER=	joneum@FreeBSD.org
 COMMENT=	Embeddable Javascript interpreter in C
 WWW=		https://bellard.org/quickjs/
 
@@ -13,13 +14,9 @@ LICENSE=	MIT
 USES=		compiler:c11 cpe gmake tar:xz
 USE_LDCONFIG=	yes
 
-USE_GITHUB=	yes
-GH_ACCOUNT=	bellard
-GH_TAGNAME=	6e2e68fd0896957f92eb6c242a2e048c1ef3cae0
-
 CPE_VENDOR=	${PORTNAME}_project
 
-CONFLICTS=	quickjs
+CONFLICTS=	quickjs-ng
 
 TEST_TARGET=	test
 

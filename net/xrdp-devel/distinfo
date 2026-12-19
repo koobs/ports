@@ -1,9 +1,7 @@
-TIMESTAMP = 1735438248
-SHA256 (xrdp/neutrinolabs-xrdp-v0.10.80.b20241229-4e378c9_GH0.tar.gz) = 3fada9a0e9a7a26f72dd7f18026714dc015c1bb0f98f107df6bc31332480f5bd
-SIZE (xrdp/neutrinolabs-xrdp-v0.10.80.b20241229-4e378c9_GH0.tar.gz) = 1122678
-SHA256 (xrdp/neutrinolabs-librfxcodec-e8208bf_GH0.tar.gz) = f6e6760033675e24bdfc222f6d455164919221e693c2b7306187b31af6de88c5
-SIZE (xrdp/neutrinolabs-librfxcodec-e8208bf_GH0.tar.gz) = 60593
-SHA256 (xrdp/neutrinolabs-libpainter-2255b38_GH0.tar.gz) = df669fb5a801b2e5f9c1e6c97d85675ca63dbed6409b4bbf3adc60ac95e64f0e
-SIZE (xrdp/neutrinolabs-libpainter-2255b38_GH0.tar.gz) = 13940
-SHA256 (xrdp/neutrinolabs-ulalaca-xrdp-f683d17_GH0.tar.gz) = 7745c30c26986bfa537237053de34e9feaae8f2f4af1a9a898be680771b891b8
-SIZE (xrdp/neutrinolabs-ulalaca-xrdp-f683d17_GH0.tar.gz) = 18247
+TIMESTAMP = 1796803676
+SHA256 (xrdp/neutrinolabs-xrdp-v0.10.80.b20261209-2ffb909_GH0.tar.gz) = e1a9b5e017095f685e4a770f90b577dfb5927ee411b068b1085c4d4cf322ac65
+SIZE (xrdp/neutrinolabs-xrdp-v0.10.80.b20261209-2ffb909_GH0.tar.gz) = 2311591
+SHA256 (xrdp/neutrinolabs-librfxcodec-0badc06_GH0.tar.gz) = 7cd00304e17617fce7f531d47c671ed1b90837aa50dedc9d34a641f55b5135d4
+SIZE (xrdp/neutrinolabs-librfxcodec-0badc06_GH0.tar.gz) = 66446
+SHA256 (xrdp/neutrinolabs-libpainter-19e7099_GH0.tar.gz) = 3c268f27cbd836baa717c5e3783312f2516fcedd0a267c0287691055828052a1
+SIZE (xrdp/neutrinolabs-libpainter-19e7099_GH0.tar.gz) = 14053

@@ -1,20 +1,20 @@
 PORTNAME=	revive
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.5.1
-PORTREVISION=	3
+DISTVERSION=	1.12.0
+PORTREVISION=	15
 CATEGORIES=	devel
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Extensible static code analysis framework for Go
 WWW=		https://revive.run
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:1.22,modules
+USES=		go:modules
 
 _BUILD_VERSION=	${DISTVERSION}
-_BUILD_COMMIT=	3378f70
+_BUILD_COMMIT=	e1d05f7
 
 GO_MODULE=	github.com/mgechev/${PORTNAME}
 GO_BUILDFLAGS=	-ldflags "\

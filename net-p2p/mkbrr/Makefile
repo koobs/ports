@@ -1,17 +1,17 @@
 PORTNAME=	mkbrr
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.13.0
+DISTVERSION=	1.30.0
 PORTREVISION=	1
 CATEGORIES=	net-p2p
 
-MAINTAINER=	diizzy@FreeBSD.org
-COMMENT=	Commmand-line utility to create, modify and inspect torrent files written in Go
+MAINTAINER=	ports@FreeBSD.org
+COMMENT=	Command-line utility to create, modify and inspect torrent files written in Go
 WWW=		https://github.com/autobrr/mkbrr
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:1.24,modules
+USES=		go:1.27+,modules
 
 CGO_ENABLED=	0
 GO_MODULE=	github.com/autobrr/${PORTNAME}

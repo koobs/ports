@@ -1,10 +1,10 @@
 PORTNAME=	glfw
-PORTVERSION=	2.9.0
+PORTVERSION=	2.10.0
 CATEGORIES=	graphics python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
-MAINTAINER=	nc@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Ctypes-based wrapper for GLFW3
 WWW=		https://github.com/FlorianRhiem/pyGLFW
 

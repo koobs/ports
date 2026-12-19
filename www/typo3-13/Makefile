@@ -1,6 +1,6 @@
 PORTNAME=	typo3
 DISTVERSION=	${PORT_V_MAJOR}.${PORT_V_MINOR}.${PORT_V_PATCH}
-#PORTREVISION=	1
+PORTREVISION=	1
 CATEGORIES=	www
 MASTER_SITES=	https://cdn.typo3.com/typo3/${DISTVERSION}/
 PKGNAMESUFFIX=	-${PORT_V_MAJOR}${PHP_PKGNAMESUFFIX}
@@ -17,7 +17,6 @@ USES=		cpe php:web,flavors shebangfix
 # php openssl extension is required but it's statically linked in default php
 USE_PHP=	ctype dom exif fileinfo filter gd intl mbstring pdo session \
 		simplexml tokenizer xml zip zlib
-IGNORE_WITH_PHP=	81
 
 SHEBANG_GLOB=	*.php *.sh
 NO_ARCH=	yes
@@ -31,7 +30,7 @@ WRKSRC=		${WRKDIR}/${PORTNAME}_src-${DISTVERSION}
 
 PORT_V_MAJOR=	13
 PORT_V_MINOR=	4
-PORT_V_PATCH=	14
+PORT_V_PATCH=	23
 
 TYPO3DIR=	www/${PORTNAME}-${PORT_V_MAJOR}
 

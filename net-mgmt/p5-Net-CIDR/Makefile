@@ -1,5 +1,5 @@
 PORTNAME=	Net-CIDR
-PORTVERSION=	0.26
+PORTVERSION=	0.27
 CATEGORIES=	net-mgmt perl5
 MASTER_SITES=	CPAN
 PKGNAMEPREFIX=	p5-
@@ -11,7 +11,10 @@ WWW=		https://metacpan.org/release/Net-CIDR
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
 
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	mrsam
+CPE_PRODUCT=	${PORTNAME:tl:S/-/\\:\\:/g}
+CPE_TARGET_SW=	perl
 USE_PERL5=	configure
 
 NO_ARCH=	yes

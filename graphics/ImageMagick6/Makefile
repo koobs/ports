@@ -1,13 +1,13 @@
 PORTNAME=	ImageMagick
-DISTVERSION=	6.9.13-23
-PORTREVISION=	2
+DISTVERSION=	6.9.13-61
+PORTREVISION=	1
 PORTEPOCH=	1
 CATEGORIES=	graphics perl5
 MASTER_SITES=	https://ftp.acc.umu.se/mirror/imagemagick.org/ftp/releases/ \
 		https://mirror.dogado.de/imagemagick/releases/ \
 		https://mirror.checkdomain.de/imagemagick/releases/ \
 		https://ftp.icm.edu.pl/pub/unix/graphics/ImageMagick/releases/ \
-		https://imagemagick.org/archive/releases/
+		https://download.imagemagick.org/archive/releases/
 PKGNAMESUFFIX=	6
 
 MAINTAINER=	desktop@FreeBSD.org
@@ -36,7 +36,7 @@ USES=		compiler:c++11-lang cpe gettext-runtime gmake gnome \
 		shebangfix tar:xz
 CPE_PRODUCT=	imagemagick
 CPE_VENDOR=	imagemagick
-SHEBANG_FILES=	www/source/examples.pl
+SHEBANG_FILES=	www/source/examples.perl
 GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=${PREFIX}/share
 CONFIGURE_ENV=	MAKE=${MAKE_CMD}
@@ -340,6 +340,9 @@ post-install:
 	@${MV} ${STAGEDIR}${PREFIX}/etc/ImageMagick-6/${i} \
 		${STAGEDIR}${PREFIX}/etc/ImageMagick-6/${i}.sample
 .endfor
+
+post-install-PERL-on:
+	${STRIP_CMD} ${STAGEDIR}${SITE_ARCH}/auto/Image/Magick/*/*.so
 
 do-test:
 	-cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} limits -m 20m ${MAKE} ${_MAKE_JOBS} check

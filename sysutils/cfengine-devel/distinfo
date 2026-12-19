@@ -1,5 +1,5 @@
-TIMESTAMP = 1750873860
-SHA256 (cfengine-core-3.25.20250625-90e7ea198_GH0.tar.gz) = ff64429e7c0b6c9a05f953966c056ed8baca0573f686e094f0d57cadbfefba1f
-SIZE (cfengine-core-3.25.20250625-90e7ea198_GH0.tar.gz) = 2463306
-SHA256 (cfengine-libntech-0908e5e_GH0.tar.gz) = 2fb882d7c87e5947e36806d01c7e94cce37f6043a065ed2dca63be1d96e38f3e
-SIZE (cfengine-libntech-0908e5e_GH0.tar.gz) = 367984
+TIMESTAMP = 1794234310
+SHA256 (cfengine-core-3.28.20261106-9fd6642b8_GH0.tar.gz) = 03bd2d297d60f18271b5abe138eb5d766da86febadbf11a2b03b7159eae65694
+SIZE (cfengine-core-3.28.20261106-9fd6642b8_GH0.tar.gz) = 2638965
+SHA256 (cfengine-libntech-3c21479_GH0.tar.gz) = 982e089102874d64cd287e0a0813eb0091ab91ec66868c78667fcab0f943eafa
+SIZE (cfengine-libntech-3c21479_GH0.tar.gz) = 374273

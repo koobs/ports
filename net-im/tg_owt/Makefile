@@ -1,8 +1,8 @@
 PORTNAME=	tg_owt
-PORTVERSION=	0.0.20250603
+PORTVERSION=	0.0.20261108
 CATEGORIES=	net-im
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	fluffy@FreeBSD.org
 COMMENT=	Webrtc library used by telegram-desktop
 WWW=		https://github.com/desktop-app/tg_owt
 
@@ -18,7 +18,6 @@ LIB_DEPENDS=	libabsl_base.so:devel/abseil \
 		libopenh264.so:multimedia/openh264 \
 		libopus.so:audio/opus \
 		libpipewire-0.3.so:multimedia/pipewire \
-		libprotobuf.so:devel/protobuf \
 		libsrtp2.so:net/libsrtp2 \
 		libvpx.so:multimedia/libvpx
 
@@ -28,7 +27,7 @@ USE_GL=		gbm gl
 USE_GITHUB=	yes
 USE_GNOME=	glib20
 GH_ACCOUNT=	desktop-app
-GH_TAGNAME=	62321fd
+GH_TAGNAME=	2ae9991
 
 CMAME_ON=	TG_OWT_PACKAGED_BUILD
 

@@ -1,5 +1,6 @@
 PORTNAME=	openjdk11
 PORTVERSION=	11.0.5.10.1
+PORTREVISION=	2
 CATEGORIES=	java devel
 MASTER_SITES=	LOCAL/glewis/bootstrap-openjdk11 \
 		LOCAL/pkubaj
@@ -14,7 +15,10 @@ LICENSE=	GPLv2
 
 ONLY_FOR_ARCHS=	aarch64 amd64 armv6 armv7 i386 powerpc powerpc64 powerpc64le
 
-USES=		tar:xz
+USES=		cpe tar:xz
+CPE_VENDOR=	oracle
+CPE_PRODUCT=	openjdk
+CPE_VERSION=	${PORTVERSION:R:R}
 
 NO_BUILD=	yes
 PLIST_SUB=	JDK_ROOT=${JDK_ROOT}

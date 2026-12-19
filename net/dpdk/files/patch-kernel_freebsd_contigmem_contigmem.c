@@ -1,20 +1,11 @@
---- kernel/freebsd/contigmem/contigmem.c.orig	2023-05-20 00:00:38 UTC
+--- kernel/freebsd/contigmem/contigmem.c.orig	2026-11-26 09:41:13 UTC
 +++ kernel/freebsd/contigmem/contigmem.c
-@@ -111,7 +111,7 @@ static int
- };
- 
- static int
--contigmem_load()
-+contigmem_load(void)
- {
- 	char index_string[8], description[32];
- 	int  i, error = 0;
-@@ -178,7 +178,7 @@ static int
- }
- 
- static int
--contigmem_unload()
-+contigmem_unload(void)
- {
- 	int i;
- 
+@@ -170,7 +170,7 @@ contigmem_load(void)
+ 		snprintf(description, sizeof(description),
+ 				"phys addr for buffer %d", i);
+ 		SYSCTL_ADD_PROC(NULL,
+-				&SYSCTL_NODE_CHILDREN(_hw_contigmem, physaddr), OID_AUTO,
++				SYSCTL_STATIC_CHILDREN(_hw_contigmem_physaddr), OID_AUTO,
+ 				index_string, CTLTYPE_U64 | CTLFLAG_RD,
+ 				(void *)(uintptr_t)i, 0, contigmem_physaddr, "LU",
+ 				description);

@@ -1,6 +1,6 @@
 PORTNAME=	bsh
 DISTVERSION=	2.1.1
-PORTREVISION=	1
+PORTREVISION=	4
 CATEGORIES=	lang java
 
 MAINTAINER=	ports@FreeBSD.org
@@ -9,9 +9,9 @@ WWW=		http://www.beanshell.org/
 
 LICENSE=	APACHE20
 
-USES=		java:ant,run
-JAVA_VERSION=	8
+USES=		cpe java:ant,run
 USE_GITHUB=	yes
+CPE_PRODUCT=	beanshell
 GH_ACCOUNT=	beanshell
 GH_PROJECT=	beanshell
 

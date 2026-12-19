@@ -15,6 +15,8 @@
     SUBDIR += bibcursed
     SUBDIR += bibview
     SUBDIR += brlaser
+    SUBDIR += brother-ptouch-print
+    SUBDIR += brother-ql570
     SUBDIR += c2ps
     SUBDIR += catdvi
     SUBDIR += cdlabelgen
@@ -60,6 +62,7 @@
     SUBDIR += ghostscript10
     SUBDIR += gimp-gutenprint
     SUBDIR += gl2ps
+    SUBDIR += graphics2d
     SUBDIR += gsfonts
     SUBDIR += gspdf
     SUBDIR += gtklp
@@ -102,6 +105,7 @@
     SUBDIR += linux-rl9-cups-libs
     SUBDIR += linux-rl9-freetype
     SUBDIR += linux-rl9-harfbuzz
+    SUBDIR += linux-rl9-harfbuzz-icu
     SUBDIR += lout
     SUBDIR += lprps
     SUBDIR += lyx
@@ -158,14 +162,19 @@
     SUBDIR += pkfonts400
     SUBDIR += pkfonts600
     SUBDIR += plasma6-print-manager
+    SUBDIR += plasma6lts-print-manager
+    SUBDIR += plutobook
     SUBDIR += pnm2ppa
     SUBDIR += posterazor
+    SUBDIR += ppa6
     SUBDIR += ps2eps
     SUBDIR += pscal
     SUBDIR += psdim
     SUBDIR += pslib
     SUBDIR += pstotext
     SUBDIR += psutils
+    SUBDIR += publisher
+    SUBDIR += publisher-devel
     SUBDIR += py-PyMuPDF
     SUBDIR += py-collidoscope
     SUBDIR += py-dehinter
@@ -180,13 +189,16 @@
     SUBDIR += py-frescobaldi
     SUBDIR += py-glyphsets
     SUBDIR += py-glyphtools
+    SUBDIR += py-plutoprint
     SUBDIR += py-pollyreports
     SUBDIR += py-preppy
     SUBDIR += py-psautohint
     SUBDIR += py-pycups
     SUBDIR += py-pydyf
+    SUBDIR += py-pyipp
     SUBDIR += py-pypdf
     SUBDIR += py-python-ly
+    SUBDIR += py-qt6-pdf
     SUBDIR += py-relatorio
     SUBDIR += py-reportlab
     SUBDIR += py-rtf
@@ -203,7 +215,6 @@
     SUBDIR += rlpr
     SUBDIR += rtf2latex2e
     SUBDIR += rubygem-afm
-    SUBDIR += rubygem-afm0
     SUBDIR += rubygem-color
     SUBDIR += rubygem-color-tools
     SUBDIR += rubygem-color_diff
@@ -223,6 +234,8 @@
     SUBDIR += rubygem-prawn-rails
     SUBDIR += rubygem-prawn-security
     SUBDIR += rubygem-prawn-svg
+    SUBDIR += rubygem-prawn-svg-gitlab
+    SUBDIR += rubygem-prawn-svg036
     SUBDIR += rubygem-prawn-table
     SUBDIR += rubygem-prawn-templates
     SUBDIR += rubygem-prawn24
@@ -235,7 +248,6 @@
     SUBDIR += scribus-devel
     SUBDIR += sgf2tex
     SUBDIR += shrinkpdf
-    SUBDIR += simple-fb2-reader
     SUBDIR += sioyek
     SUBDIR += splix
     SUBDIR += system-config-printer
@@ -268,7 +280,6 @@
     SUBDIR += utopia
     SUBDIR += xmbibtex
     SUBDIR += xpdfopen
-    SUBDIR += xreader
     SUBDIR += xtexsh
     SUBDIR += yatex
 

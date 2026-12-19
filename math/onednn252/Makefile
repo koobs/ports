@@ -11,7 +11,7 @@ WWW=		https://01.org/onednn
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-NOT_FOR_ARCHS=	armv6 armv7 i386 mips powerpc powerpcspe
+NOT_FOR_ARCHS=	armv6 armv7 i386 powerpc powerpcspe
 BROKEN_aarch64=	error: sys/prctl.h file not found
 .if !exists(/usr/include/omp.h)
 BROKEN=		requires OpenMP support that is missing on this architecture
@@ -28,6 +28,7 @@ GH_ACCOUNT=	oneapi-src
 GH_PROJECT=	oneDNN
 
 CMAKE_OFF=	DNNL_BUILD_TESTS DNNL_BUILD_EXAMPLES
+CMAKE_ARGS=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5 # CMake 4 compatibility
 
 OPTIONS_DEFAULT=		SIMD_DEFAULT OPENMP
 OPTIONS_SINGLE=			SIMD CPU_RUNTIME

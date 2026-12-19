@@ -1,5 +1,6 @@
 PORTNAME=	commons-compress
-PORTVERSION=	1.27.1
+PORTVERSION=	1.28.0
+PORTREVISION=	3
 CATEGORIES=	archivers java
 MASTER_SITES=	APACHE_COMMONS_BINARIES
 PKGNAMEPREFIX=	apache-
@@ -9,9 +10,11 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Classes for working with various archivers
 WWW=		https://commons.apache.org/proper/commons-compress/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 
-USES=		java
+USES=		cpe java
+CPE_VENDOR=	apache
+CPE_PRODUCT=	commons_compress
 
 WRKSRC=		${WRKDIR}/${PORTNAME}-${PORTVERSION}
 NO_BUILD=	yes

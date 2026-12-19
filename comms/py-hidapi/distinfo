@@ -1,3 +1,3 @@
-TIMESTAMP = 1751622359
-SHA256 (hidapi-0.14.0.post4.tar.gz) = 48fce253e526d17b663fbf9989c71c7ef7653ced5f4be65f1437c313fb3dbdf6
-SIZE (hidapi-0.14.0.post4.tar.gz) = 174388
+TIMESTAMP = 1796886126
+SHA256 (hidapi-0.16.0.tar.gz) = b5c05863d2beacd47a859b2ea161852e5b7e08ef18430fe8f305ec5283132cdc
+SIZE (hidapi-0.16.0.tar.gz) = 210846

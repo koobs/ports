@@ -1,6 +1,5 @@
 PORTNAME=	netcdf-cxx
-PORTVERSION=	4.3.1
-PORTREVISION=	3
+PORTVERSION=	4.3.2
 CATEGORIES=	science
 MASTER_SITES=	https://downloads.unidata.ucar.edu/netcdf-cxx/${PORTVERSION}/ \
 		LOCAL/sunpoet
@@ -18,7 +17,7 @@ LICENSE_PERMS=	auto-accept dist-mirror dist-sell pkg-mirror pkg-sell
 
 LIB_DEPENDS=	libnetcdf.so:science/netcdf
 
-USES=		libtool localbase pathfix
+USES=		libtool localbase
 
 CPPFLAGS+=	-fPIC -DPIC
 GNU_CONFIGURE=	yes

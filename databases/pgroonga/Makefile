@@ -1,5 +1,5 @@
 PORTNAME=	pgroonga
-DISTVERSION=	4.0.1
+DISTVERSION=	4.1.1
 CATEGORIES=	databases textproc
 MASTER_SITES=	http://packages.groonga.org/source/pgroonga/
 
@@ -14,9 +14,14 @@ WWW=		https://pgroonga.github.io/
 LICENSE=	PostgreSQL
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-LIB_DEPENDS=	libgroonga.so:textproc/groonga
+NOT_FOR_ARCHS= i386
+NOT_FOR_ARCHS_REASON=  Not supported on 32-bits
 
-USES=		gmake localbase pgsql:13+ pkgconfig
+LIB_DEPENDS=	libgroonga.so:textproc/groonga \
+		libmsgpack-c.so:devel/msgpack-c \
+		libxxhash.so:devel/xxhash
+
+USES=		localbase meson pgsql:14+ pkgconfig
 
 CPPFLAGS+=	-I${LOCALBASE}/include/groonga
 LLD_UNSAFE=	yes

@@ -1,5 +1,6 @@
 PORTNAME=	clojure
 DISTVERSION=	1.12.0.1488
+PORTREVISION=	2
 CATEGORIES=	lang lisp java
 MASTER_SITES=	https://download.clojure.org/install/
 DISTNAME=	clojure-tools-${DISTVERSION}
@@ -13,7 +14,7 @@ LICENSE=	EPL
 RUN_DEPENDS=	bash:shells/bash \
 		rlwrap:devel/rlwrap
 
-USES=		java
+USES=		cpe java
 
 NO_ARCH=	yes
 NO_BUILD=	yes

@@ -1,5 +1,6 @@
 PORTNAME=	gmp
 PORTVERSION=	6.3.0
+PORTREVISION=	1
 CATEGORIES=	math devel
 MASTER_SITES=	GNU
 
@@ -29,10 +30,6 @@ INFO_CONFIGURE_ENV=	MAKEINFO="${MAKEINFO} --no-split"
 INFO_INFO=		gmp
 
 .include <bsd.port.pre.mk>
-
-.if ${ARCH:Mmips*}
-MAKE_JOBS_UNSAFE=yes
-.endif
 
 .if ! ${PORT_OPTIONS:MCPU_OPTS}
 CONFIGURE_ARGS+=--build=${CONFIGURE_TARGET}

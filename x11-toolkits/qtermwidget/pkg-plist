@@ -21,6 +21,7 @@ libdata/pkgconfig/qtermwidget6.pc
 %%DATADIR%%6/color-schemes/Falcon.colorscheme
 %%DATADIR%%6/color-schemes/GreenOnBlack.colorscheme
 %%DATADIR%%6/color-schemes/Linux.colorscheme
+%%DATADIR%%6/color-schemes/Nord.colorscheme
 %%DATADIR%%6/color-schemes/Solarized.colorscheme
 %%DATADIR%%6/color-schemes/SolarizedLight.colorscheme
 %%DATADIR%%6/color-schemes/Tango.colorscheme
@@ -45,6 +46,7 @@ libdata/pkgconfig/qtermwidget6.pc
 %%DATADIR%%6/kb-layouts/historic/x11r5.keytab
 %%DATADIR%%6/kb-layouts/linux.keytab
 %%DATADIR%%6/kb-layouts/macbook.keytab
+%%DATADIR%%6/kb-layouts/modern.keytab
 %%DATADIR%%6/kb-layouts/solaris.keytab
 %%DATADIR%%6/kb-layouts/vt420pc.keytab
 %%DATADIR%%6/translations/qtermwidget_ar.qm
@@ -71,6 +73,7 @@ libdata/pkgconfig/qtermwidget6.pc
 %%DATADIR%%6/translations/qtermwidget_ja.qm
 %%DATADIR%%6/translations/qtermwidget_ka.qm
 %%DATADIR%%6/translations/qtermwidget_kab.qm
+%%DATADIR%%6/translations/qtermwidget_kk.qm
 %%DATADIR%%6/translations/qtermwidget_ko.qm
 %%DATADIR%%6/translations/qtermwidget_lg.qm
 %%DATADIR%%6/translations/qtermwidget_lt.qm
@@ -84,6 +87,8 @@ libdata/pkgconfig/qtermwidget6.pc
 %%DATADIR%%6/translations/qtermwidget_si.qm
 %%DATADIR%%6/translations/qtermwidget_sk.qm
 %%DATADIR%%6/translations/qtermwidget_tr.qm
+%%DATADIR%%6/translations/qtermwidget_ug.qm
 %%DATADIR%%6/translations/qtermwidget_uk.qm
+%%DATADIR%%6/translations/qtermwidget_zh.qm
 %%DATADIR%%6/translations/qtermwidget_zh_CN.qm
 %%DATADIR%%6/translations/qtermwidget_zh_TW.qm

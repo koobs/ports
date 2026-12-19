@@ -1,3 +1,3 @@
-TIMESTAMP = 1750954266
-SHA256 (rubygem/redis-client-0.25.0.gem) = 927dfd07a37346fd9111d80cac3199d2a02b4c084c79260acf7a5057bd742910
-SIZE (rubygem/redis-client-0.25.0.gem) = 28160
+TIMESTAMP = 1797168334
+SHA256 (rubygem/redis-client-0.32.0.gem) = f4f25913b4b14cd71bf30107fb368c42d7a45835a279c3f1c08b20927fb2ac4d
+SIZE (rubygem/redis-client-0.32.0.gem) = 33792

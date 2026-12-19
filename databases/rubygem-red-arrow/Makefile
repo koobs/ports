@@ -1,5 +1,5 @@
 PORTNAME=	red-arrow
-PORTVERSION=	19.0.1
+PORTVERSION=	24.0.0
 CATEGORIES=	databases rubygems
 MASTER_SITES=	RG
 
@@ -11,17 +11,17 @@ WWW=		https://arrow.apache.org/ \
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
-BUILD_DEPENDS=	arrow>=${PORTVERSION:R}<${PORTVERSION:R}.99_99:databases/arrow \
-		arrow-glib>=${PORTVERSION:R}<${PORTVERSION:R}.99_99:databases/arrow-glib
+BUILD_DEPENDS=	arrow-glib>=${PORTVERSION:R}:databases/arrow-glib
 LIB_DEPENDS=	libarrow.so:databases/arrow \
 		libarrow-glib.so:databases/arrow-glib
 RUN_DEPENDS=	rubygem-bigdecimal>=3.1.0:math/rubygem-bigdecimal \
 		rubygem-csv>=0:devel/rubygem-csv \
-		rubygem-extpp>=0.1.1:devel/rubygem-extpp \
+		rubygem-extpp>=0.1.2:devel/rubygem-extpp \
 		rubygem-gio2>=4.2.3:devel/rubygem-gio2 \
-		rubygem-native-package-installer>=0:devel/rubygem-native-package-installer \
 		rubygem-pkg-config>=0:devel/rubygem-pkg-config \
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	apache
+CPE_PRODUCT=	arrow
 
 .include <bsd.port.mk>

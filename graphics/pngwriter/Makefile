@@ -1,9 +1,9 @@
 PORTNAME=	pngwriter
 PORTVERSION=	0.7.0
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	graphics devel
 
-MAINTAINER=	rakuco@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	C++ library for creating PNG images
 WWW=		https://pngwriter.sourceforge.net/
 

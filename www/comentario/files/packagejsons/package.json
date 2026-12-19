@@ -1,0 +1,42 @@
+{
+    "name": "comentario",
+    "version": "3.0.0",
+    "repository": "git@gitlab.com:comentario/comentario.git",
+    "author": "Dmitry Kann, Adhityaa Chandrasekar, Anton Linevych",
+    "license": "MIT",
+    "private": true,
+    "scripts": {
+        "build": "yarn workspaces foreach --topological-dev -W run build",
+        "build:prod": "yarn workspaces foreach --topological-dev -W run build:prod",
+        "cy": "cypress open --e2e --browser chrome",
+        "cy:ci": "cypress run --config video=false --browser chrome",
+        "generate": "yarn workspace comentario-frontend run generate",
+        "lint": "eslint",
+        "ng": "yarn workspace comentario-frontend run ng",
+        "start": "yarn workspace comentario-frontend run start",
+        "test": "yarn workspaces foreach -W -p run test",
+        "test:watch": "yarn workspace comentario-frontend run test"
+    },
+    "workspaces": [
+        "embed",
+        "frontend",
+        "docs"
+    ],
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@types/node": "^24.19.4",
+        "@types/yamljs": "^0.2.34",
+        "axe-core": "^4.14.1",
+        "baseline-browser-mapping": "^2.11.39",
+        "cypress": "^16.3.0",
+        "cypress-axe": "^1.7.0",
+        "cypress-terminal-report": "^7.5.0",
+        "eslint": "^10.15.0",
+        "eslint-plugin-cypress": "^7.2.0",
+        "eslint-plugin-no-only-tests": "^3.4.0",
+        "typescript": "~6.0.3",
+        "typescript-eslint": "^8.74.0",
+        "yamljs": "^0.3.0"
+    },
+    "packageManager": "yarn@4.19.0"
+}

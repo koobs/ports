@@ -1,24 +1,24 @@
-PORTNAME=		inn-current
-PORTVERSION=		${SNAPSHOT}
-PORTREVISION=		0
-MASTER_SITE_SUBDIR=	inn/snapshots
-DISTNAME=		inn-${BRANCH}-${SNAPSHOT}
+PORTNAME=	inn-current
+PORTVERSION=	${SNAPSHOT}
+PORTREVISION=	0
+MASTER_SITES=	https://github.com/InterNetNews/inn/releases/download/nightly/
+DISTNAME=	inn-CURRENT-${SNAPSHOT}
 
 BRANCH=		2.8
-SNAPSHOT=	20250610
+SNAPSHOT=	20261217
 
 CONFLICTS=	inn-2.[0-9]*
 
-DISTINFO_FILE=	${.CURDIR}/distinfo
-FILESDIR=	${.CURDIR}/../inn/files
-PATCHDIR=	${.CURDIR}/../inn/files
-PLIST=		${.CURDIR}/pkg-plist
-WRKSRC=		${WRKDIR}/${DISTNAME}
-
 CPE_PRODUCT=	inn
 
-INNLIB_LONG=		9.0.2
-LIBVER_LONG=		3.0.9
-LIBSTORAGEVER_LONG=	3.1.3
+INNLIB_LONG=		9.1.0
+LIBVER_LONG=		3.0.10
+LIBSTORAGEVER_LONG=	5.0.0
 
-.include "${.CURDIR}/../inn/Makefile"
+SASL_DESC=	Enable SASL authentication in nnrpd
+
+MASTERDIR=	${.CURDIR}/../inn
+PKGDIR=		${.CURDIR}
+DISTINFO_FILE=	${.CURDIR}/distinfo
+
+.include "${MASTERDIR}/Makefile"

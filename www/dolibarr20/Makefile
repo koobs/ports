@@ -1,5 +1,6 @@
 PORTNAME=	dolibarr20
 DISTVERSION=	20.0.4
+PORTREVISION=	3
 CATEGORIES=	www finance
 
 MAINTAINER=	acm@FreeBSD.org
@@ -7,6 +8,9 @@ COMMENT=	Modern software package to manage your company or foundation
 WWW=		https://www.dolibarr.org/
 
 LICENSE=	GPLv3
+
+DEPRECATED=	Upstream PHP82 EOL reaches on 2026-12-31
+EXPIRATION_DATE=2026-12-31
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	${PORTNAME:S/d/D/:S/20//}
@@ -17,7 +21,11 @@ USE_PHP=	calendar curl gd intl session
 NO_BUILD=	yes
 NO_ARCH=	yes
 SUB_FILES=	pkg-message
+PHP_VER=	82
 PLIST_SUB=	WWWOWN=${WWWOWN} WWWGRP=${WWWGRP}
+
+CPE_VENDOR=	dolibarr
+CPE_PRODUCT=	dolibarr_erp/crm
 
 OPTIONS_DEFINE=		MYSQL PGSQL
 OPTIONS_DEFAULT=	PGSQL

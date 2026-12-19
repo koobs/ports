@@ -1,11 +1,20 @@
---- ui/gfx/switches.cc.orig	2024-04-23 07:42:17 UTC
+--- ui/gfx/switches.cc.orig	2026-11-17 11:49:09 UTC
 +++ ui/gfx/switches.cc
-@@ -32,7 +32,7 @@ const char kForcePrefersNoReducedMotion[] = "force-pre
- // Run in headless mode, i.e., without a UI or display server dependencies.
- const char kHeadless[] = "headless";
+@@ -36,7 +36,7 @@ const char kHeadless[] = "headless";
+ // See //components/headless/screen_info/README.md for more details.
+ const char kScreenInfo[] = "screen-info";
  
 -#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
  // Which X11 display to connect to. Emulates the GTK+ "--display=" command line
  // argument. In use only with Ozone/X11.
  const char kX11Display[] = "display";
+@@ -77,7 +77,7 @@ BASE_FEATURE(kTransparentIconWorkaround,
+ 
+ BASE_FEATURE(kHarfBuzzZeroCopyFontTable, base::FEATURE_DISABLED_BY_DEFAULT);
+ 
+-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
+ BASE_FEATURE(kAsyncFontconfigInitialization, base::FEATURE_ENABLED_BY_DEFAULT);
+ #endif
+ }  // namespace features

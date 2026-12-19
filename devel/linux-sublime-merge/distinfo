@@ -1,5 +1,5 @@
-TIMESTAMP = 1735403647
-SHA256 (sublime_merge_build_2096_arm64.tar.xz) = 2073c927fa10dd22de991c9ecb9b324cbd2c7f91847874b29435fe11034d4065
-SIZE (sublime_merge_build_2096_arm64.tar.xz) = 5104644
-SHA256 (sublime_merge_build_2096_x64.tar.xz) = e3523aa79c0dc76a45e7a9e9ee01eaa77f7a447a57b50bb9aee92c532c05fd48
-SIZE (sublime_merge_build_2096_x64.tar.xz) = 5204276
+TIMESTAMP = 1794059366
+SHA256 (sublime_merge_build_2132_arm64.tar.xz) = ef429d43d96a9211527d653d7e486e6b02691248fa6e4794f9794b24818a2b9e
+SIZE (sublime_merge_build_2132_arm64.tar.xz) = 5386404
+SHA256 (sublime_merge_build_2132_x64.tar.xz) = 02cecd8f7beb104e8998dfe867c7b8133858faa2e93d88daeff1495230d1b3d8
+SIZE (sublime_merge_build_2132_x64.tar.xz) = 5581060

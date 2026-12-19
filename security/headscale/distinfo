@@ -1,5 +1,5 @@
-TIMESTAMP = 1749445449
-SHA256 (go/security_headscale/headscale-v0.26.1/v0.26.1.mod) = 5acc4e00f3630fe9d497b33fde639d6bab5c02a05fb849485cec904c00dfef36
-SIZE (go/security_headscale/headscale-v0.26.1/v0.26.1.mod) = 11373
-SHA256 (go/security_headscale/headscale-v0.26.1/v0.26.1.zip) = 6890e3fa1e74b71eb6b18fffae1dfb824fa3b7779a5c7a2b64fcfdee89ba723c
-SIZE (go/security_headscale/headscale-v0.26.1/v0.26.1.zip) = 764768
+TIMESTAMP = 1786610346
+SHA256 (go/security_headscale/headscale-v0.29.3/v0.29.3.mod) = 67e64d5af6622266f751d591ed81597a6394fadf315ebf75cf9eb1fb81d5b27a
+SIZE (go/security_headscale/headscale-v0.29.3/v0.29.3.mod) = 12551
+SHA256 (go/security_headscale/headscale-v0.29.3/v0.29.3.zip) = cc1ea9267e2b31fd0151e73ab46ae1d0a36896ebd4afde302cd6a19036bc09c9
+SIZE (go/security_headscale/headscale-v0.29.3/v0.29.3.zip) = 45802652

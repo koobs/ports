@@ -1,6 +1,6 @@
 PORTNAME=	commons-jelly
 PORTVERSION=	1.0
-PORTREVISION=	1
+PORTREVISION=	3
 CATEGORIES=	lang devel java
 MASTER_SITES=	APACHE_COMMONS_BINARIES
 PKGNAMEPREFIX=	apache-
@@ -11,7 +11,10 @@ WWW=		https://commons.apache.org/proper/commons-jelly/index.html
 
 LICENSE=	APACHE20
 
-USES=		java
+USES=		cpe java
+
+CPE_VENDOR=	apache
+CPE_PRODUCT=	${PORTNAME:tl:S/-/_/g}
 
 NO_BUILD=	yes
 

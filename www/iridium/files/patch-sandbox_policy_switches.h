@@ -1,6 +1,6 @@
---- sandbox/policy/switches.h.orig	2025-05-07 06:48:23 UTC
+--- sandbox/policy/switches.h.orig	2026-11-17 21:17:00 UTC
 +++ sandbox/policy/switches.h
-@@ -23,7 +23,8 @@ SANDBOX_POLICY_EXPORT extern const char kDisableSetuid
+@@ -25,7 +25,8 @@ SANDBOX_POLICY_EXPORT extern const char kDisableWebNNC
  SANDBOX_POLICY_EXPORT extern const char kGpuSandboxAllowSysVShm[];
  SANDBOX_POLICY_EXPORT extern const char kGpuSandboxFailuresFatal[];
  SANDBOX_POLICY_EXPORT extern const char kNoSandbox[];

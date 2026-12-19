@@ -1,5 +1,5 @@
 PORTNAME=	omniauth-facebook
-PORTVERSION=	10.0.0
+PORTVERSION=	11.0.0
 CATEGORIES=	net rubygems
 MASTER_SITES=	RG
 
@@ -12,7 +12,9 @@ LICENSE=	MIT
 RUN_DEPENDS=	rubygem-bigdecimal>=0:math/rubygem-bigdecimal \
 		rubygem-omniauth-oauth2>=1.2<3:net/rubygem-omniauth-oauth2
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	omniauth-facebook_project
+CPE_TARGET_SW=	ruby
 
 NO_ARCH=	yes
 

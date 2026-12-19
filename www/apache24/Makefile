@@ -1,5 +1,5 @@
 PORTNAME=	apache24
-PORTVERSION=	2.4.64
+PORTVERSION=	2.4.72
 CATEGORIES=	www
 MASTER_SITES=	APACHE_HTTPD
 DISTNAME=	httpd-${PORTVERSION}
@@ -44,12 +44,12 @@ OPTIONS_SUB=	yes
 AUTHN_DBD_IMPLIES=		DBD
 HEARTBEAT_IMPLIES=		WATCHDOG STATUS
 HEARTMONITOR_IMPLIES=		WATCHDOG STATUS
-LBMETHOD_HEARTBEAT_IMPLIES=	WATCHDOG STATUS HEARTMONITOR
+LBMETHOD_BYBUSYNESS_IMPLIES=	PROXY_BALANCER
+LBMETHOD_BYREQUESTS_IMPLIES=	PROXY_BALANCER
+LBMETHOD_BYTRAFFIC_IMPLIES=	PROXY_BALANCER
+LBMETHOD_HEARTBEAT_IMPLIES=	PROXY_BALANCER WATCHDOG STATUS HEARTMONITOR
 PROXY_HCHECK_IMPLIES=		WATCHDOG
 PROXY_HTTP2_IMPLIES=		PROXY_BALANCER
-.for module in ${PROXY_ENABLED_MODULES:NPROXY} ${PROXY_DISABLED_MODULES}
-${module}_IMPLIES=		PROXY
-.endfor
 .for module in ${SESSION_ENABLED_MODULES:NSESSION} ${SESSION_DISABLED_MODULES}
 ${module}_IMPLIES=		SESSION
 .endfor
@@ -65,6 +65,7 @@ MPM_SHARED_SUB_LIST_OFF=	MPM_FALLBACK_CHECK="\#"
 AUTHNZ_LDAP_CONFIGURE_ON=	--enable-authnz-ldap
 BROTLI_CONFIGURE_WITH=		brotli=${LOCALBASE}
 BROTLI_LIB_DEPENDS=		libbrotlicommon.so:archivers/brotli
+GDBM_LIB_DEPENDS=		libgdbm.so:databases/gdbm
 HTTP2_CONFIGURE_ON=		--with-nghttp2=${LOCALBASE} \
 				--with-ssl=${OPENSSLBASE}
 HTTP2_LIB_DEPENDS=		libnghttp2.so:www/libnghttp2
@@ -92,7 +93,6 @@ SOCACHE_DC_LIB_DEPENDS=		libdistcache.so:security/distcache
 #  apu-1-config --(includes|ldflags) and apr_rules.mk
 SSL_CONFIGURE_ON=		--with-ssl=${OPENSSLBASE}
 SSL_USES=			ssl
-TLS_BROKEN=			Module removed upstream, replaced by security/mod_tls
 SUEXEC_SYSLOG_CONFIGURE_ON=	--without-suexec-logfile --with-suexec-syslog
 XML2ENC_USE=			GNOME=libxml2
 XML2ENC_USES=			gnome
@@ -101,6 +101,7 @@ ETC_SUBDIRS=		Includes envvars.d extra modules.d
 
 APR_CONFIG?=		${LOCALBASE}/bin/apr-1-config
 APU_CONFIG?=		${LOCALBASE}/bin/apu-1-config
+APU_GDBM?=		${LOCALBASE}/lib/apr-util-1/apr_dbm_gdbm.so
 APU_LDAP?=		${LOCALBASE}/lib/apr-util-1/apr_ldap.so
 APU_CRYPTO_OPENSSL?=	${LOCALBASE}/lib/apr-util-1/apr_crypto_openssl.so
 APU_CRYPTO_NSS?=	${LOCALBASE}/lib/apr-util-1/apr_crypto_nss.so
@@ -131,6 +132,14 @@ CONFIGURE_ARGS+=	--disable-${module:S/_/-/g:tl}
 .endif
 .endfor
 
+.if ${PORT_OPTIONS:MPROXY_*}
+CONFIGURE_ARGS+=	--enable-proxy=shared
+PLIST_SUB+=		PROXY=""
+.else
+CONFIGURE_ARGS+=	--disable-proxy
+PLIST_SUB+=		PROXY="@comment "
+.endif
+
 #=====================================================
 # here we do only OPTIONS fixups
 
@@ -142,8 +151,12 @@ IGNORE=	LDAP and AUTHNZ_LDAP requires APR-util to have LDAP support built in.\
 .  endif
 .  if ${PORT_OPTIONS:MSESSION_CRYPTO} && \
 	!(exists(${APU_CRYPTO_OPENSSL}) || exists(${APU_CRYPTO_NSS}))
-IGNORE=	SESSION_CRYPTO requires APR-util to have crypto openssl support built in.\
-	Please rebuild APR with crypto openssl support
+IGNORE=	SESSION_CRYPTO requires apr-util to have OpenSSL or NSS support built in.\
+	Please rebuild APR with OpenSSL or NSS support
+.  endif
+.  if ${PORT_OPTIONS:MGDBM} && !exists(${APU_GDBM})
+IGNORE=	GDBM requires apr-util to have gdbm support built in.\
+	Please rebuild APR with gdbm support
 .  endif
 .endif	# exists APU_CONFIG
 
@@ -215,7 +228,7 @@ post-configure:
 	@FTPUSERS=`${EGREP} -v '^#' /etc/ftpusers| ${TR} -s "\n" " "` ;\
 		${REINPLACE_CMD} -e "s,%%FTPUSERS%%,$${FTPUSERS}," \
 			${WRKSRC}/docs/conf/extra/httpd-userdir.conf
-	${REINPLACE_CMD} -e "/EXTRA_LDFLAGS/s|-L/usr/lib||g" ${WRKSRC}/build/config_vars.mk
+	${REINPLACE_CMD} -e "/EXTRA_LDFLAGS/s|-L/usr/lib||" ${WRKSRC}/build/config_vars.mk
 	${REINPLACE_CMD} -e "s,%%WWWOWN%%,${WWWOWN}," -e "s,%%WWWGRP%%,${WWWGRP}," \
 		${WRKSRC}/docs/conf/httpd.conf
 	${REINPLACE_CMD} -e "s,%%PREFIX%%,${PREFIX}," ${WRKSRC}/support/envvars-std
@@ -225,8 +238,6 @@ post-install:
 	${INSTALL_DATA} ${FILESDIR}/no-accf.conf ${STAGEDIR}${ETCDIR}/Includes/
 	${INSTALL_DATA} ${FILESDIR}/README_modules.d ${STAGEDIR}${ETCDIR}/modules.d/
 	-${STRIP_CMD} ${STAGEDIR}${PREFIX}/libexec/apache24/mod_*.so
-	# Remove files left behind by strip
-	${RM} ${STAGEDIR}${DATADIR}/build/ecp.???????? 2>/dev/null
 
 post-install-LOG_FORENSIC-on:
 	${INSTALL_SCRIPT} ${WRKSRC}/support/check_forensic ${STAGEDIR}${PREFIX}/sbin

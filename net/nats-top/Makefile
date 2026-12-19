@@ -1,6 +1,6 @@
 PORTNAME=	nats-top
-PORTVERSION=	0.6.3
 DISTVERSIONPREFIX=	v
+DISTVERSION=	0.6.5
 PORTREVISION=	2
 CATEGORIES=	net
 
@@ -13,6 +13,7 @@ LICENSE=	MIT
 USES=		go:modules
 
 GO_MODULE=	github.com/nats-io/nats-top
+GO_LDFLAGS=	-X main.version=${DISTVERSION}
 
 PLIST_FILES=	bin/nats-top
 

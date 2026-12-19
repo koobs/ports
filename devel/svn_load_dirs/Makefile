@@ -11,7 +11,12 @@ DIST_SUBDIR=	subversion/${PORTNAME}-${PORTVERSION}
 
 MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl script to load directories into a Subversion repository
-WWW=		https://svn.apache.org/repos/asf/subversion/branches/scons-build-system/www/tools_contrib.html #svn_load_dirs_pl
+WWW=		https://svn.apache.org/repos/asf/subversion/branches/scons-build-system/www/tools_contrib.html\#svn_load_dirs_pl
+
+DEPRECATED=	Superseded upstream by tools/client-side/svn-vendor.py, which \
+		devel/subversion no longer bundles; fetch it directly from a \
+		release tarball if you need it
+EXPIRATION_DATE=2026-12-31
 
 OPTIONS_DEFINE=	DOCS EXAMPLES
 

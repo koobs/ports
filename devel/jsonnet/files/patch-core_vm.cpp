@@ -1,22 +1,16 @@
---- core/vm.cpp.orig	2023-04-17 19:02:16 UTC
+Include ryml_std.hpp with the system rapidyaml. It defines the std::string
+helpers, for example c4::to_csubstr(), that vm.cpp uses. The bundled
+single header already contains them.
+
+Obtained from:	https://github.com/google/jsonnet/commit/93ed3ccac2
+
+--- core/vm.cpp.orig	2026-03-24 14:14:29 UTC
 +++ core/vm.cpp
-@@ -23,7 +23,7 @@ limitations under the License.
- 
- #include "desugarer.h"
- #include "json.h"
--#include "json.hpp"
-+#include "nlohmann/json.hpp"
- #include "md5.h"
+@@ -31,6 +31,7 @@ limitations under the License.
  #include "parser.h"
- #include "ryml_std.hpp" // include this before any other ryml header
-@@ -1710,6 +1710,10 @@ class Interpreter {
-             } break;
- 
-             case json::value_t::discarded: {
-+                abort();
-+            }
-+
-+            case json::value_t::binary: {
-                 abort();
-             }
-         }
+ #ifdef USE_SYSTEM_RAPIDYAML
+ #include <ryml.hpp>
++#include <ryml_std.hpp>
+ #else
+ #include "rapidyaml-0.10.0.hpp"
+ #endif

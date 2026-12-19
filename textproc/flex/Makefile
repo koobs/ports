@@ -1,6 +1,5 @@
 PORTNAME=	flex
-PORTVERSION=	2.6.4
-PORTREVISION=	3
+PORTVERSION=	2.7.16
 CATEGORIES=	textproc devel
 MASTER_SITES=	https://github.com/westes/flex/releases/download/v${PORTVERSION}/
 
@@ -14,7 +13,7 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 BUILD_DEPENDS=	help2man:misc/help2man
 
 USES=		bison:alias cpe gmake libtool makeinfo
-CPE_VENDOR=	${PORTNAME}_project
+CPE_VENDOR=	westes
 GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=${PREFIX}/share
 # install flex header to its own dir to avoid conflict with system flex.

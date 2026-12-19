@@ -22,7 +22,7 @@ LIB_DEPENDS=	libfontconfig.so:x11-fonts/fontconfig \
 		libTECkit.so:textproc/teckit
 
 USES=		compiler:c++17-lang localbase gnome perl5 pkgconfig \
-		python:build tar:xz tex xorg
+		tar:xz tex xorg
 USE_CXXSTD=	c++17
 USE_GNOME=	cairo
 USE_PERL5=	build
@@ -30,9 +30,7 @@ USE_TEX=	kpathsea web2c formats fmtutil dvipdfmx
 USE_XORG=	pixman
 
 GNU_CONFIGURE=	yes
-CONFIGURE_ARGS+=CC="${CC}" \
-		CXX="${CXX}" \
-		${EXCLUDE_ENGINES:S/^/--disable-/} \
+CONFIGURE_ARGS+=${EXCLUDE_ENGINES:S/^/--disable-/} \
 		--enable-xetex \
 		--with-system-freetype2 \
 		--with-freetype2-includes=${LOCALBASE}/include/freetype2 \
@@ -46,13 +44,13 @@ CONFIGURE_ARGS+=CC="${CC}" \
 		--with-teckit-libdir=${LOCALBASE}/lib \
 		--with-system-zziplib \
 		--with-system-zlib
+CONFIGURE_ENV+=	${MAKE_ENV}
 .for L in cairo gmp kpathsea libpng mpfr pixman ptexenc icu
 CONFIGURE_ARGS+=--with-system-$L \
 		--with-$L-include=${LOCALBASE}/include \
 		--with-$L-libdir=${LOCALBASE}/lib
 .endfor
 
-PIE_UNSAFE=		yes
 MAKE_JOBS_UNSAFE=	yes
 
 CPPFLAGS=	-I${LOCALBASE}/include/harfbuzz
@@ -74,7 +72,7 @@ EXTRACT_FILES_TEXMF= \
 	texmf-dist/tex/xelatex \
 	texmf-dist/tex/xetex
 EXCLUDE_ENGINES=aleph etex pdftex luatex luajittex mf mf-nowin \
-		mflua mfluajit luahbtex luajithbtex ptex eptex uptex euptex \
+		mflua mfluajit luahbtex luajithbtex uptex euptex \
 		otangle mp pmp upmp web2c web-progs tex synctex
 
 WRKSRC=		${WRKDIR}/${DISTNAME}/texk/web2c
@@ -102,11 +100,6 @@ pre-install:
 post-stage:
 	${REINPLACE_CMD} -i '' -e 's|/bin/bash|${PREFIX}/bin/bash|' \
 		${STAGEDIR}${PREFIX}/share/texmf-dist/doc/xelatex/hanzibox/build.sh
-	${REINPLACE_CMD} -i '' -e 's|/usr/bin/env python|${PYTHON_CMD}|g' \
-		${STAGEDIR}${PREFIX}/share/texmf-dist/doc/xelatex/xepersian/dkun-0.3.py \
-		${STAGEDIR}${PREFIX}/share/texmf-dist/doc/xelatex/xepersian/dkun-0.4.py \
-		${STAGEDIR}${PREFIX}/share/texmf-dist/doc/xelatex/xepersian/undk-0.6.py \
-		${STAGEDIR}${PREFIX}/share/texmf-dist/doc/xelatex/xepersian/unldk-0.2.py
 	${REINPLACE_CMD} -i '' -e 's|/usr/bin/perl|${PERL}|g' \
 		${STAGEDIR}${PREFIX}/share/texmf-dist/source/xelatex/arabxetex/makemaps.pl
 	${FIND} -s ${STAGEDIR}${PREFIX}/share/texmf-dist -not -type d | ${SORT} | \

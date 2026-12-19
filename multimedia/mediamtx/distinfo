@@ -1,7 +1,7 @@
-TIMESTAMP = 1748512601
-SHA256 (go/multimedia_mediamtx/mediamtx-v1.12.3/release.zip) = d9c80634bcf683fb3b56c9bc2587a5d1dd883901d7278602abb87458c8d5eaf7
-SIZE (go/multimedia_mediamtx/mediamtx-v1.12.3/release.zip) = 5402144
-SHA256 (go/multimedia_mediamtx/mediamtx-v1.12.3/v1.12.3.mod) = 5514980b8528029e8c3cad97c6cad409f4cf1744b27cdc7a371d7056c7db8788
-SIZE (go/multimedia_mediamtx/mediamtx-v1.12.3/v1.12.3.mod) = 4238
-SHA256 (go/multimedia_mediamtx/mediamtx-v1.12.3/v1.12.3.zip) = eff781995ef60ec5cf201472806c1152baaae94833ea2a3424cfe21875074bd0
-SIZE (go/multimedia_mediamtx/mediamtx-v1.12.3/v1.12.3.zip) = 628092
+TIMESTAMP = 1796326977
+SHA256 (go/multimedia_mediamtx/mediamtx-v1.22.1/release.zip) = 933978ce8ec55b80216c2447b22d5c22c388a086612b88ee8382b3f70bd80165
+SIZE (go/multimedia_mediamtx/mediamtx-v1.22.1/release.zip) = 7767145
+SHA256 (go/multimedia_mediamtx/mediamtx-v1.22.1/v1.22.1.mod) = 7df813761454107985150eb693613916702757f1cf4137520b867956e4c4ca42
+SIZE (go/multimedia_mediamtx/mediamtx-v1.22.1/v1.22.1.mod) = 4455
+SHA256 (go/multimedia_mediamtx/mediamtx-v1.22.1/v1.22.1.zip) = d4b0fbc3fe7dbdf94631521283ab1b4ceba7557cf140cea0e01d2c31712861fb
+SIZE (go/multimedia_mediamtx/mediamtx-v1.22.1/v1.22.1.zip) = 1119574

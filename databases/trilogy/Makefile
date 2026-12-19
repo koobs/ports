@@ -1,6 +1,7 @@
 PORTNAME=	trilogy
-PORTVERSION=	2.9.0
+PORTVERSION=	2.13.3
 DISTVERSIONPREFIX=	v
+PORTREVISION=	1
 CATEGORIES=	databases
 
 MAINTAINER=	sunpoet@FreeBSD.org
@@ -10,10 +11,12 @@ WWW=		https://github.com/trilogy-libraries/trilogy
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		gmake ssl
+USES=		cpe gmake ssl
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	trilogy-libraries
+
+CPE_VENDOR=	trilogy_project
 
 do-install:
 	${INSTALL_PROGRAM} ${WRKSRC}/example/trilogy_query ${STAGEDIR}${PREFIX}/bin/

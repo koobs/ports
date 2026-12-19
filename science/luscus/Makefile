@@ -1,6 +1,6 @@
 PORTNAME=	luscus
 DISTVERSION=	0.8.6
-PORTREVISION=	4
+PORTREVISION=	5
 CATEGORIES=	science
 MASTER_SITES=	SF/${PORTNAME}/
 DISTNAME=	${PORTNAME}_${DISTVERSION}
@@ -26,6 +26,8 @@ SHEBANG_GLOB=	*.sh
 USE_GNOME=	atk cairo gdkpixbuf glib20 gtk20 pango pangox-compat
 USE_GL=		gl glu
 USE_XORG=	x11
+
+CMAKE_ARGS=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5 # CMake 4.5 compatibility
 
 CFLAGS+=	-fcommon # variables n_geometries/move_molecule/window/pix/etc are defined in the header
 

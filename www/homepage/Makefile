@@ -1,8 +1,10 @@
 PORTNAME=	homepage
-DISTVERSION=	1.3.2
+DISTVERSION=	2.10.0
 CATEGORIES=	www
-MASTER_SITES=	LOCAL/dtxdf/${PORTNAME}/
-DISTFILES=	${PORTNAME}-${DISTVERSION}${EXTRACT_SUFX}
+MASTER_SITES=	LOCAL/dtxdf/${PORTNAME}/:assets
+# For instructions on how to create assets:
+#   https://github.com/DtxdF/port-assets-makejails/tree/main/homepage
+DISTFILES=	${PORTNAME}-v${DISTVERSION}${EXTRACT_SUFX}:assets
 
 MAINTAINER=	dtxdf@FreeBSD.org
 COMMENT=	Highly customizable homepage with service API integrations
@@ -10,7 +12,8 @@ WWW=		https://gethomepage.dev
 
 LICENSE=	GPLv3
 
-USES=		nodejs:lts,run
+USES=		cpe nodejs:24,run
+CPE_VENDOR=	gethomepage
 
 USE_RC_SUBR=	${PORTNAME}
 
@@ -35,9 +38,8 @@ do-install:
 	@cd ${WRKSRC} && ${COPYTREE_SHARE} . ${STAGEDIR}${HOMEPAGE_HOMEDIR}
 
 post-install:
-	${INSTALL_DATA} ${FILESDIR}/${PORTNAME}.env ${STAGEDIR}${PREFIX}/etc/${PORTNAME}.env
+	${INSTALL_DATA} ${FILESDIR}/${PORTNAME}.env ${STAGEDIR}${PREFIX}/etc/${PORTNAME}.env.sample
 	@${MKDIR} ${STAGEDIR}${HOMEPAGE_CONFIGDIR}
 	@${MKDIR} ${STAGEDIR}${HOMEPAGE_CONFIGDIR}/logs
-	@cd ${FILESDIR}/config && ${COPYTREE_SHARE} . ${STAGEDIR}${HOMEPAGE_CONFIGDIR}
 
 .include <bsd.port.mk>

@@ -1,3 +1,5 @@
-TIMESTAMP = 1721009758
-SHA256 (dwavesystems-dwave-samplers-1.3.0_GH0.tar.gz) = ed4b3a4e3da76c35dfb3d70e4bb45fe3c0b5eb277115d41894381cf8c9cd5999
-SIZE (dwavesystems-dwave-samplers-1.3.0_GH0.tar.gz) = 147340
+TIMESTAMP = 1796926635
+SHA256 (dwavesystems-dwave-samplers-1.9.0_GH0.tar.gz) = c5371319b747394679e559a86cfaa2c59e07da240293c039cca44f7d0fd378e8
+SIZE (dwavesystems-dwave-samplers-1.9.0_GH0.tar.gz) = 185169
+SHA256 (dwavesystems-dimod-43df3c8361132ebde273d2dbbb4bb274c899b3b7_GH0.tar.gz) = e1ca7685f727c8610e93b26ef7d6d71c51f46a2d6195ee26efffd06974a21b05
+SIZE (dwavesystems-dimod-43df3c8361132ebde273d2dbbb4bb274c899b3b7_GH0.tar.gz) = 598668

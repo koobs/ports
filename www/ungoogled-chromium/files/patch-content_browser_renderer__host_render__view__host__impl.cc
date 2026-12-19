@@ -1,9 +1,9 @@
---- content/browser/renderer_host/render_view_host_impl.cc.orig	2025-05-31 17:16:41 UTC
+--- content/browser/renderer_host/render_view_host_impl.cc.orig	2026-10-31 12:09:36 UTC
 +++ content/browser/renderer_host/render_view_host_impl.cc
-@@ -273,7 +273,7 @@ void RenderViewHostImpl::GetPlatformSpecificPrefs(
-       display::win::GetScreenWin()->GetSystemMetricsInDIP(SM_CYVSCROLL);
-   prefs->arrow_bitmap_width_horizontal_scroll_bar_in_dips =
-       display::win::GetScreenWin()->GetSystemMetricsInDIP(SM_CXHSCROLL);
+@@ -267,7 +267,7 @@ void RenderViewHostImpl::GetPlatformSpecificPrefs(
+   GetFontInfo(gfx::win::SystemFont::kStatus, &prefs->status_font_family_name,
+               &prefs->status_font_height);
+ 
 -#elif BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
 +#elif BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
    base::CommandLine* command_line = base::CommandLine::ForCurrentProcess();

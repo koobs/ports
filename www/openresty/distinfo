@@ -1,3 +1,5 @@
-TIMESTAMP = 1745376663
-SHA256 (openresty-1.27.1.2.tar.gz) = 74f076f7e364b2a99a6c5f9bb531c27610c78985abe956b442b192a2295f7548
-SIZE (openresty-1.27.1.2.tar.gz) = 6070612
+TIMESTAMP = 1795593107
+SHA256 (openresty-1.31.9.1.tar.gz) = 71d49935bdc186dafc1f4b0a8ba44dba1bf4abc8ca52d4621f2039ec8fdcc95f
+SIZE (openresty-1.31.9.1.tar.gz) = 6767570
+SHA256 (owasp-modsecurity-ModSecurity-nginx-9eb44fd_GH0.tar.gz) = 24981d81e119662acf3b949d132ba1afdd9845e7ba8c2fd084fcdf763c805802
+SIZE (owasp-modsecurity-ModSecurity-nginx-9eb44fd_GH0.tar.gz) = 1162429

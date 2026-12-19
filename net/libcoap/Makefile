@@ -1,6 +1,7 @@
 PORTNAME=	libcoap
 DISTVERSIONPREFIX=	v
 DISTVERSION=	4.3.5
+PORTREVISION=	1
 CATEGORIES=	net
 
 MAINTAINER=	driesm@FreeBSD.org
@@ -14,7 +15,7 @@ BUILD_DEPENDS=	a2x:textproc/asciidoc \
 		gsed:textproc/gsed
 LIB_DEPENDS=	libgnutls.so:security/gnutls
 
-USES=		autoreconf gmake libtool pkgconfig
+USES=		autoreconf cpe gmake libtool pkgconfig
 USE_GITHUB=	yes
 GH_ACCOUNT=	obgm
 

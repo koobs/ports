@@ -1,6 +1,5 @@
 PORTNAME=	universal-ctags
-PORTVERSION=	p6.2.20250615.0
-PORTREVISION=	1
+PORTVERSION=	p6.2.20261108.0
 CATEGORIES=	devel
 
 MAINTAINER=	dereks@lifeofadishwasher.com

@@ -3,15 +3,16 @@ PORTVERSION=	1.9.02
 PORTREVISION=	2
 PORTEPOCH=	1
 CATEGORIES=	graphics
-MASTER_SITES=	https://cpan.metacpan.org/authors/id/N/NK/NKH/ \
+MASTER_SITES=	CPAN \
 		LOCAL/ehaupt
+MASTER_SITE_SUBDIR=	CPAN:NKH
 DISTNAME=	App-Asciio-${PORTVERSION}
 
 MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Perl/GTK application that lets you draw ASCII charts using a GUI
 WWW=		https://metacpan.org/release/App-Asciio
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0-Perl GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 BUILD_DEPENDS=	p5-Algorithm-Diff>=0:devel/p5-Algorithm-Diff \

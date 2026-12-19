@@ -1,11 +1,11 @@
 PORTNAME=	wtf
-PORTVERSION=	0.43.0
 DISTVERSIONPREFIX=	v
-PORTREVISION=	17
+DISTVERSION=	0.49.0
+PORTREVISION=	13
 CATEGORIES=	sysutils
 PKGNAMEPREFIX=	go-
 
-MAINTAINER=	hsw@bitmark.com
+MAINTAINER=	bsd.hsw@gmail.com
 COMMENT=	Personal information dashboard for your terminal
 WWW=		https://wtfutil.com
 

@@ -1,6 +1,6 @@
 PORTNAME=	db5
 PORTVERSION=	5.3.28
-PORTREVISION=	9
+PORTREVISION=	11
 CATEGORIES=	databases java
 MASTER_SITES=	https://download.oracle.com/berkeley-db/
 PKGNAMEPREFIX?=
@@ -31,7 +31,9 @@ CONFIGURE_ARGS=	--enable-cxx --enable-stl --enable-dbm \
 		--bindir=${PREFIX}/bin/${PORTNAME}
 CONFIGURE_SCRIPT=	../dist/configure
 GNU_CONFIGURE=	yes
-USES=		gmake libtool
+USES=		cpe gmake libtool
+CPE_PRODUCT=	berkeley_db
+CPE_VENDOR=	oracle
 INSTALL_TARGET=	install_include install_lib install_utilities
 WRKSRC=		${WRKDIR}/${DISTNAME}/build_unix
 PATCH_WRKSRC=	${WRKDIR}/${DISTNAME}
@@ -61,7 +63,7 @@ JAVA_CONFIGURE_ENABLE=	java
 JAVA_CPPFLAGS=		-I"${JAVA_HOME}/include"
 JAVA_CONFIGURE_ENV=	JAVAC="${JAVAC}" JAR="${JAR}" JAVA="${JAVA}" JAVACFLAGS="-Xlint:unchecked"
 TCL_CONFIGURE_ENABLE=	tcl
-TCL_USES=		tcl
+TCL_USES=		tcl:86
 TCL_CONFIGURE_WITH=	tcl=${TCL_LIBDIR}
 TCL_VARS=		DBLIBS+=libdb_tcl
 DOCS_INSTALL_TARGET=	install_docs

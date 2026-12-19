@@ -1,5 +1,6 @@
 PORTNAME=	cucumber
-PORTVERSION=	10.0.0
+PORTVERSION=	12.0.1
+PORTREVISION=	1
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
@@ -13,15 +14,16 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	rubygem-base64>=0.2<1:converters/rubygem-base64 \
 		rubygem-builder>=3.2<4:devel/rubygem-builder \
-		rubygem-cucumber-ci-environment>=9<11:devel/rubygem-cucumber-ci-environment \
-		rubygem-cucumber-core>=15<17:devel/rubygem-cucumber-core \
-		rubygem-cucumber-cucumber-expressions>=17<19:devel/rubygem-cucumber-cucumber-expressions \
-		rubygem-cucumber-html-formatter>=20.3<22:textproc/rubygem-cucumber-html-formatter \
-		rubygem-diff-lcs>=1.5<2:textproc/rubygem-diff-lcs \
+		rubygem-cucumber-ci-environment13>=9<14:devel/rubygem-cucumber-ci-environment13 \
+		rubygem-cucumber-core>=20<21:devel/rubygem-cucumber-core \
+		rubygem-cucumber-cucumber-expressions>=17<21:devel/rubygem-cucumber-cucumber-expressions \
+		rubygem-cucumber-html-formatter24>=21<25:textproc/rubygem-cucumber-html-formatter24 \
+		rubygem-cucumber-query>=16.1<17:devel/rubygem-cucumber-query \
+		rubygem-diff-lcs>=1.5<3.0:textproc/rubygem-diff-lcs \
 		rubygem-logger>=1.6<2:devel/rubygem-logger \
 		rubygem-mini_mime>=1.1<2:mail/rubygem-mini_mime \
-		rubygem-multi_test>=1.1<2:devel/rubygem-multi_test \
-		rubygem-sys-uname>=1.3<2:sysutils/rubygem-sys-uname
+		rubygem-multi_test>=1<4:devel/rubygem-multi_test \
+		rubygem-sys-uname>=1.5<2:sysutils/rubygem-sys-uname
 
 USES=		gem
 

@@ -1,6 +1,6 @@
---- media/webrtc/helpers.cc.orig	2025-05-31 17:16:41 UTC
+--- media/webrtc/helpers.cc.orig	2026-10-31 12:09:36 UTC
 +++ media/webrtc/helpers.cc
-@@ -46,14 +46,14 @@ void ConfigAutomaticGainControl(const AudioProcessingS
+@@ -66,14 +66,14 @@ void ConfigAutomaticGainControl(const AudioProcessingS
      return;
    }
  

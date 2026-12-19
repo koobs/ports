@@ -1,6 +1,15 @@
---- remoting/host/chromoting_host_services_client.cc.orig	2025-05-28 14:55:43 UTC
+--- remoting/host/chromoting_host_services_client.cc.orig	2026-11-19 12:25:27 UTC
 +++ remoting/host/chromoting_host_services_client.cc
-@@ -134,7 +134,7 @@ bool ChromotingHostServicesClient::EnsureSessionServic
+@@ -148,7 +148,7 @@ ChromotingHostServicesClient::ParseAgentStatusArgs(
+ 
+ ChromotingHostServicesClient::ChromotingHostServicesClient()
+     : ChromotingHostServicesClient(
+-#if BUILDFLAG(IS_LINUX)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
+           std::vector{GetChromotingHostServicesServerName(),
+                       GetLegacyChromotingHostServicesServerName()}
+ #else
+@@ -217,7 +217,7 @@ bool ChromotingHostServicesClient::EnsureSessionServic
    if (session_services_remote_.is_bound()) {
      return true;
    }

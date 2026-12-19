@@ -1,6 +1,6 @@
 PORTNAME=	bhyvemgr
 DISTVERSIONPREFIX=	v
-PORTVERSION=	1.6.0
+DISTVERSION=	2.2.0
 CATEGORIES=	sysutils
 PKGNAMESUFFIX=	${LAZARUS_PKGNAMESUFFIX}
 
@@ -8,10 +8,11 @@ MAINTAINER=	acm@FreeBSD.org
 COMMENT=	bhyve manager GUI written in Lazarus/Freepascal
 WWW=		https://github.com/alonsobsd/bhyvemgr
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 
-RUN_DEPENDS=	virt-viewer>0:net-mgmt/virt-viewer \
-		sudo>0:security/sudo
+RUN_DEPENDS=	tigervnc-viewer>0:net/tigervnc-viewer \
+		swtpm>0:sysutils/swtpm \
+		bhyvemgrd>=1.3.0:sysutils/bhyvemgrd
 
 ONLY_FOR_ARCHS?=amd64
 
@@ -20,19 +21,18 @@ USE_XORG=	x11
 USE_GITHUB=	yes
 GH_ACCOUNT=	alonsobsd
 
-OPTIONS_DEFINE=		FREERDP3
+OPTIONS_DEFINE=		FREERDP3 QEMU-TOOLS
 
 FREERDP3_DESC=		Install freerdp3 to enable rdp connection option
 FREERDP3_RUN_DEPENDS=	freerdp3>0:net/freerdp3
+
+QEMU-TOOLS_DESC=	Install qemu-img tool
+QEMU-TOOLS_RUN_DEPENDS=	qemu-img:emulators/qemu@tools
 
 .include <bsd.port.pre.mk>
 
 .if ${OPSYS} == FreeBSD && (${OSVERSION} >= 1500000)
 ONLY_FOR_ARCHS=	aarch64 amd64
-.endif
-
-.if ${OPSYS} == FreeBSD && (${OSVERSION} >= 1403000)
-RUN_DEPENDS+=	swtpm>0:sysutils/swtpm
 .endif
 
 .if ${ARCH} == "aarch64"
@@ -57,13 +57,13 @@ USE_GNOME+=	${USE_GNOME_${FLAVOR}}
 SUB_FILES=	pkg-message
 
 do-install:
-	${INSTALL_PROGRAM} ${WRKSRC}/src/${PORTNAME} ${STAGEDIR}${PREFIX}/bin/${PORTNAME}
+	${INSTALL_PROGRAM} ${WRKSRC}/${PORTNAME} ${STAGEDIR}${PREFIX}/bin/${PORTNAME}
 	${INSTALL_DATA} ${WRKSRC}/setup/${PORTNAME}.desktop ${STAGEDIR}${PREFIX}/share/applications/${PORTNAME}.desktop
 	@${MKDIR} ${STAGEDIR}${PREFIX}/share/icons/hicolor/512x512/apps
 	${INSTALL_DATA} ${WRKSRC}/setup/${PORTNAME}.png ${STAGEDIR}${PREFIX}/share/icons/hicolor/512x512/apps/${PORTNAME}.png
 	@${MKDIR} ${STAGEDIR}${PREFIX}/share/icons/hicolor/scalable/apps
 	${INSTALL_DATA} ${WRKSRC}/setup/${PORTNAME}.svg ${STAGEDIR}${PREFIX}/share/icons/hicolor/scalable/apps/${PORTNAME}.svg
 	@${MKDIR} ${STAGEDIR}${DATADIR}
-	cd ${WRKSRC} && ${COPYTREE_SHARE} "images" ${STAGEDIR}${DATADIR}
+	cd ${WRKSRC} && ${COPYTREE_SHARE} "images languages samples templates" ${STAGEDIR}${DATADIR}
 
 .include <bsd.port.post.mk>

@@ -1,6 +1,6 @@
 PORTNAME=	tree-sitter
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.25.6
+DISTVERSION=	0.27.3
 CATEGORIES=	devel
 
 MAINTAINER=	adamw@FreeBSD.org
@@ -10,10 +10,13 @@ WWW=		https://tree-sitter.github.io/tree-sitter/
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		gmake
+USES=		cmake
 USE_GITHUB=	yes
+USE_LDCONFIG=	yes
 
-post-install:
-	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/libtree-sitter.so.*
+PLIST_FILES=	include/tree_sitter/api.h \
+		lib/libtree-sitter.so \
+		lib/libtree-sitter.so.0.27 \
+		libdata/pkgconfig/tree-sitter.pc
 
 .include <bsd.port.mk>

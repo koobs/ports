@@ -1,5 +1,5 @@
-TIMESTAMP = 1727473599
-SHA256 (rocky/c/ca-certificates-2024.2.69_v8.0.303-91.4.el9_4.noarch.rpm) = 03157691dbfa185cb4bbc681da62d4f861caf8f47a6da5f96f2d650ed7c886f9
-SIZE (rocky/c/ca-certificates-2024.2.69_v8.0.303-91.4.el9_4.noarch.rpm) = 933176
-SHA256 (rocky/c/ca-certificates-2024.2.69_v8.0.303-91.4.el9_4.src.rpm) = d1b460ff0ac9c772cacc607371a685c83731d7c0ceb89ba8dbe7a5e6c5ba64bf
-SIZE (rocky/c/ca-certificates-2024.2.69_v8.0.303-91.4.el9_4.src.rpm) = 687696
+TIMESTAMP = 1792960478
+SHA256 (rocky/c/ca-certificates-2026.2.92_v9.0.319-90.3.el9_8.noarch.rpm) = 337922dcc4454005814427f9222d7634ddea3369e36237c6a36b72dfabb45d77
+SIZE (rocky/c/ca-certificates-2026.2.92_v9.0.319-90.3.el9_8.noarch.rpm) = 977179
+SHA256 (rocky/c/ca-certificates-2026.2.92_v9.0.319-90.3.el9_8.src.rpm) = 4de2778efe893a64fc995105a83391419cf731f13bc7b771334a933a1ee1d64f
+SIZE (rocky/c/ca-certificates-2026.2.92_v9.0.319-90.3.el9_8.src.rpm) = 734097

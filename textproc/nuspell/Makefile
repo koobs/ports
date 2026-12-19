@@ -1,6 +1,5 @@
 PORTNAME=	nuspell
-PORTVERSION=	5.1.6
-PORTREVISION=	1
+PORTVERSION=	5.1.9
 DISTVERSIONPREFIX=	v
 CATEGORIES=	textproc
 
@@ -12,13 +11,15 @@ WWW=		https://nuspell.github.io/ \
 LICENSE=	LGPL3+
 LICENSE_FILE=	${WRKSRC}/COPYING.LESSER
 
-LIB_DEPENDS=	libicuuc.so:devel/icu
+LIB_DEPENDS=	libicudata.so:devel/icu
 TEST_DEPENDS=	catch2>=3.1.1:devel/catch2
 
 USES=		cmake:testing compiler:c++17-lang
 
-CMAKE_OFF=	BUILD_TESTING
-CMAKE_ON=	BUILD_SHARED_LIBS BUILD_TOOLS
+CMAKE_OFF=	BUILD_API_DOCS \
+		BUILD_TESTING
+CMAKE_ON=	BUILD_SHARED_LIBS \
+		BUILD_TOOLS
 USE_LDCONFIG=	yes
 
 PLIST_SUB=	PORTVERSION=${PORTVERSION}
@@ -31,10 +32,7 @@ OPTIONS_DEFAULT=MANPAGES
 OPTIONS_SUB=	yes
 
 MANPAGES_BUILD_DEPENDS=	pandoc:textproc/hs-pandoc
-MANPAGES_CMAKE_BOOL=	BUILD_DOCS
-
-post-extract:
-	@${RM} ${WRKSRC}/tests/suggestiontest/Makefile.orig
+MANPAGES_CMAKE_BOOL=	BUILD_MAN
 
 post-patch:
 	@${REINPLACE_CMD} -e 's|%%PREFIX%%|${PREFIX}|' ${WRKSRC}/src/nuspell/finder.cxx

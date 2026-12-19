@@ -1,5 +1,5 @@
 PORTNAME=	entr
-PORTVERSION=	5.7
+PORTVERSION=	5.9
 CATEGORIES=	sysutils
 MASTER_SITES=	https://eradman.com/entrproject/code/
 

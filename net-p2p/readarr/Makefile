@@ -1,5 +1,5 @@
 PORTNAME=	readarr
-DISTVERSION=	0.4.16.2793
+DISTVERSION=	0.4.18.2805
 CATEGORIES=	net-p2p
 MASTER_SITES=	https://github.com/Readarr/Readarr/releases/download/v${DISTVERSION}/
 DISTNAME=	Readarr.develop.${DISTVERSION}.freebsd-core-x64
@@ -20,7 +20,7 @@ RUN_DEPENDS=	ca_root_nss>0:security/ca_root_nss \
 		libinotify>0:devel/libinotify \
 		libunwind>0:devel/libunwind
 
-USES=		sqlite:3 ssl:run
+USES=		cpe sqlite:3 ssl:run
 
 USE_RC_SUBR=	${PORTNAME}
 

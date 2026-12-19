@@ -1,5 +1,6 @@
 PORTNAME=	flex-sdk
 PORTVERSION=	4.6.0.23201
+PORTREVISION=	2
 CATEGORIES=	devel java
 MASTER_SITES=	http://fpdownload.adobe.com/pub/flex/sdk/builds/flex4.6/
 DISTNAME=	flex_sdk_${PORTVERSION}_mpl
@@ -9,7 +10,9 @@ COMMENT=	Adobe Flex SDK
 WWW=		http://opensource.adobe.com/wiki/display/flexsdk/Flex+4
 
 CONFLICTS=	flex-sdk3
-USES=		java zip
+USES=		cpe java zip
+CPE_VENDOR=	adobe
+CPE_PRODUCT=	flex_sdk
 SUB_FILES=	${SCRIPTS:C/\$/.sh/g}
 NO_ARCH=	yes
 NO_BUILD=	yes

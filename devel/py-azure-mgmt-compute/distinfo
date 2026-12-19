@@ -1,3 +1,3 @@
-TIMESTAMP = 1703611103
-SHA256 (azure-mgmt-compute-30.3.0.tar.gz) = e529786340f862aa6a218a7ad6a5beb6b9fb55833c5caa0851cc3314d0493b63
-SIZE (azure-mgmt-compute-30.3.0.tar.gz) = 4728763
+TIMESTAMP = 1796886166
+SHA256 (azure_mgmt_compute-39.1.0.tar.gz) = 3b6a1c9aed13edbaee1a54f909b22bc776875194ca0d096bab468d74a27cdc87
+SIZE (azure_mgmt_compute-39.1.0.tar.gz) = 703173

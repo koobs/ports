@@ -1,7 +1,7 @@
 PORTNAME=	orc
 PORTVERSION=	0.4.31
 DISTVERSIONSUFFIX=	-8.el9
-PORTREVISION=	4
+PORTREVISION=	5
 CATEGORIES=	devel linux
 
 MAINTAINER=	emulation@FreeBSD.org
@@ -11,7 +11,8 @@ WWW=		https://gstreamer.freedesktop.org/projects/orc.html
 LICENSE=	BSD2CLAUSE BSD3CLAUSE
 LICENSE_COMB=	multi
 
-USES=		linux:rl9
+USES=		cpe linux:rl9
+CPE_VENDOR=	gstreamer
 USE_LDCONFIG=	yes
 USE_LINUX=	libgcrypt
 USE_LINUX_RPM=	yes

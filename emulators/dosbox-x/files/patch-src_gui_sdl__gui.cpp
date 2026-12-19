@@ -1,6 +1,6 @@
---- src/gui/sdl_gui.cpp.orig	2024-10-02 06:16:36 UTC
+--- src/gui/sdl_gui.cpp.orig	2026-12-01 16:41:20 UTC
 +++ src/gui/sdl_gui.cpp
-@@ -3888,6 +3888,7 @@ void GUI_Shortcut(int select) {
+@@ -4094,6 +4094,7 @@ void GUI_Shortcut(int select) {
      shortcutid=select;
      shortcut=true;
      sel = select;
@@ -8,7 +8,7 @@
  #if defined(USE_TTF)
      if (ttf.inUse && !confres) {
          ttf_switch_off();
-@@ -3897,12 +3898,14 @@ void GUI_Shortcut(int select) {
+@@ -4103,12 +4104,14 @@ void GUI_Shortcut(int select) {
      } else
  #endif
      RunCfgTool(0);
@@ -23,7 +23,7 @@
  #if defined(USE_TTF)
      if (ttf.inUse) {
          ttf_switch_off();
-@@ -3912,4 +3915,5 @@ void GUI_Run(bool pressed) {
+@@ -4118,4 +4121,5 @@ void GUI_Run(bool pressed) {
      } else
  #endif
      RunCfgTool(0);

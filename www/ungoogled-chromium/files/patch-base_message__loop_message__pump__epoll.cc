@@ -1,6 +1,6 @@
---- base/message_loop/message_pump_epoll.cc.orig	2025-03-09 21:38:10 UTC
+--- base/message_loop/message_pump_epoll.cc.orig	2026-11-30 23:13:45 UTC
 +++ base/message_loop/message_pump_epoll.cc
-@@ -47,7 +47,7 @@ std::atomic_bool g_use_batched_version = false;
+@@ -41,7 +41,7 @@ constexpr std::pair<uint32_t, short int> kEpollToPollE
  std::atomic_bool g_use_poll = false;
  
  constexpr std::pair<uint32_t, short int> kEpollToPollEvents[] = {

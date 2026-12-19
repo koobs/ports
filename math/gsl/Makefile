@@ -1,20 +1,21 @@
 PORTNAME=	gsl
-PORTVERSION=	2.7.1
-PORTREVISION=	1
+PORTVERSION=	2.8
 CATEGORIES=	math
 MASTER_SITES=	GNU
 
-MAINTAINER=	tcberner@FreeBSD.org
+MAINTAINER=	kde@FreeBSD.org
 COMMENT=	The GNU Scientific Library - mathematical libs
 WWW=		https://www.gnu.org/software/gsl
 
 LICENSE=	GPLv3
 
-USES=		libtool pathfix
+USES=		cpe libtool pathfix
 USE_LDCONFIG=	yes
 GNU_CONFIGURE=	yes
-GNU_CONFIGURE_MANPREFIX=${PREFIX}/share
 INSTALL_TARGET=	install-strip
+
+CPE_VENDOR=	gnu
+CPE_PRODUCT=	gnu_scientific_library
 
 INFO=		gsl-ref
 

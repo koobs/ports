@@ -1,32 +1,25 @@
 PORTNAME=	plasma-desktop
 DISTVERSION=	${KDE_PLASMA_VERSION}
+PORTREVISION=	1
 CATEGORIES=	x11 kde kde-plasma
 
 MAINTAINER=	kde@FreeBSD.org
-COMMENT=	KDE Plasma Desktop
+COMMENT=	KDE Plasma shell for desktop form factor
 
-BUILD_DEPENDS=	wayland-protocols>=0:graphics/wayland-protocols \
-		xf86-input-evdev>0:x11-drivers/xf86-input-evdev \
-		xf86-input-libinput>0:x11-drivers/xf86-input-libinput \
-		libinput>0:x11/libinput
+BUILD_DEPENDS=	wayland-protocols>=0:graphics/wayland-protocols
 LIB_DEPENDS=	libcanberra.so:audio/libcanberra \
 		libicuuc.so:devel/icu \
 		libkaccounts6.so:net-im/kaccounts-integration \
-		liboauth2plugin.so:sysutils/signon-plugin-oauth2@qt6 \
+		liboauth2plugin.so:sysutils/signon-plugin-oauth2 \
 		libpackagekitqt6.so:ports-mgmt/packagekit-qt \
-		libwayland-client.so:graphics/wayland \
-		libxcb-util.so:x11/xcb-util \
-		libxkbcommon.so:x11/libxkbcommon \
-		libxkbfile.so:x11/libxkbfile
+		libwayland-client.so:graphics/wayland
 RUN_DEPENDS=	noto-emoji>0:x11-fonts/noto-emoji \
-		xdg-user-dir:devel/xdg-user-dirs \
-		xf86-input-evdev>0:x11-drivers/xf86-input-evdev \
-		xf86-input-libinput>0:x11-drivers/xf86-input-libinput
+		xdg-user-dir:devel/xdg-user-dirs
 
-USES=		cmake gettext gl gnome kde:6 pkgconfig python qt:6 tar:xz xorg
+USES=		cmake cpe gettext gl gnome kde:6 pkgconfig python qt:6 tar:xz xorg
 USE_GL=		gl opengl
 USE_GNOME=	intltool
-USE_KDE=	activities activities-stats attica auth baloo bookmarks \
+USE_KDE=	activities activities-stats attica baloo bookmarks \
 		codecs colorscheme completion config configwidgets coreaddons \
 		crash dbusaddons doctools filemetadata globalaccel guiaddons \
 		i18n iconthemes itemmodels itemviews jobwidgets kcmutils kio \
@@ -37,7 +30,8 @@ USE_KDE=	activities activities-stats attica auth baloo bookmarks \
 		kirigami-addons:run kirigami2:run kpipewire:run \
 		qqc2-desktop-style:run
 USE_QT=		5compat base declarative svg wayland
-USE_XORG=	x11 xcb xcursor xext xfixes xi xrender
+USE_XORG=	x11 xcb
+CPE_VENDOR=	kde
 
 OPTIONS_DEFINE=		SDL
 OPTIONS_GROUP=		IM

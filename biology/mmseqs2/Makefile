@@ -2,14 +2,14 @@ PORTNAME=	MMseqs2
 DISTVERSION=	17-b804f
 CATEGORIES=	biology
 
-MAINTAINER=	jwb@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Ultra fast and sensitive sequence search and clustering suite
 WWW=		https://github.com/soedinglab/MMseqs2/
 
 LICENSE=	GPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE.md
 
-NOT_FOR_ARCHS=	armv6 armv7 i386 mips powerpc powerpcspe
+NOT_FOR_ARCHS=	armv6 armv7 i386 powerpc powerpcspe
 
 BUILD_DEPENDS=	zstd>0:archivers/zstd
 
@@ -20,7 +20,8 @@ USE_PERL5=	build
 
 SHEBANG_GLOB=	*.sh
 
-CMAKE_ARGS+=	-DVERSION_OVERRIDE=${DISTVERSION}
+CMAKE_ARGS+=	-DVERSION_OVERRIDE=${DISTVERSION} \
+		-DCMAKE_POLICY_VERSION_MINIMUM=3.5
 CMAKE_ON=	DISABLE_IPS4O USE_SYSTEM_ZSTD
 
 LDFLAGS+=	-lpthread

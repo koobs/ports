@@ -1,3 +1,3 @@
-TIMESTAMP = 1733302256
-SHA256 (snowflake_connector_python-3.12.3.tar.gz) = 02873c7f7a3b10322e28dddc2be6907f8ab8ecad93d6d6af14c77c2f53091b88
-SIZE (snowflake_connector_python-3.12.3.tar.gz) = 742358
+TIMESTAMP = 1794344487
+SHA256 (snowflake_connector_python-4.8.1.tar.gz) = ff1ce7ef2aa476b2346be8e77218ddd6c58278354798cd89fb151c655dbd110d
+SIZE (snowflake_connector_python-4.8.1.tar.gz) = 999474

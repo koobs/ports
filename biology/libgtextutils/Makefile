@@ -2,13 +2,13 @@ PORTNAME=	libgtextutils
 DISTVERSION=	0.7
 CATEGORIES=	biology
 
-MAINTAINER=	jwb@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Gordon's text utilities
 WWW=		https://github.com/agordon/libgtextutils
 
 LICENSE=	AGPLv3
 
-USES=		autoreconf libtool pathfix pkgconfig
+USES=		autoreconf libtool pkgconfig
 GNU_CONFIGURE=	yes
 USE_LDCONFIG=	yes
 

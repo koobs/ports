@@ -1,5 +1,6 @@
 PORTNAME=	httparty
 PORTVERSION=	0.21.0
+PORTREVISION=	1
 CATEGORIES=	www rubygems
 MASTER_SITES=	RG
 PKGNAMESUFFIX=	021
@@ -19,7 +20,7 @@ USES=		cpe gem
 
 NO_ARCH=	yes
 
-CPE_VENDOR=	john_nunemaker
+CPE_VENDOR=	jnunemaker
 
 PORTSCOUT=	limit:^0\.21\.
 

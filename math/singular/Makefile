@@ -1,5 +1,6 @@
 PORTNAME=	singular
 PORTVERSION=	${GH_TAGNAME:S/Release-//:S/-/./g:S/p/./}
+PORTREVISION=	1
 #DISTVERSIONPREFIX=	Release-
 #DISTVERSION=	4-4-0
 CATEGORIES=	math
@@ -18,7 +19,7 @@ LIB_DEPENDS=	libgmp.so:math/gmp \
 		libmpfr.so:math/mpfr
 RUN_DEPENDS=	bash:shells/bash
 
-USES=		autoreconf gmake libtool ncurses perl5 pkgconfig readline shebangfix
+USES=		autoreconf cpe gmake libtool ncurses perl5 pkgconfig readline shebangfix
 USE_CXXSTD=	c++14
 USE_LDCONFIG=	yes
 USE_PERL5=	build

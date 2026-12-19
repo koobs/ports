@@ -1,5 +1,6 @@
 PORTNAME=	texlive
 DISTVERSION=	${TEXLIVE_VERSION}
+PORTREVISION=	2
 CATEGORIES=	print
 MASTER_SITES=	LOCAL/tex
 PKGNAMESUFFIX=	-texmf
@@ -12,9 +13,11 @@ COMMENT=	TeX Live Typesetting System, texmf Tree
 WWW=		https://tug.org/texlive/
 
 # Reduce DEPENDS temporarily
-USES=		cpe tar:xz tex
+USES=		cpe python:env shebangfix tar:xz tex
 CPE_VENDOR=	tug
 USE_TEX=	texhash tlmgr:run
+
+python_CMD=	${SETENV} python3
 
 NO_ARCH=	yes
 NO_BUILD=	yes
@@ -28,10 +31,10 @@ do-install:
 	${TAR} -Jxf ${DISTDIR}/${DIST_SUBDIR}/${DISTNAME}${EXTRACT_SUFX} \
 		-C ${STAGEDIR}${PREFIX}/share \
 		--strip-components 1 --no-same-permission --no-same-owner
-	@${REINPLACE_CMD} -i '' -E -e '1s|/bin/python3|${python_CMD}|' \
-		${STAGEDIR}${PREFIX}/share/texmf-dist/tex/latex/prettytok/prettytok-decode-8bit.py
-	${REINPLACE_CMD} -i '' -e '1s|/usr/bin/perl|${perl_CMD}|' \
-		${STAGEDIR}${PREFIX}/share/texmf-dist/scripts/eolang/eolang.pl
+	${FIND} ${STAGEDIR}${PREFIX}/share/texmf-dist -type f -perm +111 \
+		-exec ${GREP} -l --null '^#!/usr/bin/env python3' {} + | \
+		${XARGS} -0 ${REINPLACE_CMD} -i '' \
+		-e '1s|^#!/usr/bin/env python3|#!${PYTHON_CMD}|'
 	# https://ctan.org/ctan-ann/id/mailman.9290.1717583628.3764.ctan-ann@ctan.org
 	${REINPLACE_CMD} -e 's|IfInstanceExistTF|IfInstanceExistsTF|g' \
 		${STAGEDIR}${PREFIX}/share/texmf-dist/tex/latex/xfrac/xfrac.sty
@@ -41,15 +44,17 @@ do-install:
 		${SED} -e 's#^${STAGEDIR}${PREFIX}/#@dir #' >> ${TMPPLIST}
 
 .if defined(MAINTAINER_MODE)
+MASTER_SITES=	https://ftp.tu-chemnitz.de/pub/tug/historic/systems/texlive/${TEXLIVE_YEAR}/
 EXCLUDE_FILES=		\*/doc/man ls-R doc dvipdfm dvipdfmx dvips \
 			fonts/cmap/dvipdfmx fonts/cmap/uptex fonts/enc/dvips \
 			fonts/map/dvipdfm fonts/map/dvipdfmx fonts/map/dvips \
 			fonts/map/luatex fonts/misc/xetex fonts/source/ptex \
+			fonts/opentype/public/fandol \
 			fonts/tfm/ptex fonts/ofm/public/japanese-otf tex/jadetex \
 			tex/lambda fonts/ovp/public/japanese-otf-uptex source \
 			fonts/tfm/public/japanese-otf fonts/vf/ptex xdvi \
 			fonts/tfm/public/japanese-otf-uptex tex/generic/dvips \
-			tex/latex/base fonts/tfm/uptex fonts/type1/ptex \
+			tex/latex-dev fonts/tfm/uptex fonts/type1/ptex \
 			fonts/vf/public/japanese-otf tex/lualatex tex/luatex \
 			fonts/vf/public/japanese-otf-uptex fonts/vf/uptex \
 			tex/generic/config/luatex-unicode-letters.tex \
@@ -102,7 +107,12 @@ TEXLIVE_BASE_PLIST!=	grep TEXMFDISTDIR ${.CURDIR}/../texlive-base/pkg-plist | se
 EXTRACT_AFTER_ARGS=	| ${TAR} xf - \
 			${EXCLUDE_FILES:S,^,--exclude ${DISTNAME_TEXMF}/texmf-dist/,}
 
-_maintainer-extract:
+_maintainer-fetch:
+	@${MKDIR} ${DISTDIR}/${DIST_SUBDIR}
+	${FETCH_CMD} ${MASTER_SITES}/${DISTNAME_TEXMF}${EXTRACT_SUFX} \
+		-o ${DISTDIR}/${DIST_SUBDIR}/${DISTNAME_TEXMF}${EXTRACT_SUFX}
+
+_maintainer-extract: _maintainer-fetch
 	${MAKE} clean
 	${MKDIR} ${WRKSRC}
 	${CAT} ${DISTDIR}/${DIST_SUBDIR}/${DISTNAME_TEXMF}${EXTRACT_SUFX} \
@@ -119,19 +129,17 @@ _maintainer-patch: _maintainer-extract
 		${WRKSRC}/texmf-dist/tex/generic/config/language.dat \
 		${WRKSRC}/texmf-dist/tex/generic/config/language.def
 	${FIND} ${WRKSRC} -type f | \
-		${XARGS} ${REINPLACE_CMD} -i '' -E -e '1s|/bin/bash|${bash_CMD}|; \
-		1s|/usr/bin/perl|${perl_CMD}|; \
-		1s|/usr/bin/env python[23]?|${python_CMD}|; \
-		1s|/usr/bin/python|${python_CMD}|; \
-		1s|/bin/python3|${python_CMD}|; \
-		1s|/usr/bin/luatex|${LOCALBASE}/bin/luatex|'
+		${XARGS} ${REINPLACE_CMD} -i '' -E -e '1s|^#![[:space:]]*(/usr)?/bin/bash|#!${bash_CMD}|; \
+		1s|^#![[:space:]]*/usr/bin/perl|#!${perl_CMD}|; \
+		1s|^#![[:space:]]*/usr/bin/env python[23]?|#!${python_CMD}|; \
+		1s|^#![[:space:]]*(/usr)?/bin/python[23]?|#!${python_CMD}|; \
+		1s|^#![[:space:]]*/usr/bin/luatex|#!${LOCALBASE}/bin/luatex|'
 
 _maintainer-dist: _maintainer-patch
 	${TAR} --options xz:compression-level=9 -Jcvf \
-		${WRKDIR}/texlive-${TEXLIVE_VERSION}-texmf-freebsd.tar.xz \
-		-C ${WRKDIR} ${PORTNAME}${PKGNAMESUFFIX}-${PORTVERSION}
-	scp ${WRKDIR}/texlive-${TEXLIVE_VERSION}-texmf-freebsd.tar.xz \
-		bofh@freefall.freebsd.org://home/tex/public_distfiles/
+		${WRKDIR}/${DISTNAME}${EXTRACT_SUFX} -C ${WRKDIR} ${WRKSRC:T}
+	scp ${WRKDIR}/${DISTNAME}${EXTRACT_SUFX} \
+		freefall.freebsd.org:/home/tex/public_distfiles/
 
 .endif
 

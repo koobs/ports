@@ -1,7 +1,6 @@
 PORTNAME=	pytorch
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.4.1
-PORTREVISION=	10
+DISTVERSION=	2.15.0
 CATEGORIES=	misc # machine-learning
 MASTER_SITES=	https://github.com/pytorch/pytorch/releases/download/v${DISTVERSION}/
 DIST_SUBDIR=	${PORTNAME}
@@ -13,13 +12,18 @@ WWW=		https://pytorch.org/
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
+BROKEN_aarch64=	compilation fails: clang crashes, see https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=294067
 BROKEN_i386=	compilation fails: error: use of undeclared identifier 'AVX2'
 
-BUILD_DEPENDS=	gmake:devel/gmake \
-		${LOCALBASE}/include/fxdiv.h:devel/fxdiv \
-		${PY_SETUPTOOLS}
+BUILD_DEPENDS=	${LOCALBASE}/include/fxdiv.h:devel/fxdiv \
+		${PYTHON_PKGNAMEPREFIX}packaging>=24.2:devel/py-packaging@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}pyyaml>0:devel/py-pyyaml@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}typing-extensions>0:devel/py-typing-extensions@${PY_FLAVOR} \
+		${PY_SETUPTOOLS} \
+		pybind11>0:devel/pybind11
 LIB_DEPENDS=	libabsl_base.so:devel/abseil \
 		libblis.so:math/blis \
+		libfmt.so:devel/libfmt \
 		libopenblas.so:math/openblas \
 		libmpi_cxx.so:net/openmpi4 \
 		libonnx.so:misc/onnx \
@@ -27,10 +31,12 @@ LIB_DEPENDS=	libabsl_base.so:devel/abseil \
 		libprotobuf.so:devel/protobuf \
 		libsleef.so:math/sleef
 
-USES=		compiler:c++17-lang cmake localbase:ldflags python # requires python even with PYTHON=off
+USES=		compiler:c++20-lang cmake:noninja cpe gmake localbase:ldflags python # requires python even with PYTHON=off
+CPE_VENDOR=	linuxfoundation
 
 CMAKE_OFF=	BUILD_CUSTOM_PROTOBUF USE_CUDA USE_ROCM  USE_NNPACK USE_QNNPACK USE_PYTORCH_QNNPACK \
 		USE_FBGEMM # workaround recommended by the upstream here: https://github.com/pytorch/pytorch/issues/28337
+CMAKE_OFF+=	BUILD_TEST BUILD_AOT_INDUCTOR_TEST
 CMAKE_ON=	USE_SYSTEM_PYBIND11 \
 		USE_SYSTEM_SLEEF \
 		USE_SYSTEM_ONNX # see other USE_SYSTEM_xx in CMakeLists.txt
@@ -43,19 +49,6 @@ LDFLAGS+=	-lexecinfo \
 		-pthread
 
 BINARY_ALIAS=	make=${GMAKE} git=true
-
-OPTIONS_DEFINE=		PYTHON # PYTHON only provides python support for the py-PyTorch port - it's not a python binding
-OPTIONS_DEFAULT=	PYTHON
-OPTIONS_SUB=		yes
-
-PYTHON_CMAKE_BOOL=	BUILD_PYTHON
-PYTHON_PY_DEPENDS=	${PYNUMPY} \
-			${PYTHON_PKGNAMEPREFIX}typing-extensions>0:devel/py-typing-extensions@${PY_FLAVOR} \
-			${PYTHON_PKGNAMEPREFIX}pyyaml>=0:devel/py-pyyaml@${PY_FLAVOR}
-PYTHON_BUILD_DEPENDS=	${PYTHON_PY_DEPENDS} \
-			${PY_SETUPTOOLS} \
-			pybind11>0:devel/pybind11
-PYTHON_RUN_DEPENDS=	${PYTHON_PY_DEPENDS}
 
 .include <bsd.port.pre.mk>
 
@@ -76,6 +69,8 @@ post-patch:
 post-install:
 	# functorch.so is installed back into the source directory, see https://github.com/pytorch/pytorch/issues/91524
 	@${RM} $$(${FIND} ${STAGEDIR} -name functorch.so)
+	# Remove build artifacts installed with absolute paths
+	@${RM} -r ${STAGEDIR}${WRKDIR} || true
 	# https://github.com/pytorch/pytorch/issues/24417
 	@${FIND} ${STAGEDIR} -type d -empty -delete
 

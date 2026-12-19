@@ -9,11 +9,11 @@
     SUBDIR += alertmanager
     SUBDIR += andwatch
     SUBDIR += ap-utils
-    SUBDIR += argus3
-    SUBDIR += argus3-clients
+    SUBDIR += apiary
+    SUBDIR += argus
+    SUBDIR += argus-clients
     SUBDIR += arpscan
     SUBDIR += arpwatch
-    SUBDIR += arts++
     SUBDIR += bandwhich
     SUBDIR += bandwidthd
     SUBDIR += bgpq3
@@ -68,11 +68,14 @@
     SUBDIR += docsis
     SUBDIR += driftnet
     SUBDIR += ehnt
+    SUBDIR += emfor
     SUBDIR += etherape
     SUBDIR += ettercap
     SUBDIR += fastnetmon
     SUBDIR += fence-agents
     SUBDIR += fetchconfig
+    SUBDIR += fli
+    SUBDIR += flow
     SUBDIR += flow-tools
     SUBDIR += flowd
     SUBDIR += flowviewer
@@ -85,7 +88,7 @@
     SUBDIR += grok_exporter
     SUBDIR += gsnmp
     SUBDIR += guifi-snpservices
-    SUBDIR += hastmon
+    SUBDIR += harica
     SUBDIR += icinga-ipl-i18n
     SUBDIR += icinga-php-library
     SUBDIR += icinga-php-thirdparty
@@ -105,6 +108,7 @@
     SUBDIR += icingaweb2-module-incubator
     SUBDIR += icingaweb2-module-jira
     SUBDIR += icingaweb2-module-map
+    SUBDIR += icingaweb2-module-monitoring
     SUBDIR += icingaweb2-module-pdfexport
     SUBDIR += icingaweb2-module-reactbundle
     SUBDIR += icingaweb2-module-reporting
@@ -128,6 +132,7 @@
     SUBDIR += irrtoolset
     SUBDIR += isic
     SUBDIR += jnettop
+    SUBDIR += junos_exporter
     SUBDIR += kapacitor
     SUBDIR += kf6-networkmanager-qt
     SUBDIR += kismet
@@ -151,7 +156,6 @@
     SUBDIR += mtrace
     SUBDIR += mysql-snmp
     SUBDIR += mysqld_exporter
-    SUBDIR += nagcon
     SUBDIR += nagios
     SUBDIR += nagios-certexp-plugin
     SUBDIR += nagios-check_bacula13
@@ -191,8 +195,6 @@
     SUBDIR += netbox
     SUBDIR += netbox-agent
     SUBDIR += netdata
-    SUBDIR += netdata-go
-    SUBDIR += netdisco
     SUBDIR += netdisco-mibs
     SUBDIR += netleak
     SUBDIR += netmagis-common
@@ -227,6 +229,8 @@
     SUBDIR += ocsinventory-agent
     SUBDIR += ocsinventory-ocsreports
     SUBDIR += ocsinventory-server
+    SUBDIR += omada5
+    SUBDIR += omada6
     SUBDIR += omping
     SUBDIR += openbmp
     SUBDIR += openlldp
@@ -297,13 +301,14 @@
     SUBDIR += pandorafms_agent
     SUBDIR += pandorafms_console
     SUBDIR += pandorafms_server
+    SUBDIR += peering-manager
     SUBDIR += pftabled
     SUBDIR += php-fpm_exporter
-    SUBDIR += php81-snmp
     SUBDIR += php82-snmp
     SUBDIR += php83-snmp
     SUBDIR += php84-snmp
     SUBDIR += php85-snmp
+    SUBDIR += php86-snmp
     SUBDIR += phpfpm_exporter
     SUBDIR += phpipam
     SUBDIR += ping_exporter
@@ -323,9 +328,10 @@
     SUBDIR += py-adal
     SUBDIR += py-aggregate6
     SUBDIR += py-arouteserver
-    SUBDIR += py-ciscoconfparse
+    SUBDIR += py-ciscoconfparse2
     SUBDIR += py-dnsdiag
     SUBDIR += py-gstat_exporter
+    SUBDIR += py-hier-config
     SUBDIR += py-ipcalc
     SUBDIR += py-ipy
     SUBDIR += py-junos-eznc
@@ -335,17 +341,15 @@
     SUBDIR += py-napalm-logs
     SUBDIR += py-ncclient
     SUBDIR += py-netutils
-    SUBDIR += py-nxapi-plumbing
     SUBDIR += py-opn-cli
     SUBDIR += py-pdagent
     SUBDIR += py-pdagent-integrations
     SUBDIR += py-phonebox-plugin
     SUBDIR += py-prometheus-client
-    SUBDIR += py-pyIOSXR
     SUBDIR += py-pyang
     SUBDIR += py-pyeapi
+    SUBDIR += py-pyixapi
     SUBDIR += py-pynetbox
-    SUBDIR += py-pynxos
     SUBDIR += py-pypowerwall
     SUBDIR += py-pysmi
     SUBDIR += py-pysnmp
@@ -353,6 +357,7 @@
     SUBDIR += py-pyzabbix
     SUBDIR += py-snmp_passpersist
     SUBDIR += py-snmpclitools
+    SUBDIR += py-zabbix-utils
     SUBDIR += rackmonkey
     SUBDIR += rancid3
     SUBDIR += rate
@@ -371,6 +376,7 @@
     SUBDIR += rtrlib
     SUBDIR += rubygem-blimpy
     SUBDIR += rubygem-checkson
+    SUBDIR += rubygem-opn_api
     SUBDIR += rubygem-oxidized
     SUBDIR += rubygem-oxidized-script
     SUBDIR += rubygem-oxidized-web
@@ -385,9 +391,9 @@
     SUBDIR += sdig
     SUBDIR += seafile-client
     SUBDIR += seafile-gui
-    SUBDIR += seafile-server
     SUBDIR += semaphore
     SUBDIR += sendip
+    SUBDIR += simplomon
     SUBDIR += sipcalc
     SUBDIR += sjitter
     SUBDIR += smartctl_exporter
@@ -407,8 +413,11 @@
     SUBDIR += thanos
     SUBDIR += torrus
     SUBDIR += triton-guesttools
+    SUBDIR += ubgpsuite
     SUBDIR += unbound_exporter
+    SUBDIR += unifi10
     SUBDIR += unifi9
+    SUBDIR += uptime-kuma
     SUBDIR += victoria-logs
     SUBDIR += victoria-metrics
     SUBDIR += virt-viewer
@@ -430,15 +439,15 @@
     SUBDIR += zabbix7-java
     SUBDIR += zabbix7-proxy
     SUBDIR += zabbix7-server
-    SUBDIR += zabbix72-agent
-    SUBDIR += zabbix72-frontend
-    SUBDIR += zabbix72-java
-    SUBDIR += zabbix72-proxy
-    SUBDIR += zabbix72-server
     SUBDIR += zabbix74-agent
     SUBDIR += zabbix74-frontend
     SUBDIR += zabbix74-java
     SUBDIR += zabbix74-proxy
     SUBDIR += zabbix74-server
+    SUBDIR += zabbix8-agent
+    SUBDIR += zabbix8-frontend
+    SUBDIR += zabbix8-java
+    SUBDIR += zabbix8-proxy
+    SUBDIR += zabbix8-server
 
 .include <bsd.port.subdir.mk>

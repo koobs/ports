@@ -1,5 +1,5 @@
---- ../drizzle-nginx-module-3504fc6/config.orig	2020-01-22 18:04:58.000000000 -0500
-+++ ../drizzle-nginx-module-3504fc6/config	2020-04-24 06:23:01.264872000 -0400
+--- ../drizzle-nginx-module-3b4cb3d/config.orig	2020-01-22 18:04:58.000000000 -0500
++++ ../drizzle-nginx-module-3b4cb3d/config	2020-04-24 06:23:01.264872000 -0400
 @@ -34,12 +34,12 @@
  
      if [ $ngx_found = no ]; then
@@ -7,7 +7,7 @@
 -        ngx_feature="libdrizzle library in /usr/local/"
 -        ngx_feature_path="/usr/local/include/libdrizzle-1.0"
 +        ngx_feature="libdrizzle library in %%PREFIX%%"
-+        ngx_feature_path="%%PREFIX%%/include/libdrizzle"
++        ngx_feature_path="%%PREFIX%%/include/libdrizzle-1.0"
          if [ $NGX_RPATH = YES ]; then
 -            ngx_feature_libs="-R/usr/local/lib -L/usr/local/lib -ldrizzle"
 +            ngx_feature_libs="-R%%PREFIX%%/lib -L%%PREFIX%%/lib -ldrizzle"

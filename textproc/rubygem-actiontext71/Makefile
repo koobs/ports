@@ -1,5 +1,5 @@
 PORTNAME=	actiontext
-PORTVERSION=	7.1.5.1
+PORTVERSION=	7.1.6
 CATEGORIES=	textproc rubygems
 MASTER_SITES=	RG
 PKGNAMESUFFIX=	71
@@ -19,7 +19,9 @@ RUN_DEPENDS=	rubygem-actionpack71>=${PORTVERSION}<${PORTVERSION}_99:www/rubygem-
 		rubygem-globalid-rails71>=0.6.0:databases/rubygem-globalid-rails71 \
 		rubygem-nokogiri>=1.8.5:textproc/rubygem-nokogiri
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	rubyonrails
+CPE_PRODUCT=	rails
 
 NO_ARCH=	yes
 

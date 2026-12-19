@@ -1,5 +1,5 @@
 PORTNAME=	unicorn
-PORTVERSION=	2.0.1p1
+PORTVERSION=	2.1.4
 CATEGORIES=	emulators
 
 MAINTAINER=	antoine@FreeBSD.org
@@ -11,10 +11,12 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	unicorn-engine
-GH_TAGNAME=	2.0.1.post1
 
-USES=		cmake:testing pkgconfig
+USES=		cmake:testing cpe pkgconfig
 USE_LDCONFIG=	yes
 CMAKE_TESTING_ON=	UNICORN_BUILD_TESTS
+
+CPE_VENDOR=	unicorn-engine
+CPE_PRODUCT=	unicorn_engine
 
 .include <bsd.port.mk>

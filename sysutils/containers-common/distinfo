@@ -1,9 +1,5 @@
-TIMESTAMP = 1750104348
-SHA256 (containers-common-v0.63.1_GH0.tar.gz) = 6090742e60ebf99e1d9e1580711a9bb556b250551eeef7058aa2f681e93651b9
-SIZE (containers-common-v0.63.1_GH0.tar.gz) = 13515794
-SHA256 (containers-image-v5.35.0_GH0.tar.gz) = 1c2c4a87cd47d9c56d2794b71ae58d7b8f7dde284afb54abfab5f6c85f7ef4ec
-SIZE (containers-image-v5.35.0_GH0.tar.gz) = 766486
-SHA256 (containers-skopeo-v1.19.0_GH0.tar.gz) = 043e9f568440accf1aafca122a25c4d21441f16de49475192ec4abeef7430358
-SIZE (containers-skopeo-v1.19.0_GH0.tar.gz) = 10819827
-SHA256 (containers-storage-v1.58.0_GH0.tar.gz) = 51c689bcfcdcbb4c0192c9a99354db145b65bf4ced3a0f70efd01ec99f39f3f8
-SIZE (containers-storage-v1.58.0_GH0.tar.gz) = 4256083
+TIMESTAMP = 1791821437
+SHA256 (container-libs-common/v0.67.2.tar.gz) = f880eec837f497ecc9da95cef3c8cec86c9858b60c932176f07b5e9e1efc8215
+SIZE (container-libs-common/v0.67.2.tar.gz) = 3108388
+SHA256 (container-libs-common/v1.22.3.tar.gz) = f372e8c23407e727d6762d0bd6ff0804fc2180bc8af5c8a134197c756cff2737
+SIZE (container-libs-common/v1.22.3.tar.gz) = 10338736

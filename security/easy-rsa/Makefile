@@ -1,5 +1,5 @@
 PORTNAME=	easy-rsa
-DISTVERSION=	3.2.3
+DISTVERSION=	3.2.6
 PORTREVISION=	0  # leave in if 0 to avoid accidental PORTEPOCH bumps
 PORTEPOCH=	1
 CATEGORIES=	security net-mgmt
@@ -13,7 +13,9 @@ WWW=		https://github.com/OpenVPN/easy-rsa
 
 LICENSE=	GPLv2
 
-USES=		tar:tgz
+USES=		cpe tar:tgz
+
+CPE_VENDOR=	openvpn
 
 PATCH_STRIP=	-p1
 

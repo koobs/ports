@@ -1,6 +1,5 @@
 PORTNAME=	remmina
-DISTVERSION=	1.4.40
-PORTREVISION=	1
+DISTVERSION=	1.4.44
 CATEGORIES=	net gnome
 
 MAINTAINER=	fernape@FreeBSD.org
@@ -84,9 +83,9 @@ GCRYPT_CMAKE_BOOL=	WITH_GCRYPT
 GVNC_LIB_DEPENDS=	libgtk-vnc-2.0.so:net/gtk-vnc
 GVNC_CMAKE_BOOL=	WITH_GVNC
 
-KWALLET_USES=		kde:5 qt:5
-KWALLET_USE=		kde=wallet qt=buildtools:build,core,gui,qmake:build
-KWALLET_CMAKE_BOOL=	WITH_KF5WALLET
+KWALLET_USES=		kde:6 qt:6
+KWALLET_USE=		kde=wallet qt=base
+KWALLET_CMAKE_BOOL=	WITH_KF6WALLET
 
 NLS_CMAKE_BOOL=		WITH_TRANSLATIONS
 
@@ -95,8 +94,9 @@ PULSEAUDIO_EXTRA_PATCHES_OFF=	${FILESDIR}/extra-patch-nopulse
 PYTHON_USES=		python
 PYTHON_CMAKE_BOOL=	WITH_PYTHONLIBS
 
-RDP_LIB_DEPENDS=	libfreerdp-client2.so:net/freerdp \
-			libwinpr2.so.2:net/freerdp
+RDP_LIB_DEPENDS=	libfreerdp-client3.so:net/freerdp3 \
+			libwinpr3.so:net/freerdp3
+RDP_CMAKE_BOOL=		WITH_FREERDP3
 
 SECRET_LIB_DEPENDS=	libsecret-1.so:security/libsecret
 SECRET_RUN_DEPENDS=	gnome-keyring:security/gnome-keyring

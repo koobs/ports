@@ -1,7 +1,9 @@
 * Relax version requirements for py-setuptools and enable build for
   older versions of it
 
---- pyproject.toml.orig	2025-04-28 07:23:27 UTC
+* Also relax version requirements for py-google-auth.
+
+--- pyproject.toml.orig	2026-09-30 15:55:06 UTC
 +++ pyproject.toml
 @@ -1,6 +1,6 @@ build-backend = "setuptools.build_meta"
  [build-system]
@@ -11,7 +13,7 @@
  
  [dependency-groups]
  dev = [
-@@ -49,8 +49,7 @@ keywords = ["oauth", "openid", "saml", "social auth"]
+@@ -58,8 +58,7 @@ keywords = ["oauth", "openid", "saml", "social auth"]
  ]
  description = "Python social authentication made simple."
  keywords = ["oauth", "openid", "saml", "social auth"]
@@ -20,4 +22,13 @@
 +license = { text="BSD-3-Clause" }
  name = "social-auth-core"
  readme = "README.md"
- requires-python = ">=3.9"
+ requires-python = ">=3.10"
+@@ -96,7 +95,7 @@ google-onetap = [
+   "types-requests==2.33.0.20260906"
+ ]
+ google-onetap = [
+-  "google-auth>=2.40.0,<2.60"
++  "google-auth>=2.40.0,<3"
+ ]
+ saml = [
+   "python3-saml>=1.16.0"

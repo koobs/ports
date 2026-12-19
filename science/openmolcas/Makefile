@@ -1,5 +1,6 @@
 PORTNAME=	openmolcas
-DISTVERSION=	24.06
+DISTVERSIONPREFIX=	v
+DISTVERSION=	26.10
 CATEGORIES=	science # chemistry
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -14,8 +15,11 @@ BROKEN_i386=	build breaks: Symbol 'maxfilesize' at (1) has no IMPLICIT type; did
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pyparsing>0:devel/py-pyparsing@${PY_FLAVOR} \
 		chemps2:science/chemps2
-LIB_DEPENDS=	libhdf5.so:science/hdf5 \
+LIB_DEPENDS=	libgmp.so:math/gmp \
+		libhdf5.so:science/hdf5 \
+		libmpfr.so:math/mpfr \
 		libsz.so:science/libaec \
+		libwignernj.so:science/libwignernj \
 		libxc.so:science/libxc
 
 USES=		cmake:testing fortran python shebangfix
@@ -24,13 +28,12 @@ USE_GCC=	yes # see https://gitlab.com/Molcas/OpenMolcas/-/issues/351
 USE_GITLAB=	yes
 GL_ACCOUNT=	Molcas
 GL_PROJECT=	OpenMolcas
-GL_TAGNAME=	ff0b5d1cb86ae8766625b9018d18260f07e46f52
 
 USE_GITHUB=	nodefault
-GH_TUPLE=	Reference-LAPACK:lapack:aa631b4b:lapack/External/lapack \
+GH_TUPLE=	Reference-LAPACK:lapack:04b044e0:lapack/External/lapack \
 		ilyak:libefp:7d1ff5fd:libefp/External/efp \
 		mcodev31:libmsym:0e0b831c:libmsym/External/libmsym \
-		libwfa:libwfa:5a9954ba:libwfa/External/libwfa
+		libwfa:libwfa:a44aca25:libwfa/External/libwfa
 
 SHEBANG_FILES=	sbin/help_doc sbin/help_func sbin/help_basis sbin/setup sbin/verify sbin/version
 SHEBANG_GLOB=	*.py

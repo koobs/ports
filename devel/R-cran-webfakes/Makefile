@@ -1,11 +1,10 @@
 PORTNAME=	webfakes
-DISTVERSION=	1.4.0
+DISTVERSION=	1.5.0
 CATEGORIES=	devel
 DISTNAME=	${PORTNAME}_${DISTVERSION}
 
 MAINTAINER=	uzsolt@FreeBSD.org
 COMMENT=	Fake Web Apps for HTTP Testing
-WWW=		https://cran.r-project.org/package=webfakes
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE

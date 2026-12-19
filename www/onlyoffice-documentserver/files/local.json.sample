@@ -1,14 +1,6 @@
 {
   "services": {
     "CoAuthoring": {
-      "sql": {
-        "type": "postgres",
-        "dbHost": "localhost",
-        "dbPort": "5432",
-        "dbName": "onlyoffice",
-        "dbUser": "onlyoffice",
-        "dbPass": "onlyoffice"
-      },
       "token": {
         "enable": {
           "request": {
@@ -25,19 +17,38 @@
         }
       },
       "secret": {
+        "browser": {
+          "string": "JWTsecretstring"
+        },
         "inbox": {
-          "string": "secret"
+          "string": "JWTsecretstring"
         },
         "outbox": {
-          "string": "secret"
+          "string": "JWTsecretstring"
         },
         "session": {
-          "string": "secret"
+          "string": "JWTsecretstring"
         }
       }
     }
   },
-  "rabbitmq": {
-    "url": "amqp://guest:guest@localhost"
+  "openpgpjs": {
+    "_comment": "https://api.onlyoffice.com/docs/docs-api/get-started/configuration/server-config#openpgp-protocol",
+    "encrypt": {
+      "passwords": ["PGPguardsecretstring"]
+    },
+    "decrypt": {
+      "passwords": ["PGPguardsecretstring"]
+    }
+  },
+  "aesEncrypt": {
+    "_comment": "https://api.onlyoffice.com/docs/docs-api/get-started/configuration/server-config#aes-256-gcm-algorithm",
+    "secret": "docpasswordsecretstring"
+  },
+  "storage": {
+    "name": "storage-fs",
+    "fs": {
+      "secretString": "verysecretstring"
+    }
   }
 }

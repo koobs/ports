@@ -1,9 +1,10 @@
 PORTNAME=	libretro-snes9x
-DISTVERSION=	0.20241022
+DISTVERSION=	0.20250908
+PORTREVISION=	1
 PORTEPOCH=	1
 CATEGORIES=	games
 
-MAINTAINER=	tilde@ultros.pro
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Snes9x - Portable Super Nintendo emulator
 WWW=		https://github.com/libretro/snes9x
 
@@ -17,7 +18,7 @@ USES=		compiler:c++11-lib gmake
 USE_GITHUB=	yes
 GH_ACCOUNT=	libretro
 GH_PROJECT=	snes9x
-GH_TAGNAME=	49f484569ff2aec7ff08e7598a97d6c9e6eae72d
+GH_TAGNAME=	5a40cd5514e63e691e39141d64267798357a1424
 USE_LDCONFIG=	yes
 
 BUILD_WRKSRC=	${WRKSRC}/libretro

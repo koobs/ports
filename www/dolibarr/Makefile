@@ -1,12 +1,12 @@
 PORTNAME=	dolibarr
-DISTVERSION=	21.0.1
+DISTVERSION=	24.0.4
 CATEGORIES=	www finance
 
 MAINTAINER=	acm@FreeBSD.org
 COMMENT=	Modern software package to manage your company or foundation
 WWW=		https://www.dolibarr.org/
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	${PORTNAME:S/d/D/}
@@ -17,6 +17,9 @@ NO_ARCH=	yes
 SUB_FILES=	pkg-message
 PLIST_SUB=	WWWOWN=${WWWOWN} WWWGRP=${WWWGRP}
 
+CPE_VENDOR=	dolibarr
+CPE_PRODUCT=	dolibarr_erp/crm
+
 OPTIONS_DEFINE=		MYSQL PGSQL
 OPTIONS_DEFAULT=	PGSQL
 
@@ -25,6 +28,7 @@ PGSQL_USE=		PHP=pgsql
 
 post-extract:
 	${RM} -R ${WRKSRC}/.github
+	${RM} -R ${WRKSRC}/.agent*
 	${RM} ${WRKSRC}/.gitmessage
 	${RM} ${WRKSRC}/.stickler.yml
 	${RM} ${WRKSRC}/.php-cs-fixer.dist.php

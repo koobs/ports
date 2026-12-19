@@ -1,5 +1,5 @@
 PORTNAME=	cfdg
-DISTVERSION=	3.4.2
+DISTVERSION=	3.4.3
 PORTREVISION=	1
 CATEGORIES=	graphics math
 MASTER_SITES=	http://www.contextfreeart.org/download/ \
@@ -19,7 +19,8 @@ LIB_DEPENDS=	libagg.so:graphics/agg \
 
 USES=		bison gmake tar:xz
 MAKE_ARGS=	prefix=${PREFIX} \
-		DESTDIR=${STAGEDIR}
+		DESTDIR=${STAGEDIR} \
+		CFDG_LIBAGG=yes
 TEST_TARGET=	check
 CXXFLAGS+=	-Wno-register
 
@@ -33,7 +34,7 @@ OPTIONS_DEFINE=	EXAMPLES FFMPEG
 OPTIONS_DEFAULT=	FFMPEG
 FFMPEG_LIB_DEPENDS=	libavformat.so:multimedia/ffmpeg \
 			libx264.so:multimedia/libx264
-FFMPEG_MAKE_ARGS=	WANT_FFMPEG=yes
+FFMPEG_MAKE_ARGS=	CFDG_FFMPEG=yes
 
 pre-configure:
 	${REINPLACE_CMD} -e 's,%%LOCALBASE%%,${LOCALBASE},' ${WRKSRC}/Makefile

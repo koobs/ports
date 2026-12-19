@@ -1,5 +1,6 @@
 PORTNAME=	libnet
 PORTVERSION=	1.3
+PORTREVISION=	1
 PORTEPOCH=	1
 CATEGORIES=	net
 MASTER_SITES=	https://github.com/libnet/libnet/releases/download/v${PORTVERSION}/
@@ -11,7 +12,7 @@ WWW=		https://github.com/libnet/libnet
 LICENSE=	BSD2CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		cpe libtool pathfix
+USES=		cpe libtool
 
 CONFIGURE_ARGS=	--disable-doxygen-doc \
 		--disable-doxygen-dot \

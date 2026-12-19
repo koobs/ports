@@ -1,6 +1,7 @@
 PORTNAME=	adplug
 DISTVERSIONPREFIX=	${PORTNAME}-
 DISTVERSION=	2.4
+PORTREVISION=	2
 CATEGORIES=	audio
 PKGNAMEPREFIX=	lib
 
@@ -8,11 +9,12 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	AdLib emulator library supporting many formats
 WWW=		https://adplug.github.io/
 
-LICENSE=	GPLv2
+LICENSE=	LGPL-2.1-or-later
+LICENSE_FILE=	${WRKSRC}/COPYING
 
 LIB_DEPENDS=	libbinio.so:devel/libbinio
 
-USES=		autoreconf compiler:c++11-lang cpe libtool makeinfo pathfix \
+USES=		autoreconf compiler:c++11-lang cpe libtool makeinfo \
 		pkgconfig
 CPE_VENDOR=	adplug_project
 USE_CSTD=	gnu89

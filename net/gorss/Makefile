@@ -1,5 +1,5 @@
 PORTNAME=	gorss
-PORTVERSION=	0.4
+PORTVERSION=	0.5
 DISTVERSIONPREFIX=	v
 PORTREVISION=	13
 CATEGORIES=	net www
@@ -20,11 +20,8 @@ GH_ACCOUNT=	Lallassu
 GO_BUILDFLAGS=	-ldflags "-w -X github.com/${GH_ACCOUNT}/${GH_PROJECT}/internal.Version=${PORTVERSION}"
 GO_TARGET=	./cmd/${PORTNAME}
 
-PLIST_FILES=	bin/${PORTNAME} \
-		${DATADIR_REL}/gorss.conf \
-		${DATADIR_REL}/themes/default.theme \
-		${DATADIR_REL}/themes/irssi.theme \
-		${DATADIR_REL}/themes/night.theme
+post-extract:
+	@${LN} -sf ${FILESDIR}/modules.txt ${WRKSRC}/vendor
 
 post-patch:
 	@${REINPLACE_CMD} -e 's,/usr/local,${PREFIX},' \

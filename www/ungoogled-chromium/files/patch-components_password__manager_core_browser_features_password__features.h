@@ -1,8 +1,17 @@
---- components/password_manager/core/browser/features/password_features.h.orig	2025-05-31 17:16:41 UTC
+--- components/password_manager/core/browser/features/password_features.h.orig	2026-12-02 00:03:02 UTC
 +++ components/password_manager/core/browser/features/password_features.h
-@@ -114,7 +114,7 @@ BASE_DECLARE_FEATURE(kPostponeOnLoginSuccessful);
- // Detects password reuse based on hashed password values.
- BASE_DECLARE_FEATURE(kReuseDetectionBasedOnPasswordHashes);
+@@ -189,7 +189,7 @@ extern const base::FeatureParam<int>
+ #endif
+ 
+ #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
+-    BUILDFLAG(IS_CHROMEOS)
++    BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
+ // Enables resolution of Trusted Vault encryption errors directly within the
+ // sign-in autofill dropdown.
+ BASE_DECLARE_FEATURE(kPasswordSignInInContextErrorResolution);
+@@ -208,7 +208,7 @@ BASE_DECLARE_FEATURE(kRecordPasswordReadiness);
+ // vault passphrase type.
+ BASE_DECLARE_FEATURE(kRecordPasswordReadiness);
  
 -#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)

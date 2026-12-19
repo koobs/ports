@@ -1,6 +1,6 @@
 PORTNAME=	nethack32
 PORTVERSION=	3.2.3
-PORTREVISION=	8
+PORTREVISION=	9
 CATEGORIES=	games
 MASTER_SITES=	SF/${TRUEPORTNAME}/${TRUEPORTNAME}/3.2.2
 DISTNAME=	nethack-322
@@ -14,7 +14,9 @@ WWW=		https://www.nethack.org/
 
 WRKSRC=		${WRKDIR}/${TRUEPORTNAME}-3.2.2
 
-USES=		tar:tgz xorg
+USES=		cpe tar:tgz xorg
+CPE_PRODUCT=	nethack
+CPE_VENDOR=	nethack
 USE_XORG=	xaw xpm
 PLIST_SUB=	HACKNAME="${HACKNAME}" \
 		HACKEXT="${HACKEXT}"

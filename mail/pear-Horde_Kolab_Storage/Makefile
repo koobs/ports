@@ -1,5 +1,6 @@
 PORTNAME=	Horde_Kolab_Storage
 DISTVERSION=	2.2.4
+PORTREVISION=	1
 CATEGORIES=	mail www pear
 
 MAINTAINER=	horde@FreeBSD.org
@@ -17,6 +18,8 @@ USE_HORDE_RUN=	Horde_Cache \
 
 # Optional but we want it
 USE_PHP+=	imap
+IGNORE_WITH_PHP=	86
+
 USE_HORDE_RUN+=	Horde_Imap_Client
 
 .include <bsd.port.mk>

@@ -1,6 +1,6 @@
 PORTNAME=	osticket
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.18.1
+DISTVERSION=	1.18.5
 CATEGORIES=	www
 MASTER_SITES=	https://github.com/osTicket/osTicket/releases/download/v${DISTVERSION}/
 PKGNAMESUFFIX=	${PHP_PKGNAMESUFFIX}
@@ -10,7 +10,7 @@ MAINTAINER=	otis@FreeBSD.org
 COMMENT=	Widely-used open source support ticket system
 WWW=		https://osticket.com/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 
 RUN_DEPENDS=	${LOCALBASE}/lib/php/${PHP_EXT_DIR}/apcu.so:devel/pecl-APCu@${PHP_FLAVOR}
 
@@ -18,7 +18,7 @@ USES=		cpe php:web zip
 CPE_VENDOR=	enhancesoft
 USE_PHP=	ctype curl dom fileinfo filter gd gettext iconv imap intl \
 		mbstring mysqli opcache phar session xml zip
-IGNORE_WITH_PHP=	80
+IGNORE_WITH_PHP=	86
 
 NO_ARCH=	yes
 NO_BUILD=	yes

@@ -1,3 +1,3 @@
-TIMESTAMP = 1742215134
-SHA256 (cabal/hspec-discover-2.11.12/hspec-discover-2.11.12.tar.gz) = 97faa38ee295ca0c958b8c30a6a264d79e51857d724cf11304c0b942bc7e9b10
-SIZE (cabal/hspec-discover-2.11.12/hspec-discover-2.11.12.tar.gz) = 6894
+TIMESTAMP = 1791568133
+SHA256 (cabal/hspec-discover-2.11.18/hspec-discover-2.11.18.tar.gz) = 73244d10c22fd1a4585dbe518e08a4c8f06e932e798f9c89432d3cd9f6bd253a
+SIZE (cabal/hspec-discover-2.11.18/hspec-discover-2.11.18.tar.gz) = 6894

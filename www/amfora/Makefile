@@ -1,10 +1,10 @@
 PORTNAME=	amfora
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.10.0
-PORTREVISION=	10
+DISTVERSION=	1.11.0
+PORTREVISION=	17
 CATEGORIES=	www
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Fancy terminal browser for the Gemini protocol
 WWW=		https://github.com/makeworld-the-better-one/amfora
 
@@ -14,7 +14,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 USES=		go:modules
 
 _BUILD_VERSION=	${DISTVERSIONFULL}
-_BUILD_COMMIT=	61d8645
+_BUILD_COMMIT=	4d9a5c5
 
 GO_MODULE=	github.com/makeworld-the-better-one/${PORTNAME}
 GO_BUILDFLAGS=	-ldflags "\

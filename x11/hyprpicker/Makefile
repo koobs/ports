@@ -1,9 +1,9 @@
 PORTNAME=	hyprpicker
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.4.5
+DISTVERSION=	0.4.8
 CATEGORIES=	x11 wayland
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	tagattie@FreeBSD.org
 COMMENT=	Color picker and magnifier for Wayland
 WWW=		https://github.com/hyprwm/hyprpicker
 
@@ -11,15 +11,18 @@ LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	hyprwayland-scanner>=0.4.0:devel/hyprwayland-scanner \
-		wayland-protocols>0:graphics/wayland-protocols
+		wayland-protocols>=1.37:graphics/wayland-protocols
 LIB_DEPENDS=	libhyprutils.so:devel/hyprutils \
 		libwayland-client.so:graphics/wayland \
 		libxkbcommon.so:x11/libxkbcommon
 
 USES=		compiler:c++11-lib cmake gnome localbase:ldflags pkgconfig
-USE_GNOME=	cairo
+
 USE_GITHUB=	yes
 GH_ACCOUNT=	hyprwm
+
+USE_GNOME=	cairo
+
 PLIST_FILES=	bin/${PORTNAME} \
 		share/man/man1/${PORTNAME}.1.gz
 
@@ -45,11 +48,5 @@ post-patch:
 		${WRKSRC}/CMakeLists.txt
 	@${REINPLACE_CMD} -e '/pthread\.h/d' \
 		${WRKSRC}/src/includes.hpp
-
-do-install:
-	${INSTALL_PROGRAM} ${INSTALL_WRKSRC}/${PORTNAME} \
-		${STAGEDIR}${PREFIX}/bin
-	${INSTALL_MAN} ${WRKSRC}/doc/${PORTNAME}.1 \
-		${STAGEDIR}${PREFIX}/share/man/man1/
 
 .include <bsd.port.mk>

@@ -1,15 +1,15 @@
 PORTNAME=	Term-EditLine
-PORTVERSION=	0.11
+PORTVERSION=	0.12
 CATEGORIES=	devel perl5
-MASTER_SITES=	CPAN \
-		LOCAL/ehaupt
+MASTER_SITES=	CPAN
+MASTER_SITE_SUBDIR=	CPAN:PLICEASE
 PKGNAMEPREFIX=	p5-
 
 MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Perl interface to the NetBSD editline library
 WWW=		https://metacpan.org/release/Term-EditLine
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0-Perl GPL-1.0-or-later
 LICENSE_COMB=	dual
 
 USES=		libedit perl5 pkgconfig

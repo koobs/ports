@@ -1,20 +1,20 @@
 PORTNAME=	superfile
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.3.1
-PORTREVISION=	2
-PORTEPOCH=	1
+DISTVERSION=	1.6.1
+PORTREVISION=	1
+PORTEPOCH=	2
 CATEGORIES=	sysutils
 
 MAINTAINER=	fuz@FreeBSD.org
 COMMENT=	Terminal file manager
-WWW=		https://github.com/MHNightCat/superfile
+WWW=		https://github.com/yorukot/superfile
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:modules,1.24
+USES=		go:modules
 
-GO_MODULE=	github.com/MHNightCat/superfile
+GO_MODULE=	github.com/yorukot/superfile
 
 PLIST_FILES=	bin/superfile bin/spf
 

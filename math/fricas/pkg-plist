@@ -19,6 +19,9 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/AF.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/AGG-.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/AGG.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/AHYP.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/AINTCAT-.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/AINTCAT.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/AINTRVL.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/ALAGG-.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/ALAGG.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/ALGEBRA-.fasl
@@ -68,6 +71,7 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/ATUNIKN.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/ATVCWC.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/AUTOMOR.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/BALFACT.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/BASFILE.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/BASTYPE-.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/BASTYPE.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/BBTREE.fasl
@@ -82,7 +86,9 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/BINARY.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/BITS.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/BITST.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/BJOIN.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/BKAFILE.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/BLAT.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/BMATAUT.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/BMEET.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/BMODULE.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/BOOLEAN.fasl
@@ -94,6 +100,7 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/BPADICRT.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/BRAGG-.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/BRAGG.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/BRILL.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/BRINFO.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/BSTREE.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/BTAGG-.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/BTAGG.fasl
@@ -119,8 +126,10 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/CHAINC.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/CHAR.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/CHARNZ.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/CHARPOL.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/CHARPOL0.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/CHARPOL2.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/CHARPOL3.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/CHARPOL4.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/CHARZ.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/CHVAR.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/CINTSLPE.fasl
@@ -142,6 +151,7 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/COMM.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/COMMONOP.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/COMMUPC.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/COMPAR.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/COMPARR.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/COMPCAT-.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/COMPCAT.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/COMPCODE.fasl
@@ -168,7 +178,6 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/CYCLOT2.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/DBASE.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/DBLRESP.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/DCPO.fasl
-lib/fricas/target/%%HOST_ARCH%%/algebra/DDFACT.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/DECIMAL.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/DEFINTEF.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/DEFINTRF.fasl
@@ -258,11 +267,13 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/EP.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/EQ.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/EQ2.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/EQTBL.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/ERRIND.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/ERROR.fasl
-lib/fricas/target/%%HOST_ARCH%%/algebra/ES-.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/ES.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/ES1.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/ES2.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/ESC2-.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/ESC2.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/EUCDOM-.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/EUCDOM.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/EVALAB-.fasl
@@ -288,6 +299,7 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/FAMR-.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FAMR.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FAMR2.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FARRAY.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/FAUTON.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FAXF-.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FAXF.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FBICPO.fasl
@@ -302,6 +314,7 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/FDIV.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FDIV2.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FDIVCAT-.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FDIVCAT.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/FELEM.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FELFUN.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FEVALAB-.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FEVALAB.fasl
@@ -336,6 +349,7 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/FIELD-.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FIELD.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FILE.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FILECAT.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/FILSER.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FINAALG-.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FINAALG.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FINGEN.fasl
@@ -357,6 +371,7 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/FLIOUFUN.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FLOAT.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FLOATCP.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FLOATRP.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/FLOOPS.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FM.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FM2.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FMAGMA.fasl
@@ -368,6 +383,8 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/FMFUN.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FMOEBF.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FMONOID.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FMT1D.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/FMT1DI.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/FMT1DINT.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FMT2D.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FMTC.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FMTCAT-.fasl
@@ -387,6 +404,7 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/FORTCAT.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FORTFN.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FORTFORM.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FORTRAN.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/FOUT.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FPARFRAC.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FPATMAB.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FPC-.fasl
@@ -411,7 +429,6 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/FRNAAF2.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FRNAALG-.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FRNAALG.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FRUTIL.fasl
-lib/fricas/target/%%HOST_ARCH%%/algebra/FS-.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FS.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FS2.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FS2EXPXP.fasl
@@ -420,6 +437,8 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/FS2UPS2.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FSAGG-.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FSAGG.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FSAGG2.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/FSC2-.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/FSC2.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FSCINT.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FSCINTA.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/FSERIES.fasl
@@ -498,8 +517,13 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/HASHABL.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/HASHSTAT.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/HASHTBL.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/HB.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/HDASSOC.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/HDCONN.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/HDMP.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/HDP.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/HDPAGE.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/HDTOP.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/HDUTIL.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/HEAP.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/HELLFDIV.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/HEUGCD.fasl
@@ -609,6 +633,7 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/ITFUN2.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/ITFUN3.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/ITRIGMNP.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/ITUPLE.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/IVARS.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/IVECTOR.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/IXAGG-.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/IXAGG.fasl
@@ -620,6 +645,7 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/JBE.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/JBFC-.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/JBFC.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/JBLF.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/JBOPCAT.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/JBP.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/JBSA.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/JBUNDLE.fasl
@@ -628,6 +654,7 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/JCT.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/JDE.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/JDIFF.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/JFRICAS.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/JFSUPP.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/JGB.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/JLF.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/JOINLAT.fasl
@@ -668,6 +695,7 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/LIMITPS.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/LIMITRF.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/LINCOMB.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/LINDEP.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/LINDTREE.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/LINEXP.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/LINPEN.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/LIST.fasl
@@ -677,6 +705,7 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/LIST3.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/LISTPKG.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/LLINDEP.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/LLLRED.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/LMATAUT.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/LMDICT.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/LMODULE.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/LMOPS.fasl
@@ -701,6 +730,7 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/LOOP.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/LORER.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/LPEFRAC.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/LPOLY.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/LREGMAT.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/LSAGG-.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/LSAGG.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/LSMP.fasl
@@ -723,6 +753,7 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/MAGMA-.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/MAGMA.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/MAGMAWU-.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/MAGMAWU.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/MAGMAZ.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/MAMA.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/MAPHACK1.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/MAPHACK2.fasl
@@ -735,13 +766,14 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/MATCAT.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/MATCAT2.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/MATHSYM.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/MATLIN.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/MATOP32.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/MATOPC.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/MATRIX.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/MATSTOR.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/MCALCFN.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/MCDEN.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/MCMPLX.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/MDAGG.fasl
-lib/fricas/target/%%HOST_ARCH%%/algebra/MDDFACT.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/MEETLAT.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/MESH.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/MEVAL1.fasl
@@ -838,13 +870,11 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/NUMFMT.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/NUMODE.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/NUMQUAD.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/NUMTUBE.fasl
-lib/fricas/target/%%HOST_ARCH%%/algebra/OAGROUP.fasl
-lib/fricas/target/%%HOST_ARCH%%/algebra/OAMON.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/OAMONS.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/OASGP-.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/OASGP.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/OC-.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/OC.fasl
-lib/fricas/target/%%HOST_ARCH%%/algebra/OCAMON.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/OCT.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/OCTCT2.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/ODECONST.fasl
@@ -865,9 +895,10 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/ODVAR.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/OEXPR.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/OFACET.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/OFTOOL.fasl
-lib/fricas/target/%%HOST_ARCH%%/algebra/OINTDOM.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/OM-.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/OM.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/OMAGMA.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/OMAGMAZ.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/OMCONN.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/OMDEV.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/OMENC.fasl
@@ -884,10 +915,7 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/OPHANDL.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/OPQUERY.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/ORDCOMP.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/ORDCOMP2.fasl
-lib/fricas/target/%%HOST_ARCH%%/algebra/ORDFIN.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/ORDFUNS.fasl
-lib/fricas/target/%%HOST_ARCH%%/algebra/ORDMON.fasl
-lib/fricas/target/%%HOST_ARCH%%/algebra/ORDRING-.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/ORDRING.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/ORDSET-.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/ORDSET.fasl
@@ -898,7 +926,6 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/OREPCTO.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/ORESUP.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/OREUP.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/ORTHPOL.fasl
-lib/fricas/target/%%HOST_ARCH%%/algebra/OSGROUP.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/OSI.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/OUT.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/OUTBOX.fasl
@@ -906,6 +933,7 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/OUTFORM.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/OVAR.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/OWP.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/PADE.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/PADECF.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/PADEPAC.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/PADIC.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/PADICCT.fasl
@@ -1152,6 +1180,8 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/SETAGG-.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/SETAGG.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/SETCAT-.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/SETCAT.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/SETCATZ-.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/SETCATZ.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/SETLAT.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/SETMN.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/SEX.fasl
@@ -1223,7 +1253,9 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/STREAM3.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/STRICAT.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/STRING.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/STRTBL.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/STTAYLO2.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/STTAYLOR.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/STTAYOC.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/STTF.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/STTFNC.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/SUBRESP.fasl
@@ -1264,7 +1296,10 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/TESTCNT.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/TESTUNIT.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/TEX.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/TEX1.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/TEXPARSE.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/TEXSCAN.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/TEXTFILE.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/TEXTREE.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/TIMEOUT.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/TMFORM.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/TOOLSIGN.fasl
@@ -1272,6 +1307,7 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/TOPSP.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/TRANFUN-.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/TRANFUN.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/TREE.fasl
+lib/fricas/target/%%HOST_ARCH%%/algebra/TREEOUT.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/TRIGCAT-.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/TRIGCAT.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/TRIGMNIP.fasl
@@ -1391,13 +1427,10 @@ lib/fricas/target/%%HOST_ARCH%%/algebra/ZLINDEP.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/ZMOD.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/browse.daase
 lib/fricas/target/%%HOST_ARCH%%/algebra/category.daase
-lib/fricas/target/%%HOST_ARCH%%/algebra/comdb.text
-lib/fricas/target/%%HOST_ARCH%%/algebra/compress.daase
 lib/fricas/target/%%HOST_ARCH%%/algebra/exposed.fasl
 lib/fricas/target/%%HOST_ARCH%%/algebra/glossdef.text
 lib/fricas/target/%%HOST_ARCH%%/algebra/glosskey.text
 lib/fricas/target/%%HOST_ARCH%%/algebra/interp.daase
-lib/fricas/target/%%HOST_ARCH%%/algebra/libdb.text
 lib/fricas/target/%%HOST_ARCH%%/algebra/operation.daase
 lib/fricas/target/%%HOST_ARCH%%/bin/FRICASsys
 lib/fricas/target/%%HOST_ARCH%%/bin/clef
@@ -1410,6 +1443,7 @@ lib/fricas/target/%%HOST_ARCH%%/bin/viewAlone
 lib/fricas/target/%%HOST_ARCH%%/lib/SPADEDIT
 lib/fricas/target/%%HOST_ARCH%%/lib/command.list
 lib/fricas/target/%%HOST_ARCH%%/lib/copyright
+lib/fricas/target/%%HOST_ARCH%%/lib/credits
 lib/fricas/target/%%HOST_ARCH%%/lib/ex2ht
 lib/fricas/target/%%HOST_ARCH%%/lib/graph/colorpoly.ps
 lib/fricas/target/%%HOST_ARCH%%/lib/graph/colorwol.ps
@@ -1921,6 +1955,7 @@ lib/fricas/target/%%HOST_ARCH%%/share/hypertex/pages/basic.ht
 lib/fricas/target/%%HOST_ARCH%%/share/hypertex/pages/bmcat.ht
 lib/fricas/target/%%HOST_ARCH%%/share/hypertex/pages/coverex.ht
 lib/fricas/target/%%HOST_ARCH%%/share/hypertex/pages/coverex.pht
+lib/fricas/target/%%HOST_ARCH%%/share/hypertex/pages/enum.ht
 lib/fricas/target/%%HOST_ARCH%%/share/hypertex/pages/evalex.ht
 lib/fricas/target/%%HOST_ARCH%%/share/hypertex/pages/exdiff.ht
 lib/fricas/target/%%HOST_ARCH%%/share/hypertex/pages/exdiff.pht
@@ -1999,7 +2034,6 @@ lib/fricas/target/%%HOST_ARCH%%/share/hypertex/pages/ug21.ht
 lib/fricas/target/%%HOST_ARCH%%/share/hypertex/pages/union.ht
 lib/fricas/target/%%HOST_ARCH%%/share/hypertex/pages/util.ht
 lib/fricas/target/%%HOST_ARCH%%/share/hypertex/pages/xmpexp.ht
-lib/fricas/target/%%HOST_ARCH%%/share/msgs/s2-us.msgs
 lib/fricas/target/%%HOST_ARCH%%/share/spadhelp/Any.help
 lib/fricas/target/%%HOST_ARCH%%/share/spadhelp/ArrayStack.help
 lib/fricas/target/%%HOST_ARCH%%/share/spadhelp/AssociationList.help
@@ -2672,6 +2706,7 @@ lib/fricas/target/%%HOST_ARCH%%/share/viewports/ugProblemNumericPage32.VIEW/imag
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/acplot.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/aggcat.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/aggcat2.spad
+lib/fricas/target/%%HOST_ARCH%%/src/algebra/ainterval.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/alg_top.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/algcat.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/algext.spad
@@ -2711,7 +2746,6 @@ lib/fricas/target/%%HOST_ARCH%%/src/algebra/curve.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/cycles.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/cyclo.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/cyldec.spad
-lib/fricas/target/%%HOST_ARCH%%/src/algebra/ddfact.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/defaults.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/defintef.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/defintrf.spad
@@ -2741,6 +2775,7 @@ lib/fricas/target/%%HOST_ARCH%%/src/algebra/expr.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/expr2ups.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/extred.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/facutil.spad
+lib/fricas/target/%%HOST_ARCH%%/src/algebra/fauto.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/fdalg.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/ffact.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/ffcat.spad
@@ -2748,6 +2783,7 @@ lib/fricas/target/%%HOST_ARCH%%/src/algebra/ffdoms.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/fffg.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/files.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/float.spad
+lib/fricas/target/%%HOST_ARCH%%/src/algebra/flopak.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/fmod.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/fmt.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/fmt1d.spad
@@ -2757,6 +2793,7 @@ lib/fricas/target/%%HOST_ARCH%%/src/algebra/fmtlatex.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/fmtmathjax.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/fname.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/fnla.spad
+lib/fricas/target/%%HOST_ARCH%%/src/algebra/fops.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/fortcat.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/fortmac.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/fortout.spad
@@ -2795,6 +2832,7 @@ lib/fricas/target/%%HOST_ARCH%%/src/algebra/groebsol.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/gseries.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/hashstate.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/html.spad
+lib/fricas/target/%%HOST_ARCH%%/src/algebra/hypertex.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/ideal.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/idecomp.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/indexedp.spad
@@ -2817,6 +2855,7 @@ lib/fricas/target/%%HOST_ARCH%%/src/algebra/irexpand.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/irsn.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/ituple.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/jet.spad
+lib/fricas/target/%%HOST_ARCH%%/src/algebra/jfricas.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/kl.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/kovacic.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/laplace.spad
@@ -2848,10 +2887,10 @@ lib/fricas/target/%%HOST_ARCH%%/src/algebra/matrix.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/matstor.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/mesh.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/mfinfact.spad
+lib/fricas/target/%%HOST_ARCH%%/src/algebra/misc.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/mkfunc.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/mkrecord.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/mlift.spad
-lib/fricas/target/%%HOST_ARCH%%/src/algebra/moddfact.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/modgcd.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/modhpsol.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/modmon.spad
@@ -2898,6 +2937,7 @@ lib/fricas/target/%%HOST_ARCH%%/src/algebra/out.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/outform.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/outform2.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/pade.spad
+lib/fricas/target/%%HOST_ARCH%%/src/algebra/padecf.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/padic.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/padiclib.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/paramete.spad
@@ -2989,6 +3029,7 @@ lib/fricas/target/%%HOST_ARCH%%/src/algebra/tableau.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/taylor.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/tensor.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/tex.spad
+lib/fricas/target/%%HOST_ARCH%%/src/algebra/texd.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/texmacs.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/timeout.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/transsolve.spad
@@ -3018,4 +3059,3 @@ lib/fricas/target/%%HOST_ARCH%%/src/algebra/xpfact.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/xpoly.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/ystream.spad
 lib/fricas/target/%%HOST_ARCH%%/src/algebra/zerodim.spad
-@dir lib/fricas/target/%%HOST_ARCH%%/share/texmf/tex

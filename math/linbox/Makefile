@@ -1,14 +1,14 @@
 PORTNAME=	linbox
-PORTVERSION=	1.7.0
+PORTVERSION=	1.7.1
 DISTVERSIONPREFIX=	v
-PORTREVISION=	7
+PORTREVISION=	2
 CATEGORIES=	math
 
 MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	C++ library for exact, high-performance linear algebra
 WWW=		https://linalg.org/
 
-LICENSE=	GPLv2 LGPL21
+LICENSE=	GPL-2.0-only LGPL-2.1-only
 LICENSE_COMB=	dual
 
 BUILD_DEPENDS=	fflas-ffpack-config:math/fflas-ffpack
@@ -38,7 +38,8 @@ MIN_DESC=		Lightweight package, with less dependencies
 MIN_CONFIGURE_ON=	--without-saclib --without-ocl
 
 FULL_DESC=		Complete package with all its dependencies
-FULL_BUILD_DEPENDS=	gnuplot:math/gnuplot
+FULL_BUILD_DEPENDS=	gnuplot:math/gnuplot		\
+			opencl>0:devel/opencl
 FULL_LIB_DEPENDS=	libflint.so:math/flint2		\
 			libfplll.so:math/fplll		\
 			libiml.so:math/iml		\

@@ -1,6 +1,7 @@
 PORTNAME=	ntpsec
 DISTVERSIONPREFIX=	NTPsec_
-DISTVERSION=	1_2_3
+DISTVERSION=	1_2_6
+PORTREVISION=	1
 CATEGORIES=	net
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -45,5 +46,7 @@ post-install:
 		${STAGEDIR}${PREFIX}/bin/ntptime \
 		${STAGEDIR}${PREFIX}/lib/libntpc.so.1.1.0 \
 		${STAGEDIR}${PREFIX}/sbin/ntpd
+
+# tests as of 1.2.6: Ran 63 tests in 0.003s
 
 .include <bsd.port.mk>

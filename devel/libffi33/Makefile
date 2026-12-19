@@ -1,6 +1,6 @@
 PORTNAME=	libffi
 PORTVERSION=	3.3
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	devel
 MASTER_SITES=	SOURCEWARE/${PORTNAME}
 PKGNAMESUFFIX=	33
@@ -30,6 +30,8 @@ CONFIGURE_ARGS=	--disable-multi-os-directory --disable-static --disable-docs \
 INSTALL_TARGET=	install-strip
 INFO=		libffi
 TEST_TARGET=	check
+
+LDFLAGS+=	-Wl,--undefined-version
 
 post-patch:
 	@${REINPLACE_CMD} -e 's| -Wno-psabi||g' \

@@ -1,8 +1,11 @@
 PORTNAME=		cereal
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.3.2
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	devel
+
+PATCH_SITES=	https://github.com/${GH_ACCOUNT}/${PORTNAME}/commit/
+PATCHFILES=	409db5e910279224bd7e78f8188450c7e7d34d87.patch:-p1
 
 MAINTAINER=	teodor@sigaev.ru
 COMMENT=	C++11 library for serialization

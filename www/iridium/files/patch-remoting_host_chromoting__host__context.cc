@@ -1,6 +1,6 @@
---- remoting/host/chromoting_host_context.cc.orig	2025-05-07 06:48:23 UTC
+--- remoting/host/chromoting_host_context.cc.orig	2026-11-17 21:17:00 UTC
 +++ remoting/host/chromoting_host_context.cc
-@@ -335,7 +335,7 @@ std::unique_ptr<ChromotingHostContext> ChromotingHostC
+@@ -319,7 +319,7 @@ std::unique_ptr<ChromotingHostContext> ChromotingHostC
    // on a UI thread.
    scoped_refptr<AutoThreadTaskRunner> input_task_runner =
        AutoThread::CreateWithType("ChromotingInputThread", ui_task_runner,

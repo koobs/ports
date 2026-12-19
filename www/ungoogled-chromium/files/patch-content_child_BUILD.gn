@@ -1,6 +1,6 @@
---- content/child/BUILD.gn.orig	2025-04-15 08:30:07 UTC
+--- content/child/BUILD.gn.orig	2026-10-31 12:09:36 UTC
 +++ content/child/BUILD.gn
-@@ -136,6 +136,13 @@ target(link_target_type, "child") {
+@@ -140,6 +140,13 @@ target(link_target_type, "child") {
      ]
    }
  

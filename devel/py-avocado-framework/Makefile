@@ -1,5 +1,5 @@
 PORTNAME=	avocado-framework
-DISTVERSION=	111.0
+DISTVERSION=	113.0
 CATEGORIES=	devel python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -17,8 +17,6 @@ USE_GITHUB=	yes
 GH_ACCOUNT=	${PORTNAME}
 GH_PROJECT=	avocado
 USE_PYTHON=	autoplist distutils
-
-PYDISTUTILS_INSTALLARGS+=	--etcprefix="${PREFIX}"
 
 NO_ARCH=	yes
 

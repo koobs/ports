@@ -1,5 +1,4 @@
 PORTNAME=	foundationdb
-PORTREVISION=	3
 
 COMMENT=	FoundationDB client
 

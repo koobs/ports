@@ -1,19 +1,16 @@
 PORTNAME=	cp2k
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2025.1
-PORTREVISION=	2
+DISTVERSION=	2026.2
+PORTREVISION=	1
 CATEGORIES=	science
 
 MAINTAINER=	yuri@FreeBSD.org
 COMMENT=	Quantum chemistry and solid state physics software package
-WWW=		https://www.cp2k.org/
+WWW=		https://www.cp2k.org/ \
+		https://github.com/cp2k/cp2k
 
 LICENSE=	GPLv2+
 LICENSE_FILE=	${WRKSRC}/LICENSE
-
-.if !exists(/usr/include/omp.h)
-BROKEN=		requires OpenMP support that is missing on this architecture
-.endif
 
 BUILD_DEPENDS=	fypp:devel/py-fypp@${PY_FLAVOR}
 LIB_DEPENDS=	libdbcsr.so:math/dbcsr \
@@ -55,11 +52,19 @@ MPIX_VARS_OFF=		EXE_VERSION=ssmp
 
 PLIST_SUB=		SUFFIX=.${EXE_VERSION}
 
+.if !exists(/usr/include/omp.h)
+BROKEN=		requires OpenMP support that is missing on this architecture
+.endif
+
 do-test: install
 	@cd ${WRKSRC}/ && \
 		${SETENV} ${MAKE_ENV} CP2K_STEM=${PREFIX}/bin/cp2k \
 			./tests/do_regtest.py ${BUILD_WRKSRC}/bin ${EXE_VERSION}
 
 # build instructions: https://github.com/cp2k/cp2k/blob/master/INSTALL.md
+
+# tests as of 2026.2:
+# Summary: correct: 3096 / 3096; 23min
+# Status: OK
 
 .include <bsd.port.mk>

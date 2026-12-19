@@ -1,6 +1,5 @@
 PORTNAME=	biosig
-DISTVERSION=	2.6.1
-PORTREVISION=	1
+DISTVERSION=	4.0.0
 CATEGORIES=	biology
 MASTER_SITES=	SF/${PORTNAME}/BioSig%20for%20C_C%2B%2B/src/
 DISTNAME=	${PORTNAME}-${PORTVERSION}.src
@@ -14,11 +13,17 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 
 LIB_DEPENDS=	libb64.so:converters/libb64 \
 		libcholmod.so:math/suitesparse-cholmod \
+		libdcmdata.so:graphics/dcmtk \
+		libexpat.so:textproc/expat2 \
 		libiconv.so:converters/libiconv \
 		libtinyxml.so:textproc/tinyxml
 
-USES=		gmake iconv localbase:ldflags tar:xz
+USES=		cpe gmake gnome iconv localbase:ldflags tar:xz
+USE_GNOME=	libxml2
 USE_LDCONFIG=	yes
+
+CPE_VENDOR=	libbiosig_project
+CPE_PRODUCT=	libbiosig
 
 WRKSRC=		${WRKDIR}/${PORTNAME}-${DISTVERSION}
 
@@ -36,7 +41,7 @@ CFLAGS+=	-Wno-error=int-conversion
 .endif
 
 post-install:
-.for f in bin/biosig_fhir bin/biosig2gdf bin/physicalunits bin/save2gdf lib/libbiosig.so.3
+.for f in bin/biosig_fhir bin/biosig2gdf bin/physicalunits bin/save2gdf lib/libbiosig.so.4
 	@${STRIP_CMD} ${STAGEDIR}${PREFIX}/${f}
 .endfor
 

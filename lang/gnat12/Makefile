@@ -1,18 +1,22 @@
 PORTNAME=	gnat12
-DISTVERSION=	12.3.0
-PORTREVISION=	1
+DISTVERSION=	12.5.0
 CATEGORIES=	lang
-MASTER_SITES=	http://gcc.gnu.org/pub/gcc/releases/gcc-${DISTVERSION}/:gcc \
+MASTER_SITES=	${MASTER_SITE_GCC:C|%SUBDIR%|${MASTER_SITE_SUBDIR}|}:gcc \
 		LOCAL/thierry:gnat
 MASTER_SITE_SUBDIR=	releases/gcc-${DISTVERSION}
 DISTFILES=	gcc-${DISTVERSION}.tar.xz:gcc
 
-MAINTAINER=	thierry@FreeBSD.org
-COMMENT=	GNAT Ada compiler
-WWW=		https://www.adacore.com/community
+MAINTAINER=	ada@FreeBSD.org
+COMMENT=	GNAT (GNU Ada) compiler
+WWW=		https://www.gnu.org/software/gnat/
 
-LICENSE=	GPLv2 GPLv3 GPLv3RLE
+LICENSE=	GPLv2 GPLv3+ GPLv3RLE+ LGPL21 LGPL3
 LICENSE_COMB=	multi
+LICENSE_FILE_GPLv2=	${WRKSRC}/COPYING
+LICENSE_FILE_GPLv3+ =	${WRKSRC}/COPYING3
+LICENSE_FILE_GPLv3RLE+ =	${WRKSRC}/COPYING.RUNTIME
+LICENSE_FILE_LGPL21=	${WRKSRC}/COPYING.LIB
+LICENSE_FILE_LGPL3=	${WRKSRC}/COPYING3.LIB
 
 BUILD_DEPENDS=	gcc${_GCC_VER}>0:lang/gcc${_GCC_VER}
 LIB_DEPENDS=	libgmp.so:math/gmp \
@@ -27,10 +31,9 @@ USE_BINUTILS=	yes
 USE_LDCONFIG=	${_TARGLIB}
 
 GNU_CONFIGURE=		yes
-GNU_CONFIGURE_PREFIX=	${_PKG_PREFIX}
 GNU_CONFIGURE_MANPREFIX=	${_PKG_PREFIX}/share
+GNU_CONFIGURE_PREFIX=	${_PKG_PREFIX}
 CONFIGURE_ARGS=		--disable-bootstrap \
-			--disable-libgomp \
 			--disable-libmudflap \
 			--disable-libquadmath \
 			--disable-libssp \
@@ -48,18 +51,22 @@ CONFIGURE_ENV+=		CC=${_GCC6AUX_PATH}/gcc \
 			CXX=${_GCC6AUX_PATH}/g++ \
 			PATH=${_TOOLCHAIN_PATHS}
 CONFIGURE_OUTSOURCE=	yes
-CONFIGURE_TARGET=	${_GNAT_ARCH}-portbld-${_PLATFORM}
 
 MAKE_ENV+=	PATH=${_TOOLCHAIN_PATHS}
 INSTALL_TARGET=	install-strip
-MANDIRS=	${_PKG_PREFIX}/share/man
-BINARY_ALIAS=	make=${GMAKE}
-WRKSRC=		${WRKDIR}/gcc-${DISTVERSION}
-PLIST_SUB=	ASSET_FILE=${_ASSET_FILE} \
-		CONFTRGT=${CONFIGURE_TARGET} \
-		VER=${DISTVERSION}
 
 PIE_UNSAFE=	yes
+
+MANDIRS=	${_PKG_PREFIX}/share/man
+BINARY_ALIAS=	make=${GMAKE}
+
+WRKSRC=		${WRKDIR}/gcc-${DISTVERSION}
+
+PLIST_SUB=	ASSET_FILE=${_ASSET_FILE} \
+		CONFTRGT=${CONFIGURE_TARGET} \
+		GNAT=${PORTNAME} \
+		GNAT_SO_VERSION=${_GCC_VER:R} \
+		VER=${DISTVERSION}
 
 OPTIONS_DEFINE=			ASSETS NLS
 .if exists(/usr/lib32/libc.so)
@@ -106,17 +113,20 @@ _GNAT_ARCH=		${ARCH:S/amd64/x86_64/}
 _OS_LABEL4VERS=		[${OPSYS}${_GNAT_ARCH:S/amd//:S/x86_//:S/aarch/\/ARM/:S/i386/32/}]
 _PHASE_FILE=		${WRKSRC}/gcc/DEV-PHASE
 _PKG_PREFIX=		${PREFIX}/${PORTNAME}
-_PLATFORM=		${OPSYS:tl}${OSREL}
 _PREV_ASSET_FILE=	gnat-${_GNAT_ARCH}-${OPSYS:tl}.${_PREV_ASSET_OSREL}-${_PREV_ASSET_VER}${_PREV_ASSET_REV}
 _PREV_ASSET_GCC=	${PREV_ASSET_VER:R:R}
 _PREV_ASSET_OSREL?=	${OSREL:R}
-_PREV_ASSET_VER?=	12.2.0
-_PREV_ASSET_REV?=	_6
+_PREV_ASSET_REV?=	_1
+_PREV_ASSET_VER?=	12.3.0
 _REV_FILE=		${WRKSRC}/gcc/REVISION
 _TARGLIB=		${_PKG_PREFIX}/lib ${_PKG_PREFIX}/lib/gcc${_GCC_VER}
 _TOOLCHAIN_PATHS=	/sbin:/bin:/usr/sbin:/usr/bin:${_GCC6AUX_PATH}:${PREFIX}/bin:${LOCALBASE}/bin
 
-.include <bsd.port.options.mk>
+.include <bsd.port.pre.mk>
+
+.if ${UID} != 0
+BINMODE=	755
+.endif
 
 .if ${ARCH} == i386
 LIB_DIR_32=	""
@@ -132,25 +142,24 @@ PLIST_SUB+=	LIB32=" "
 .endif
 
 .if ${ARCH} == amd64
-PLIST_SUB+=	AMD64=" " \
+PLIST_SUB+=	64BIT=" " \
 		AARCH64="@comment " \
-		X86=" " \
-		64BIT=" "
+		AMD64=" " \
+		X86=" "
 .elif ${ARCH} == i386
-PLIST_SUB+=	AMD64="@comment " \
+PLIST_SUB+=	64BIT="@comment " \
 		AARCH64="@comment " \
-		X86=" " \
-		64BIT="@comment "
-.elif ${ARCH} == aarch64
-EXTRACT_CMD=	${SETENV} LC_ALL=en_US.UTF-8 /usr/bin/bsdtar
-PLIST_SUB+=	X86="@comment " \
 		AMD64="@comment " \
+		X86=" "
+.elif ${ARCH} == aarch64
+PLIST_SUB+=	64BIT=" " \
 		AARCH64=" " \
-		64BIT=" "
+		AMD64="@comment " \
+		X86="@comment "
 .endif
 
 pre-configure:
-	${FIND} ${WRKSRC}/gcc/config -name "*freebsd.h" | \
+	${FIND} ${WRKSRC}/gcc/config -name "*freebsd.h" -o -name "*freebsd64.h" | \
 		${XARGS} ${REINPLACE_CMD} -e 's|!static:[[:blank:]]|!static: --hash-style=gnu -rpath ${PREFIX}/gnat${_GCC_VER}/lib |'
 	${ECHO} "-=> GNAT ${_OS_LABEL4VERS}" > ${_REV_FILE}
 	${ECHO} "release" > ${_PHASE_FILE}
@@ -161,7 +170,7 @@ post-install-ASSETS-on:
 	${CP} -Rp ${STAGEDIR}${_PKG_PREFIX}/* ${WRKDIR}/${_ASSET_FILE}
 	(cd ${WRKDIR} && \
 		${TAR} cfJ ${STAGEDIR}${DATADIR}/assets/${_ASSET_FILE}.tar.xz \
-		${_ASSET_FILE})
+		--options='xz:threads=${MAKE_JOBS_NUMBER}' ${_ASSET_FILE})
 
 post-stage:
 # add-plist-info does not honor GNU_CONFIGURE_PREFIX so remove INFO files
@@ -174,10 +183,24 @@ post-stage:
 .endfor
 
 post-stage-ASSETS-on:
-	${ECHO_CMD} "The file ${DATADIR}/assets/${_ASSET_FILE}.tar.xz has been created" \
-		> ${PKGMESSAGE}
-	${ECHO_CMD} "You may want to copy it under ${DISTDIR} to use the option PREVASSET next time." \
+	${ECHO_CMD} "[" > ${PKGMESSAGE}
+	${ECHO_CMD} "{" >> ${PKGMESSAGE}
+	${ECHO_CMD} "  type: install" >> ${PKGMESSAGE}
+	${ECHO_CMD} "  message: <<EOM" >> ${PKGMESSAGE}
+	${ECHO_CMD} "The option ASSETS was enabled for the build and the following asset," \
 		>> ${PKGMESSAGE}
-	${ECHO_CMD} "(and adjust distinfo)" >> ${PKGMESSAGE}
+	${ECHO_CMD} "${DATADIR}/assets/${_ASSET_FILE}.tar.xz was installed." \
+		>> ${PKGMESSAGE}
+	${ECHO_CMD} "If you would like to use this asset in future you will need to copy" \
+		>> ${PKGMESSAGE}
+	${ECHO_CMD} "it under ${DISTDIR}, update the Port's distinfo, and make sure the " \
+		>> ${PKGMESSAGE}
+	${ECHO_CMD} "option PREVASSET is enabled." >> ${PKGMESSAGE}
+	${ECHO_CMD} "See ports(7) and make.conf(5) for details on ${DISTDIR} and using" \
+		>> ${PKGMESSAGE}
+	${ECHO_CMD} "makesum to update distinfo." >> ${PKGMESSAGE}
+	${ECHO_CMD} "EOM" >> ${PKGMESSAGE}
+	${ECHO_CMD} "}" >> ${PKGMESSAGE}
+	${ECHO_CMD} "]" >> ${PKGMESSAGE}
 
-.include <bsd.port.mk>
+.include <bsd.port.post.mk>

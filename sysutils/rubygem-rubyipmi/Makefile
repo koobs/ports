@@ -1,5 +1,5 @@
 PORTNAME=	rubyipmi
-PORTVERSION=	0.12.0
+PORTVERSION=	0.13.0
 CATEGORIES=	sysutils rubygems
 MASTER_SITES=	RG
 
@@ -13,7 +13,9 @@ RUN_DEPENDS=	${LOCALBASE}/sbin/bmc-device:sysutils/freeipmi \
 		rubygem-logger>=0:devel/rubygem-logger \
 		rubygem-observer>=0.1.0<0.2:devel/rubygem-observer
 
-USES=		gem
+USES=		cpe gem
+
+CPE_VENDOR=	logicminds
 
 NO_ARCH=	yes
 

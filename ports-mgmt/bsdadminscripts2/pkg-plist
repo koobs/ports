@@ -24,12 +24,14 @@ sbin/pkg_version
 %%DATADIR%%/compat.sh
 %%DATADIR%%/distviper.sh
 %%DATADIR%%/interrupt.mk
+%%DATADIR%%/ldd_filter.awk
 %%DATADIR%%/loaderupdate.sh
 %%DATADIR%%/lst.sh
 %%DATADIR%%/makeplist.sh
 %%DATADIR%%/makeplist_filter.awk
 %%DATADIR%%/makeplist_keywords.awk
 %%DATADIR%%/options.mk
+%%DATADIR%%/pcv2_filter.awk
 %%DATADIR%%/pkg_info.sh
 %%DATADIR%%/pkg_libchk.sh
 %%DATADIR%%/pkg_options.sh
@@ -37,6 +39,7 @@ sbin/pkg_version
 %%DATADIR%%/pkg_trim.sh
 %%DATADIR%%/pkg_validate.sh
 %%DATADIR%%/pkg_version.sh
+%%DATADIR%%/terminfo.sh
 %%DATADIR%%/type.sh
 %%PORTDOCS%%%%DOCSDIR%%/LICENSE.md
 %%PORTDOCS%%%%DOCSDIR%%/README.md

@@ -1,5 +1,5 @@
-TIMESTAMP = 1749363497
-SHA256 (go/security_enc/life4-enc-1.1.4_GH0/go.mod) = 7ead3713a3192b4dd5615c2a23c7c4a8004c6bd84cc17c6451d2333558254f10
-SIZE (go/security_enc/life4-enc-1.1.4_GH0/go.mod) = 621
-SHA256 (go/security_enc/life4-enc-1.1.4_GH0/life4-enc-1.1.4_GH0.tar.gz) = 6488fe90413eafb1905d7cd9d26b0da8fb210ffa4636a49d16badbd5eb85cf70
-SIZE (go/security_enc/life4-enc-1.1.4_GH0/life4-enc-1.1.4_GH0.tar.gz) = 21934
+TIMESTAMP = 1797282085
+SHA256 (go/security_enc/life4-enc-1.2.0_GH0/go.mod) = 1dfe710f44e98a9fc6459d6fc21c68b2d7b88ebc59bf61b2d739c60f405410d5
+SIZE (go/security_enc/life4-enc-1.2.0_GH0/go.mod) = 623
+SHA256 (go/security_enc/life4-enc-1.2.0_GH0/life4-enc-1.2.0_GH0.tar.gz) = ad34fee423f23033c600b33e4f9474bd901cd03ef2de2b727eb6b1f091ead60b
+SIZE (go/security_enc/life4-enc-1.2.0_GH0/life4-enc-1.2.0_GH0.tar.gz) = 23186

@@ -1,13 +1,13 @@
 PORTNAME=	libdivide
 DISTVERSIONPREFIX=v
-DISTVERSION=	5.2.0
+DISTVERSION=	5.4.0
 CATEGORIES=	math
 
 MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Fast prime counting function implementations
 WWW=		https://libdivide.com/
 
-LICENSE=	ZLIB BSL
+LICENSE=	BSL-1.0 Zlib
 LICENSE_COMB=	multi
 
 USE_GITHUB=	yes

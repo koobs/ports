@@ -1,20 +1,20 @@
---- chrome/common/channel_info_posix.cc.orig	2025-05-31 17:16:41 UTC
+--- chrome/common/channel_info_posix.cc.orig	2026-12-02 00:03:02 UTC
 +++ chrome/common/channel_info_posix.cc
-@@ -95,7 +95,7 @@ std::string GetChannelSuffixForDataDir() {
-   }
+@@ -94,7 +94,7 @@ std::string GetChannelSuffixForDataDir() {
  }
+ // LINT.ThenChange(//chrome/installer/linux/snap/build.py:ConfigDirName)
  
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
  std::string GetChannelSuffixForExtraFlagsEnvVarName() {
  #if BUILDFLAG(GOOGLE_CHROME_BRANDING)
    const auto channel_state = GetChannelImpl();
-@@ -121,7 +121,7 @@ std::string GetChannelSuffixForExtraFlagsEnvVarName() 
+@@ -119,7 +119,7 @@ std::string GetChannelSuffixForExtraFlagsEnvVarName() 
  }
  #endif  // BUILDFLAG(IS_LINUX)
  
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)
  std::string GetDesktopName(base::Environment* env) {
- #if BUILDFLAG(GOOGLE_CHROME_BRANDING)
-   // Google Chrome packaged as a snap is a special case: the application name
+   return version_info::nix::GetDesktopName(*env);
+ }

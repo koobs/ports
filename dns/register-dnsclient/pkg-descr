@@ -1,0 +1,2 @@
+Perform dynamic DNS registration of this host with a DNS server like
+Active Directory DNS, using GSS-TSIG.

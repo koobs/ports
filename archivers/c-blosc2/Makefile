@@ -1,6 +1,7 @@
 PORTNAME=	c-blosc2
-PORTVERSION=	2.19.0
+PORTVERSION=	2.23.1
 DISTVERSIONPREFIX=	v
+PORTREVISION=	1
 CATEGORIES=	archivers
 
 MAINTAINER=	sunpoet@FreeBSD.org
@@ -14,7 +15,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 LIB_DEPENDS=	liblz4.so:archivers/liblz4 \
 		libzstd.so:archivers/zstd
 
-USES=		cmake:testing pathfix
+USES=		cmake:testing cpe
 
 CMAKE_OFF=	BUILD_LITE \
 		DEACTIVATE_AVX2 \
@@ -62,6 +63,8 @@ PLIST_SUB=	PORTVERSION=${PORTVERSION}
 
 GH_ACCOUNT=	Blosc
 USE_GITHUB=	yes
+
+CPE_VENDOR=	blosc
 
 post-patch:
 # Clean up bundled libraries

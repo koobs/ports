@@ -2,6 +2,7 @@
 { type: install
   message: <<EOM
 Please, consider installing backends for Phonon:
+- multimedia/phonon-mpv		mpv backend
 - multimedia/phonon-vlc		VLC backend
 EOM
 }

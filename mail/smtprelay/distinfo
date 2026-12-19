@@ -1,5 +1,5 @@
-TIMESTAMP = 1749062034
-SHA256 (go/mail_smtprelay/smtprelay-v1.12.0/v1.12.0.mod) = e38d22c3d6fd44eb3b44b94930001999861a48a4767d454fdf0fe18127b351e3
-SIZE (go/mail_smtprelay/smtprelay-v1.12.0/v1.12.0.mod) = 550
-SHA256 (go/mail_smtprelay/smtprelay-v1.12.0/v1.12.0.zip) = 1d5fb3c60733a6e6bb6c50b3edf1ac2962c1c7637f7711677aab33b6083048be
-SIZE (go/mail_smtprelay/smtprelay-v1.12.0/v1.12.0.zip) = 29225
+TIMESTAMP = 1782312770
+SHA256 (go/mail_smtprelay/smtprelay-v1.14.0/v1.14.0.mod) = c67602d256ddf316fc26d1581e273d3318dc6592c67b7b70a112312c4e2148b9
+SIZE (go/mail_smtprelay/smtprelay-v1.14.0/v1.14.0.mod) = 665
+SHA256 (go/mail_smtprelay/smtprelay-v1.14.0/v1.14.0.zip) = 7c342bc91d8382b489ec57f61e7b34fc9db257c21e620511de9a4c87e1a80d10
+SIZE (go/mail_smtprelay/smtprelay-v1.14.0/v1.14.0.zip) = 33797

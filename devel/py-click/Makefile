@@ -1,5 +1,5 @@
 PORTNAME=	click
-PORTVERSION=	8.1.7
+PORTVERSION=	8.5.0
 PORTREVISION=	1
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
@@ -10,17 +10,19 @@ COMMENT=	Python package for creating command line interfaces
 WWW=		https://github.com/pallets/click
 
 LICENSE=	BSD3CLAUSE
-LICENSE_FILE=	${WRKSRC}/LICENSE.rst
+LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
-USES=		python
-USE_PYTHON=	autoplist distutils pytest
+BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}flit-core>=3.11<4:devel/py-flit-core@${PY_FLAVOR}
+
+USES=		cpe python
+CPE_VENDOR=	palletsprojects
+USE_PYTHON=	autoplist concurrent pep517 pytest
+
+TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
+TEST_ARGS=	--disable-plugin-autoload
 
 NO_ARCH=	yes
 
-.include <bsd.port.pre.mk>
+# tests as of 8.5.0: 32991 passed, 24 skipped, 1 xfailed in 4491.13s (1:14:51)
 
-.if ${PYTHON_REL} < 31000
-RUN_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}importlib-metadata>=3.6.0:devel/py-importlib-metadata@${PY_FLAVOR}
-.endif
-
-.include <bsd.port.post.mk>
+.include <bsd.port.mk>

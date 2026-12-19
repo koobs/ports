@@ -1,20 +1,22 @@
-PORTNAME=			plakar
+PORTNAME=	plakar
 DISTVERSIONPREFIX=	v
-DISTVERSION=		1.0.1
-DISTVERSIONSUFFIX=	-beta.13
-PORTREVISION=	1
-CATEGORIES=			archivers
+DISTVERSION=	1.1.8
+PORTREVISION=	2
+CATEGORIES=	archivers
 
-MAINTAINER=		lbartoletti@FreeBSD.org
-COMMENT=		Utility to create distributed, versioned backups
-WWW=			https://docs.plakar.io/
+MAINTAINER=	twisla@twis.la
+COMMENT=	Utility to create distributed, versioned backups
+WWW=		https://docs.plakar.io/
 
-LICENSE=		ISCL
+LICENSE=	ISCL
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=			go:modules,1.23
-GO_MODULE=		github.com/PlakarKorp/plakar
-GO_TARGET=		./cmd/${PORTNAME}
+ONLY_FOR_ARCHS=	aarch64 amd64
+ONLY_FOR_ARCHS_REASON=	module modernc.org/sqlite only supported on aarch64 and amd64
+
+USES=		go:modules
+GO_MODULE=	github.com/PlakarKorp/plakar
+GO_TARGET=	.
 
 PLIST_FILES=	bin/plakar
 

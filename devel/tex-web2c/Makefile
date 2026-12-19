@@ -26,7 +26,6 @@ USE_XORG=	pixman
 
 GNU_CONFIGURE=		yes
 CONFIGURE_ARGS=		--disable-aleph \
-			--disable-eptex \
 			--disable-euptex \
 			--disable-hitex \
 			--disable-latex \
@@ -37,7 +36,6 @@ CONFIGURE_ARGS=		--disable-aleph \
 			--disable-mflua \
 			--disable-mfluajit \
 			--disable-pdftex \
-			--disable-ptex \
 			--disable-synctex \
 			--disable-tex \
 			--disable-texprof \

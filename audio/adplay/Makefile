@@ -1,14 +1,13 @@
 PORTNAME=	adplay
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.8.1
-PORTREVISION=	3
+DISTVERSION=	1.9
 CATEGORIES=	audio
 
 MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	AdLib player using adplug library
 WWW=		https://adplug.github.io/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 LIB_DEPENDS=	libadplug.so:audio/libadplug \
@@ -36,7 +35,7 @@ ALSA_CONFIGURE_WITH=	alsa-prefix=${LOCALBASE}/lib
 ALSA_CFLAGS+=		`pkg-config --cflags alsa`
 
 SDL_USES=		sdl
-SDL_USE=		SDL=mixer,sdl
+SDL_USE=		SDL=mixer2,sdl2
 SDL_CONFIGURE_OFF=	--disable-output-sdl
 
 DBFILE=		adplug.db

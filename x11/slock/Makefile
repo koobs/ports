@@ -1,5 +1,5 @@
 PORTNAME=	slock
-DISTVERSION=	1.5
+DISTVERSION=	1.7
 PORTREVISION=	1
 CATEGORIES=	x11
 MASTER_SITES=	http://dl.suckless.org/tools/

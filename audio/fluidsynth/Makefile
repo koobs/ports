@@ -1,6 +1,6 @@
 PORTNAME=	fluidsynth
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.4.6
+DISTVERSION=	2.6.3
 CATEGORIES=	audio
 
 MAINTAINER=	multimedia@FreeBSD.org
@@ -10,22 +10,22 @@ WWW=		https://www.fluidsynth.org/
 LICENSE=	LGPL21
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		cmake cpe gnome pathfix pkgconfig
-USE_GNOME=	glib20
-USE_LDCONFIG=	yes
+BUILD_DEPENDS=	gcem>0:devel/gcem
 
+USES=		cmake:testing compiler:c++17-lang cpe pathfix pkgconfig
 USE_GITHUB=	yes
 GH_ACCOUNT=	FluidSynth
+USE_LDCONFIG=	yes
 
-CMAKE_ON=	CMAKE_DISABLE_FIND_PACKAGE_Doxygen \
-		CMAKE_DISABLE_FIND_PACKAGE_Git
+CMAKE_ARGS=		-Dosal=cpp11
+CMAKE_ON=		CMAKE_DISABLE_FIND_PACKAGE_Doxygen \
+			CMAKE_DISABLE_FIND_PACKAGE_Git
+CMAKE_TESTING_TARGET=	check
 
-OPTIONS_DEFINE=		ALSA DBUS INSTPATCH JACK LADSPA PIPEWIRE PORTAUDIO \
+OPTIONS_DEFINE=		ALSA DBUS JACK LADSPA PIPEWIRE PORTAUDIO \
 			PULSEAUDIO READLINE SDL SNDFILE
 OPTIONS_DEFAULT=	JACK READLINE
 
-INSTPATCH_DESC=		Digital sample-based MIDI instrument files support
-SDL3_DESC=		Simple Direct Media Layer 3 support
 SNDFILE_DESC=		Support for SF3 files via libsndfile
 
 ALSA_LIB_DEPENDS=	libasound.so:audio/alsa-lib
@@ -33,9 +33,6 @@ ALSA_CMAKE_BOOL=	enable-alsa
 
 DBUS_LIB_DEPENDS=	libdbus-1.so:devel/dbus
 DBUS_CMAKE_BOOL=	enable-dbus
-
-INSTPATCH_LIB_DEPENDS=	libinstpatch-1.0.so:audio/libinstpatch
-INSTPATCH_CMAKE_BOOL=	enable-libinstpatch
 
 JACK_LIB_DEPENDS=	libjack.so:audio/jack
 JACK_CMAKE_BOOL=	enable-jack

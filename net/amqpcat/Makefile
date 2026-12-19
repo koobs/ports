@@ -1,14 +1,11 @@
 PORTNAME=	amqpcat
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.0.0
+DISTVERSION=	1.1.1
 CATEGORIES=	net
 
 EXTRACT_ONLY=	${DISTNAME}${EXTRACT_SUFX} \
-		cloudamqp-amq-protocol.cr-v1.1.14_GH0.tar.gz \
-		cloudamqp-amqp-client.cr-v1.2.3_GH0.tar.gz
-
-PATCH_SITES+=	https://github.com/${GH_ACCOUNT}/${PORTNAME}/commit/:patch
-PATCHFILES=	02577f21182de0c296df76b3812708a3c2f39c00.patch:-p1:patch # accommodate sleep(int) deprecation in modern crystal
+		cloudamqp-amq-protocol.cr-v1.3.1_GH0.tar.gz \
+		cloudamqp-amqp-client.cr-v1.3.1_GH0.tar.gz
 
 MAINTAINER=	dch@FreeBSD.org
 COMMENT=	CLI tool for publishing to and consuming from AMQP servers
@@ -19,12 +16,14 @@ LICENSE=	MIT
 BUILD_DEPENDS=	crystal:lang/crystal \
 		help2man:misc/help2man \
 		shards:devel/shards
+LIB_DEPENDS=	libgc-threaded.so:devel/boehm-gc-threaded \
+		libpcre2-8.so:devel/pcre2
 
-USES=		pkgconfig
+USES=		pkgconfig ssl
 USE_GITHUB=	yes
 GH_ACCOUNT=	cloudamqp
-GH_TUPLE=	cloudamqp:amq-protocol.cr:v1.1.14:proto/deps/amq-protocol.cr \
-		cloudamqp:amqp-client.cr:v1.2.3:client/deps/amqp-client.cr
+GH_TUPLE=	cloudamqp:amq-protocol.cr:v1.3.1:proto/deps/amq-protocol.cr \
+		cloudamqp:amqp-client.cr:v1.3.1:client/deps/amqp-client.cr
 
 PLIST_FILES=	bin/amqpcat \
 		share/man/man1/amqpcat.1.gz
@@ -33,8 +32,7 @@ PORTDOCS=	README.md
 
 OPTIONS_DEFINE=	DOCS
 
-SHARDS_ENV=	--time --verbose --production --release --no-color --stats \
-		--static
+SHARDS_ENV=	--time --verbose --production --release --no-color --stats
 
 .include <bsd.port.options.mk>
 
@@ -50,7 +48,7 @@ post-extract:
 		-e '/branch:/d' \
 		-e '/version: .>1/d' \
 		${WRKSRC}/shard.yml \
-		${WRKSRC}/deps/*/shard.yml
+		${WRKSRC}/deps/amqp-client.cr/shard.yml
 
 do-build:
 	(cd ${WRKSRC} && \

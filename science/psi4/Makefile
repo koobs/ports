@@ -1,21 +1,25 @@
-PORTNAME=	psi4
+PORTNAME=	psi4 # this port has bogus build_fs_violation's which are due to the yet unfixed issue in Poudriere, see https://github.com/freebsd/poudriere/issues/843
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.9.1
-PORTREVISION=	3
+DISTVERSION=	1.11
 CATEGORIES=	science # quantum-chemistry
 EXTRACT_ONLY=	${DISTNAME}${EXTRACT_SUFX}
 
+PATCH_SITES=	https://github.com/${GH_ACCOUNT}/${GH_PROJECT}/commit/
+PATCHFILES=	1ddd0b3a85d949347bfc6fb9c40571aecffacc9e.patch:-p1 # backport fix for pybind11 incompatibility caused by latest pybind11 update
+
 MAINTAINER=	yuri@FreeBSD.org
 COMMENT=	Open-source suite of ab initio quantum chemistry programs
-WWW=		https://psicode.org/
+WWW=		https://psicode.org/ \
+		https://github.com/psi4/psi4/
 
 LICENSE=	LGPL3
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 PY_DEPENDS=	${PYTHON_PKGNAMEPREFIX}gau2grid>0:math/py-gau2grid@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}optking>0:science/py-optking@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}optking>=0.4.2:science/py-optking@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}qcelemental>0:science/py-qcelemental@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}qcengine>0:science/py-qcengine@${PY_FLAVOR}
+		${PYTHON_PKGNAMEPREFIX}qcengine>0:science/py-qcengine@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}qcmanybody>=0.5.1:science/py-qcmanybody@${PY_FLAVOR}
 BUILD_DEPENDS=	boost-libs>0:devel/boost-libs \
 		${LOCALBASE}/include/pybind11/pybind11.h:devel/pybind11 \
 		${PY_DEPENDS} \
@@ -33,7 +37,8 @@ USE_GITHUB=	yes
 CMAKE_ARGS=	-DLibxc_DIR=${LOCALBASE} \
 		-DFREEBSD_PYTHON_VER=${PYTHON_VER} \
 		-DPython_EXECUTABLE=${PYTHON_CMD} \
-		-DPYMOD_INSTALL_LIBDIR=${PYTHONPREFIX_SITELIBDIR:S|${PREFIX}/lib||}
+		-DPYMOD_INSTALL_LIBDIR=${PYTHONPREFIX_SITELIBDIR:S|${PREFIX}/lib||} \
+		-DCMAKE_INSIST_FIND_PACKAGE_Libint2=ON
 CONFIGURE_ENV=	FREEBSD_PYTHON_VER=${PYTHON_VER}
 
 LDFLAGS+=	-lexecinfo # for backtrace_symbols
@@ -53,7 +58,7 @@ NATIVE_CMAKE_BOOL=	ENABLE_XHOST
 post-patch:
 	# correct the default data dir
 	@${REINPLACE_CMD} \
-		-E 's|%%DATADIR%%|${DATADIR}|' \
+		-e 's|%%DATADIR%%|${DATADIR}|' \
 		${WRKSRC}/psi4/run_psi4.py
 
 do-install: # project fails to install itself into a stage directory due to a convoluted cmake code structure (DESTDIR isn't handled correctly)
@@ -76,8 +81,8 @@ do-install: # project fails to install itself into a stage directory due to a co
 	# psi4 sometimes fails to print its version: https://github.com/psi4/psi4/issues/2831
 
 do-test:
-	# 2 tests fail, see https://github.com/psi4/psi4/issues/3014
-	# 1.9: many tests fail: https://github.com/psi4/psi4/issues/3099
-	@cd ${TEST_WRKSRC} && ${SETENV} ${TEST_ENV} pytest # tests can run without this target too, but this way tests output is more concise and it looks more appealing
+	@cd ${TEST_WRKSRC} && ${SETENV} ${TEST_ENV} pytest -p no:black -p no:ruff -p no:mypy # tests can run without this target too, but this way tests output is more concise and it looks more appealing
+
+# tests as of 1.11: 6102 passed, 1509 skipped, 52 xfailed in 5305.43s (1:28:25)
 
 .include <bsd.port.mk>

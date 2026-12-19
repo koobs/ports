@@ -1,6 +1,6 @@
---- base/files/file_path_watcher.h.orig	2025-05-07 06:48:23 UTC
+--- base/files/file_path_watcher.h.orig	2026-11-17 21:17:00 UTC
 +++ base/files/file_path_watcher.h
-@@ -105,7 +105,7 @@ class BASE_EXPORT FilePathWatcher {
+@@ -106,7 +106,7 @@ class BASE_EXPORT FilePathWatcher {
      Type type = Type::kNonRecursive;
  
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || \

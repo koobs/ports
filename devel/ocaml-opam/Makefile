@@ -1,5 +1,5 @@
 PORTNAME=	opam
-DISTVERSION=	2.3.0
+DISTVERSION=	2.6.1
 CATEGORIES=	devel
 MASTER_SITES=	https://github.com/ocaml/opam/releases/download/${DISTVERSION}/
 PKGNAMEPREFIX=	ocaml-
@@ -13,10 +13,11 @@ LICENSE=	LGPL21
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	curl:ftp/curl \
-		gmake:devel/gmake \
-		gpatch:devel/patch
+		gmake:devel/gmake
 
-USES=		gmake
+USES=		cpe gmake
+
+CPE_VENDOR=	ocaml
 
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	--with-mccs --with-vendored-deps

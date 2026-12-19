@@ -1,5 +1,5 @@
 PORTNAME=	miniflux
-DISTVERSION=	2.2.10
+DISTVERSION=	2.3.6
 PORTREVISION=	1
 CATEGORIES=	www
 
@@ -10,7 +10,9 @@ WWW=		https://miniflux.app/
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:1.24,modules
+USES=		cpe go:modules
+
+CPE_VENDOR=	miniflux_project
 
 USE_GITHUB=	yes
 GH_PROJECT=	v2

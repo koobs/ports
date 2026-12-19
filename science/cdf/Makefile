@@ -1,12 +1,11 @@
 PORTNAME=	cdf3
-DISTVERSION=	3.9.1
+DISTVERSION=	3.9.2
 CATEGORIES=	science
-MASTER_SITES=	https://spdf.gsfc.nasa.gov/pub/software/cdf/dist/cdf39_1/
+MASTER_SITES=	https://spdf.gsfc.nasa.gov/pub/software/cdf/dist/cdf${VER}/unix/
 DISTNAME=	cdf${VER}-dist-cdf
-DIST_SUBDIR=	${PORTNAME}-${PORTVERSION}
 
-MAINTAINER=	alster@vinterdalen.se
-COMMENT=	Device independent view of the CDF data model
+MAINTAINER=	alven@FreeBSD.org
+COMMENT=	NASA Common Data Format (CDF) library for scientific data management
 WWW=		https://cdf.gsfc.nasa.gov/
 
 LICENSE=	NASA-G
@@ -14,41 +13,43 @@ LICENSE_NAME=	NASA/Goddard Space Flight Center
 LICENSE_FILE=	${WRKSRC}/CDF_copyright.txt
 LICENSE_PERMS=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
-BUILD_DEPENDS=	bash:shells/bash
-
-USES=		fortran ncurses gmake
-
+USES=		cmake:testing fortran ncurses
 USE_LDCONFIG=	yes
-MAKE_FLAGS=	INSTALLDIR=${STAGEDIR}${PREFIX} OS=freebsd ENV=gnu \
-		FORTRAN=yes FC_freebsd=${F77}
-MAKE_JOBS_UNSAFE=	yes
-TEST_TARGET=	test  # XXX: test segfaults
-FFLAGS+=	-std=legacy
 
-WRKSRC=		${WRKDIR}/cdf${VER}-dist
+CMAKE_OFF=	BUILD_STATIC_CDF
+
 SUB_FILES=	pkg-message
 
-VER=		${PORTVERSION:S/.//:S/./_/}
-DEFS=		B C K
+WRKSRC=		${WRKDIR}/cdf${VER}-dist-main
 
-PORTDOCS=	CDF_copyright.txt CHANGES.txt Release.notes Welcome.txt
+PLIST_SUB=	SOVERSION=${DISTVERSION}
+PORTDOCS=	CDF_copyright.txt CHANGES.txt README_cdf_tools.txt \
+		Release_notes.txt Welcome.txt
+PORTEXAMPLES=	*
 
 OPTIONS_DEFINE=	DOCS EXAMPLES
 
-MAKE_ARGS+=	OS=freebsd ENV=gnu all
+VER=		${DISTVERSION:S/.//:S/./_/}
+
+.include <bsd.port.pre.mk>
+
+.if ${FORTRAN_DEFAULT} != flang
+FFLAGS=		-std=legacy
+.endif
 
 post-patch:
-.for def in ${DEFS}
-	@${REINPLACE_CMD} -e 's|<path>|${PREFIX}|' \
-		 ${WRKSRC}/src/definitions/definitions.${def}
-.endfor
+	${REINPLACE_CMD} -e 's|<path>|${PREFIX}|' \
+		${WRKSRC}/src/definitions/definitions.*
 
 post-install:
-	${MKDIR} ${STAGEDIR}${DOCSDIR}
-	${INSTALL_DATA} ${PORTDOCS:S|^|${WRKSRC}/|} ${STAGEDIR}${DOCSDIR}
-	${MKDIR} ${STAGEDIR}${EXAMPLESDIR}
-	${INSTALL_DATA} ${WRKSRC}/samples/* ${STAGEDIR}${EXAMPLESDIR}
-	${SED} -i '' 's,${STAGEDIR},,g' ${STAGEDIR}${PREFIX}/bin/definitions.?
-	${RM} -f ${STAGEDIR}${PREFIX}/CDFLeapSeconds.txt
+	cd ${STAGEDIR}${PREFIX} && ${RM} ${PORTDOCS} CDFLeapSeconds.txt HOWTO*
 
-.include <bsd.port.mk>
+post-install-DOCS-on:
+	${MKDIR} ${STAGEDIR}${DOCSDIR}
+	cd ${WRKSRC} && ${INSTALL_DATA} ${PORTDOCS} ${STAGEDIR}${DOCSDIR}
+
+post-install-EXAMPLES-on:
+	${MKDIR} ${STAGEDIR}${EXAMPLESDIR}
+	cd ${WRKSRC}/samples && ${COPYTREE_SHARE} . ${STAGEDIR}${EXAMPLESDIR}
+
+.include <bsd.port.post.mk>

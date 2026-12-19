@@ -1,6 +1,5 @@
 PORTNAME=	webengine
 DISTVERSION=	${PYQTWEBENGINE_VERSION}
-PORTREVISION=	1
 CATEGORIES=	www devel python
 MASTER_SITES=	${MASTER_SITES_PYQTWEBENGINE}
 PKGNAMEPREFIX=	${PYQT_PY_RELNAME}-
@@ -9,6 +8,8 @@ DISTNAME=	${PYQTWEBENGINE_DISTNAME}
 MAINTAINER=	kde@FreeBSD.org
 COMMENT=	Python bindings for the Qt6 toolkit, QtWebEngine module
 WWW=		https://riverbankcomputing.com/software/pyqt
+
+ONLY_FOR_ARCHS=	aarch64 amd64 armv7 i386 powerpc64le
 
 USES=		gl pyqt:6,dist python qt:6
 USE_GL=		opengl

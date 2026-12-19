@@ -1,6 +1,6 @@
 PORTNAME=	libopenshot
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.4.0
+DISTVERSION=	1.0.0
 PORTREVISION=	1
 CATEGORIES=	multimedia
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -14,31 +14,33 @@ LICENSE_COMB=	multi
 LICENSE_FILE_BSD3CLAUSE=	${WRKSRC}/LICENSES/BSD-3-Clause.txt
 LICENSE_FILE_LGPL3+ =	${WRKSRC}/COPYING
 
-BUILD_DEPENDS=	swig:devel/swig \
+BUILD_DEPENDS=	${PY_SETUPTOOLS} \
+		swig:devel/swig \
 		${LOCALBASE}/include/zmq.hpp:net/cppzmq
 LIB_DEPENDS=	libavformat.so:multimedia/ffmpeg \
 		libbabl-0.1.so:x11/babl \
 		libjsoncpp.so:devel/jsoncpp \
 		libopenshot-audio.so:audio/libopenshot-audio \
-		libpython${PYTHON_VER}${PYTHON_ABIVER}.so:lang/python${PYTHON_SUFFIX} \
 		libzmq.so:net/libzmq4
 
-USES=		cmake pkgconfig python:build qt:5
+USES=		cmake compiler:c++17-lang pkgconfig python qt:6
 USE_GITHUB=	yes
 GH_ACCOUNT=	OpenShot
 USE_LDCONFIG=	yes
 USE_PYTHON=	flavors
-USE_QT=		core gui widgets buildtools:build qmake:build
+USE_QT=		base
+CMAKE_ARGS=	-DUSE_QT6:STRING=ON
 CMAKE_ON=	USE_SYSTEM_JSONCPP DISABLE_BUNDLED_JSONCPP\
 		USE_HW_ACCEL ENABLE_PYTHON\
 		CMAKE_DISABLE_FIND_PACKAGE_Catch2
-CMAKE_OFF=	ENABLE_PARALLEL_CTEST VERBOSE_TESTS ENABLE_COVERAGE\
-		APPIMAGE_BUILD BUILD_TESTING ENABLE_JAVA ENABLE_TESTS
+CMAKE_OFF=	ENABLE_IWYU ENABLE_PARALLEL_CTEST VERBOSE_TESTS\
+		ENABLE_COVERAGE APPIMAGE_BUILD ENABLE_VULKAN_BENCHMARK\
+		BUILD_TESTING ENABLE_TESTS ENABLE_JAVA ENABLE_GODOT
 DEBUG_FLAGS?=	-g
 DEBUG_FLAGS+=	-D_DEBUG -DJUCE_FORCE_DEBUG=1
 PLIST_SUB=	VERSION=${DISTVERSION}
 
-OPTIONS_DEFINE=		DOCS DOXYGEN IMAGEMAGICK OPENCV RESVG RUBY
+OPTIONS_DEFINE=		DOCS DOXYGEN IMAGEMAGICK OPENCV RESVG RUBY WAYLAND
 OPTIONS_DEFAULT=	IMAGEMAGICK OPENCV
 OPTIONS_SUB=		yes
 RESVG_DESC?=		SVG vector graphics support via resvg
@@ -58,18 +60,26 @@ OPENCV_CMAKE_BOOL_OFF=	CMAKE_DISABLE_FIND_PACKAGE_OpenCV\
 			CMAKE_DISABLE_FIND_PACKAGE_Protobuf
 OPENCV_CMAKE_ON=	-DOpenCV_DIR:STRING=${LOCALBASE:Q}/cmake/opencv4
 RESVG_LIB_DEPENDS=	libresvg.so:graphics/resvg-capi
-RESVG_USE_OFF=		QT=svg
+RESVG_USE_OFF=		qt=svg
 RESVG_CMAKE_BOOL_OFF=	CMAKE_DISABLE_FIND_PACKAGE_Resvg
-RESVG_CMAKE_ON=		-DRESVGDIR:STRING=${LOCALBASE:Q}
-RUBY_LIB_DEPENDS=	libruby${RUBY_SUFFIX}.so:lang/ruby${RUBY_SUFFIX}
-RUBY_USES=		ruby:build
+RESVG_CMAKE_ON=		-DResvg_ROOT:STRING=${LOCALBASE:Q}
+RUBY_LIB_DEPENDS=	libruby${RUBY_SHLIBVER}.so:${RUBY_PORT}
+RUBY_USES=		ruby:none
 RUBY_CMAKE_BOOL=	ENABLE_RUBY
 RUBY_CMAKE_BOOL_OFF=	CMAKE_DISABLE_FIND_PACKAGE_Ruby
+WAYLAND_LIB_DEPENDS=	libpipewire-0.3.so:multimedia/pipewire
+WAYLAND_USES=		gnome
+WAYLAND_USE=		gnome=glib20
+WAYLAND_CMAKE_BOOL=	ENABLE_WAYLAND_CAPTURE
 
 .if !exists(/usr/include/omp.h)
-USES+=		compiler:gcc-c++17-lib
-.else
-USES+=		compiler:c++17-lang
+USE_GCC=		yes
 .endif
+
+# OpenGL that needs to be detected within
+# Qt6/FindWrapOpenGL.cmake by find_package is not used.
+# It seems that Qt was being loaded by dlopen,
+# so it needs to be resolved on the Qt side.
+LDFLAGS+=	-Wl,--as-needed
 
 .include <bsd.port.mk>

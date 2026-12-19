@@ -1,42 +1,39 @@
 PORTNAME=	lavinmq
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.3.0
+DISTVERSION=	2.10.4
 CATEGORIES=	net
 
 # JavaScripts
-MASTER_SITES+=	https://github.com/chartjs/Chart.js/releases/download/v4.0.1/:chartjs \
-		https://github.com/cloudamqp/amqp-client.js/releases/download/v3.1.1/:amqpclient \
+MASTER_SITES+=	https://github.com/chartjs/Chart.js/releases/download/v${_CHARTJS}/:chartjs \
 		https://moment.github.io/luxon/es6/:luxon \
-		https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@1.3.1/dist/:chartjsadapter \
-		https://unpkg.com/@stoplight/elements@8.2.0/:elements \
-		https://raw.githubusercontent.com/eclipse-paho/paho.mqtt.javascript/master/src/:paho
+		https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@${_LUXON_JS}/dist/:chartjsadapter \
+		https://unpkg.com/@stoplight/elements@${_ELEMENTS}/:elements
 
-DISTFILES+=	chart.js-4.0.1.tgz:chartjs \
-		amqp-websocket-client.mjs:amqpclient \
-		amqp-websocket-client.mjs.map:amqpclient \
+DISTFILES+=	chart.js-${_CHARTJS}.tgz:chartjs \
 		luxon.js:luxon \
 		chartjs-adapter-luxon.esm.js:chartjsadapter \
 		web-components.min.js:elements \
-		styles.min.css:elements \
-		paho-mqtt.js:paho
+		styles.min.css:elements
 
 EXTRACT_ONLY=	${DISTNAME}${EXTRACT_SUFX} \
 		84codes-lz4.cr-${_LZ4}_GH0.tar.gz \
-		84codes-systemd.cr-v2.0.0_GH0.tar.gz \
-		cloudamqp-amq-protocol.cr-v1.1.15_GH0.tar.gz \
-		cloudamqp-amqp-client.cr-v1.3.1_GH0.tar.gz \
-		84codes-mqtt-protocol.cr-${_MQTT}_GH0.tar.gz \
+		84codes-systemd.cr-v${_SYSTEMD}_GH0.tar.gz \
+		cloudamqp-amq-protocol.cr-v${_AMQP_PROTO}_GH0.tar.gz \
+		cloudamqp-amqp-client.cr-v${_AMQP_CLIENT}_GH0.tar.gz \
+		84codes-mqtt-protocol.cr-v${_MQTT}_GH0.tar.gz \
 		chart.js-${_CHARTJS}.tgz
 
 # Crystal library versions
-_LZ4=		96d714f7593c66ca7425872fd26c7b1286806d3d
-_MQTT=		d01a1210ed7adfed9aa5cd055f1788a45d9c4d52
+_AMQP_CLIENT=	1.3.3
+_AMQP_PROTO=	1.3.1
+_LZ4=		0015e74e0ed0f6bb15de9c25c25034ad4bc7f636
+_MQTT=		0.3.1
+_SYSTEMD=	3.0.1
 
 # JavaScript library versions
-_CHARTJS=		4.0.1
-_ELEMENTS=		8.2.0
-_AMQP_CLIENT=		3.1.1
-_CHARTJS_ADAPTER=	1.3.1
+_CHARTJS=	4.0.1
+_ELEMENTS=	8.2.0
+_LUXON_JS=	1.3.1
 
 MAINTAINER=	dch@FreeBSD.org
 COMMENT=	Next-generation AMQP 0.9.1 based message broker
@@ -47,15 +44,19 @@ LICENSE=	APACHE20
 BUILD_DEPENDS=	crystal:lang/crystal \
 		help2man:misc/help2man \
 		shards:devel/shards
+LIB_DEPENDS=	liblz4.so:archivers/liblz4 \
+		libpcre2-8.so:devel/pcre2
 
-USES=		pkgconfig ssl:build
+USES=		cpe pkgconfig ssl:build
 USE_GITHUB=	yes
 GH_ACCOUNT=	cloudamqp
 GH_TUPLE=	84codes:lz4.cr:${_LZ4}:a/deps/lz4.cr \
-		84codes:systemd.cr:v2.0.0:systemd/deps/systemd.cr \
-		cloudamqp:amq-protocol.cr:v1.1.15:proto/deps/amq-protocol.cr \
-		cloudamqp:amqp-client.cr:v1.3.1:client/deps/amqp-client.cr \
-		84codes:mqtt-protocol.cr:${_MQTT}:mqtt/deps/mqtt-protocol.cr
+		84codes:systemd.cr:v${_SYSTEMD}:systemd/deps/systemd.cr \
+		cloudamqp:amq-protocol.cr:v${_AMQP_PROTO}:proto/deps/amq-protocol.cr \
+		cloudamqp:amqp-client.cr:v${_AMQP_CLIENT}:client/deps/amqp-client.cr \
+		84codes:mqtt-protocol.cr:v${_MQTT}:mqtt/deps/mqtt-protocol.cr
+
+CPE_VENDOR=	84codes
 
 USE_RC_SUBR=	lavinmq
 
@@ -67,7 +68,7 @@ PORTDOCS=	CHANGELOG.md NOTICE README.md SECURITY.md
 OPTIONS_DEFINE=	DOCS
 
 SHARDS_ENV=	--time --verbose --production --release --no-color --stats \
-		--static
+		-Dgc_none
 
 .include <bsd.port.options.mk>
 
@@ -91,6 +92,15 @@ post-extract:
 		-e 's,/tmp/lavinmq-http.sock,/var/run/lavinmq/http.sock,' \
 		-e 's,/tmp/lavinmq.sock,/var/run/lavinmq/amqp.sock,' \
 		${WRKSRC}/extras/lavinmq.ini
+	@${ECHO} "control_unix_path = /var/run/lavinmq/lavinmqctl.sock" \
+		>> ${WRKSRC}/extras/lavinmq.ini
+# fix compiled-in defaults for FreeBSD hier(7) paths
+	@${REINPLACE_CMD} -e 's,/var/lib/lavinmq,/var/db/lavinmq,' \
+		${WRKSRC}/src/lavinmq/config/options.cr
+	@${REINPLACE_CMD} -e 's,/tmp/lavinmqctl.sock,/var/run/lavinmq/lavinmqctl.sock,' \
+		${WRKSRC}/src/lavinmq/http/constants.cr
+	@${REINPLACE_CMD} -e 's,/etc/lavinmq,${PREFIX}/etc/lavinmq,' \
+		${WRKSRC}/src/lavinmq/config.cr
 # setup javaScript directories
 	${MKDIR} ${WRKSRC}/static/js/lib \
 		${WRKSRC}/static/js/lib/chunks
@@ -99,9 +109,6 @@ post-extract:
 		> ${WRKSRC}/static/js/lib/chart.js
 	${TAR} -xOf ${DISTDIR}/chart.js-${_CHARTJS}.tgz package/dist/chunks/helpers.segment.js \
 		> ${WRKSRC}/static/js/lib/chunks/helpers.segment.js
-# copy AMQP WebSocket client files
-	${CP} ${DISTDIR}/amqp-websocket-client.mjs ${WRKSRC}/static/js/lib/
-	${CP} ${DISTDIR}/amqp-websocket-client.mjs.map ${WRKSRC}/static/js/lib/
 # copy luxon and Chart.js adapter
 	${CP} ${DISTDIR}/luxon.js ${WRKSRC}/static/js/lib/
 	${CP} ${DISTDIR}/chartjs-adapter-luxon.esm.js ${WRKSRC}/static/js/lib/
@@ -111,8 +118,14 @@ post-extract:
 # copy stoplight Elements files
 	${CP} ${DISTDIR}/web-components.min.js ${WRKSRC}/static/js/lib/elements-${_ELEMENTS}.js
 	${CP} ${DISTDIR}/styles.min.css ${WRKSRC}/static/js/lib/elements-${_ELEMENTS}.css
-# copy paho MQTT
-	${CP} ${DISTDIR}/paho-mqtt.js ${WRKSRC}/static/js/lib/
+
+pre-build:
+# render .shtml views into static .html (baked into binary at compile time)
+.for v in 401 404 channel channels connection connections consumers exchange \
+	exchanges federation login logs nodes operator-policies overview \
+	policies queue queues shovels stream unacked user users vhost vhosts
+	${WRKSRC}/views/render.sh ${WRKSRC}/views/${v}.shtml > ${WRKSRC}/static/${v}.html
+.endfor
 
 do-build:
 	${MKDIR} ${WRKDIR}/man1

@@ -1,5 +1,6 @@
 usr/bin/spirv-as
 usr/bin/spirv-cfg
+usr/bin/spirv-diff
 usr/bin/spirv-dis
 usr/bin/spirv-lesspipe.sh
 usr/bin/spirv-link
@@ -18,3 +19,4 @@ usr/lib64/libSPIRV-Tools.so
 %%PORTDOCS%%%%DOCSDIR%%/CHANGES
 %%PORTDOCS%%%%DOCSDIR%%/README.md
 usr/share/licenses/spirv-tools/LICENSE
+usr/share/licenses/spirv-tools-libs/LICENSE

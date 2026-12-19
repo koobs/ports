@@ -1,8 +1,9 @@
 PORTNAME=	Net-DNS
-PORTVERSION=	1.50
+PORTVERSION=	1.58
 PORTEPOCH=	1
 CATEGORIES=	dns net perl5
 MASTER_SITES=	CPAN
+MASTER_SITE_SUBDIR=	CPAN:NLNETLABS
 PKGNAMEPREFIX=	p5-
 
 MAINTAINER=	sunpoet@FreeBSD.org
@@ -14,11 +15,15 @@ LICENSE=	MIT
 TEST_DEPENDS=	p5-Digest-BubbleBabble>=0:security/p5-Digest-BubbleBabble \
 		p5-Test-Pod>=0:devel/p5-Test-Pod
 
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	net-dns
+CPE_PRODUCT=	${PORTNAME:tl:S/-/\\:\\:/g}
 USE_PERL5=	configure
 
 CONFIGURE_ARGS=	--no-IPv6-tests --no-online-tests
 NO_ARCH=	yes
+
+PORTSCOUT=	limit:^[0-9\.]*$$
 
 OPTIONS_DEFINE=	IDN IDN2 IPV6 SSHFP TSIG
 OPTIONS_DEFAULT=TSIG

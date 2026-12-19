@@ -3,7 +3,7 @@ DISTVERSIONPREFIX=	v
 DISTVERSION=	0.4.3
 CATEGORIES=	misc
 
-MAINTAINER=	Alexander88207@protonmail.com
+MAINTAINER=	avereeken@fastmail.de
 COMMENT=	LED controller for Logitech G-series keyboards
 WWW=		https://github.com/MatMoul/g810-led
 
@@ -13,8 +13,9 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 BUILD_DEPENDS=	hidapi>0:comms/hidapi
 LIB_DEPENDS=	libhidapi.so:comms/hidapi
 
-USES=		gmake
+USES=		cpe gmake
 USE_GCC=	yes
+CPE_VENDOR=	g810-led_project
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	MatMoul

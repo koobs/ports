@@ -1,6 +1,6 @@
 PORTNAME=	libaudiofile
 PORTVERSION=	0.3.6
-PORTREVISION=	6
+PORTREVISION=	7
 CATEGORIES=	audio
 MASTER_SITES=	GNOME
 DISTNAME=	audiofile-${PORTVERSION}
@@ -15,7 +15,7 @@ LIB_DEPENDS=	libFLAC.so:audio/flac
 
 CONFLICTS=	osalp-0.7.*
 
-USES=		cpe pathfix pkgconfig tar:xz libtool
+USES=		cpe pkgconfig tar:xz libtool
 USE_CXXSTD=	c++14
 CPE_PRODUCT=	audiofile
 USE_LDCONFIG=	yes

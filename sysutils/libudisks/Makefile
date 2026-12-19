@@ -1,11 +1,11 @@
 PORTNAME=	libudisks
-DISTVERSION=	2.10.1
+DISTVERSION=	2.11.0
 PORTREVISION=	1
 CATEGORIES=	sysutils
 MASTER_SITES=	https://github.com/storaged-project/udisks/releases/download/udisks-${DISTVERSION}/
 DISTNAME=	udisks-${DISTVERSION}
 
-MAINTAINER=	pauamma@gundo.com
+MAINTAINER=	pauamma@chezdork.com
 COMMENT=	Library to manipulate storage devices, from udisks
 WWW=		https://www.freedesktop.org/wiki/Software/udisks/
 
@@ -21,16 +21,18 @@ BUILD_DEPENDS=	bash:shells/bash \
 
 # For some reason, configure wants autopoint from gettext-tools even when
 # NLS is disabled.
-USES=		gettext-tools:build gmake gnome libtool pathfix pkgconfig \
+USES=		cpe gettext-tools:build gmake gnome libtool pathfix pkgconfig \
 		tar:bz2
 USE_GNOME=	glib20
 USE_LDCONFIG=	yes
+CPE_VENDOR=	freedesktop
+CPE_PRODUCT=	udisks
 
 GNU_CONFIGURE=	yes
-GNU_CONFIGURE_MANPREFIX=${PREFIX}/share
 # --with-libintl-prefix is needed because otherwise
 # configure won't find libintl when PREFIX != LOCALBASE.
 CONFIGURE_ARGS=	--disable-daemon \
+		--enable-introspection=no \
 		--with-html-dir=${PREFIX}/share/doc \
 		--with-libintl-prefix=${LOCALBASE}
 
@@ -55,7 +57,7 @@ UDISKSCTL_LIB_DEPENDS=		libpolkit-agent-1.so:sysutils/polkit \
 UDISKSCTL_CONFIGURE_ENABLE=	man
 
 post-install:
-	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/libudisks2.so.0.0.0
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/libudisks2.so
 
 post-install-UDISKSCTL-on:
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/udisksctl

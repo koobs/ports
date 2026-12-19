@@ -1,5 +1,5 @@
 PORTNAME=	cgnslib
-PORTVERSION=	4.5.0
+PORTVERSION=	4.5.2
 DISTVERSIONPREFIX=	v
 PORTEPOCH=	1
 CATEGORIES=	science
@@ -8,10 +8,8 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	CFD General Notation System library code
 WWW=		https://cgns.github.io/
 
-LICENSE=	AS-IS
-LICENSE_NAME=	AS-IS
+LICENSE=	Zlib
 LICENSE_FILE=	${WRKSRC}/license.txt
-LICENSE_PERMS=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	CGNS
@@ -23,7 +21,7 @@ MAKE_JOBS_UNSAFE=	yes
 
 #CMAKE_ARGS=	-DOpenGL_GL_PREFERENCE:STRING="GLVND"
 CMAKE_ARGS=	-DOpenGL_GL_PREFERENCE:STRING="LEGACY"
-FFLAGS+=	-fPIC -std=legacy
+FFLAGS=		-fPIC
 TEST_TARGET=	test
 
 OPTIONS_DEFINE=		FORTRAN HDF5 TESTS TOOLS
@@ -57,6 +55,10 @@ TOOLS_CMAKE_ON=		-DTCL_INCLUDE_PATH:STRING="${TCL_INCLUDEDIR}" \
 
 .if ${OPSYS} == FreeBSD
 CFLAGS+=	-Wno-error=incompatible-function-pointer-types
+.endif
+
+.if ${FORTRAN_DEFAULT} != flang
+FFLAGS+=	-std=legacy
 .endif
 
 pre-configure:

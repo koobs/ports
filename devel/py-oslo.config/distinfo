@@ -1,3 +1,3 @@
-TIMESTAMP = 1732260910
-SHA256 (oslo.config-9.7.0.tar.gz) = b371ebf3f9a63e92b81d5c72b84d2f96f40553532699c68e1c5cd8ca9eca088b
-SIZE (oslo.config-9.7.0.tar.gz) = 164544
+TIMESTAMP = 1794498140
+SHA256 (oslo_config-10.8.1.tar.gz) = 50b4f7198779de708d1389eb16121abffe5f60b2452717b253d0fc57c5febd9d
+SIZE (oslo_config-10.8.1.tar.gz) = 178921

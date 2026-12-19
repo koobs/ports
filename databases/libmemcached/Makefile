@@ -1,5 +1,5 @@
 PORTNAME=	libmemcached
-PORTVERSION=	1.1.4
+PORTVERSION=	1.2.0
 PORTREVISION=	1
 CATEGORIES=	databases
 
@@ -15,7 +15,7 @@ LIB_DEPENDS=	libevent.so:devel/libevent
 TEST_DEPENDS=	memcached:databases/memcached \
 		onetbb>=0:devel/onetbb
 
-USES=		bison compiler:c++11-lang pathfix pkgconfig ssl
+USES=		bison compiler:c++11-lang cpe pkgconfig ssl
 
 CMAKE_OFF=	BUILD_DOCSONLY \
 		BUILD_DOCS_MANGZ \
@@ -30,15 +30,17 @@ USE_LDCONFIG=	yes
 USE_GITHUB=	yes
 GH_ACCOUNT=	awesomized
 
+CPE_VENDOR=	awesome
+
 OPTIONS_DEFINE=	DOCS MANPAGES SASL
 OPTIONS_GROUP=	HASH
 OPTIONS_GROUP_HASH=	FNV64 HSIEH MURMUR
 OPTIONS_DEFAULT=FNV64 HSIEH MURMUR SASL
 OPTIONS_SUB=	yes
-FNV64_DESC=	Enable fnv64 hashing
-HSIEH_DESC=	Enable hsieh hashing
+FNV64_DESC=	Enable 64-bit FNV hash
+HSIEH_DESC=	Enable SuperFastHash
 MEMASLAP_DESC=	Load generation and benchmark tool
-MURMUR_DESC=	Enable murmur hashing
+MURMUR_DESC=	Enable MurmurHash
 
 FNV64_CMAKE_BOOL=	ENABLE_HASH_FNV64
 HSIEH_CMAKE_BOOL=	ENABLE_HASH_HSIEH

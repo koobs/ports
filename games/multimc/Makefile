@@ -1,5 +1,6 @@
 PORTNAME=	multimc
 DISTVERSION=	0.6.11
+PORTREVISION=	2
 CATEGORIES=	games java
 
 MAINTAINER=	me@tsundoku.ne.jp
@@ -11,7 +12,7 @@ LICENSE_FILE=	${WRKSRC}/COPYING.md
 
 RUN_DEPENDS=	lwjgl>=2.9.3:games/lwjgl
 
-USES=		cmake compiler:c++14-lang java qt:5
+USES=		cmake compiler:c++14-lang cpe java qt:5
 USE_GITHUB=	yes
 GH_ACCOUNT=	MultiMC
 GH_PROJECT=	MultiMC5

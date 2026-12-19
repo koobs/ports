@@ -1,5 +1,5 @@
-TIMESTAMP = 1750415150
-SHA256 (go/devel_gopls/gopls-v0.19.1/v0.19.1.mod) = 7da7bbfa0ce693c99c9c702128a70354650253dea30c3ccc5758eb3cedfc87c0
-SIZE (go/devel_gopls/gopls-v0.19.1/v0.19.1.mod) = 968
-SHA256 (go/devel_gopls/gopls-v0.19.1/v0.19.1.zip) = efbbc9557c26d51edbabd674e4eaaa8ca881e508554a35affc609f3b132eb0d1
-SIZE (go/devel_gopls/gopls-v0.19.1/v0.19.1.zip) = 2270401
+TIMESTAMP = 1797092301
+SHA256 (go/devel_gopls/gopls-v0.25.0/v0.25.0.mod) = ef79fd3d52a93399349ed3c34ac732b24ef17dc2c09fb34521d3c90ae2fd7d91
+SIZE (go/devel_gopls/gopls-v0.25.0/v0.25.0.mod) = 1295
+SHA256 (go/devel_gopls/gopls-v0.25.0/v0.25.0.zip) = 07e7a834cfa319a379f66e178a82937980c58f740154ab760e8dde905f2bd809
+SIZE (go/devel_gopls/gopls-v0.25.0/v0.25.0.zip) = 2645336

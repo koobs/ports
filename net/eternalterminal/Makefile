@@ -1,7 +1,6 @@
 PORTNAME=	eternalterminal
 DISTVERSIONPREFIX=	et-v
-DISTVERSION=	6.2.9
-PORTREVISION=	8
+DISTVERSION=	7.1.1
 CATEGORIES=	net
 
 MAINTAINER=	eduardo@FreeBSD.org
@@ -11,16 +10,18 @@ WWW=		https://eternalterminal.dev/
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BROKEN_FreeBSD_13=	OpenSSL versions prior to 3.0.0 are not supported
-
-LIB_DEPENDS=	libprotobuf.so:devel/protobuf \
+LIB_DEPENDS=	libabsl_log_internal_check_op.so:devel/abseil \
+		libprotobuf.so:devel/protobuf \
 		libsodium.so:security/libsodium \
 		libunwind.so:devel/libunwind
 
-USES=		cmake ssl
+USES=		cmake:testing cpe ssl
 USE_GITHUB=	yes
 GH_ACCOUNT=	MisterTea
 GH_PROJECT=	EternalTerminal
+
+CPE_VENDOR=	eternal_terminal_project
+CPE_PRODUCT=	eternal_terminal
 
 CMAKE_ON=	DISABLE_VCPKG
 CMAKE_OFF=	BUILD_TESTING
@@ -36,11 +37,7 @@ post-install:
 		${STAGEDIR}${PREFIX}/etc/etserver/et.cfg.sample
 	${INSTALL_SCRIPT} ${WRKSRC}/rc.d/etserver \
 		${STAGEDIR}${PREFIX}/etc/rc.d
-
-do-test:
-	@cd ${BUILD_WRKSRC} && \
-		${SETENVI} ${WRK_ENV} ${CONFIGURE_ENV} ${CMAKE_BIN} ${CMAKE_ARGS} -DBUILD_TESTING:BOOL=ON ${CMAKE_SOURCE_PATH} && \
-		${SETENVI} ${WRK_ENV} ${MAKE_ENV} ${MAKE_CMD} ${MAKE_ARGS} ${ALL_TARGET} && \
-		ctest -C ${CMAKE_BUILD_TYPE} ${_MAKE_JOBS}
+	# et1.cmd is the Windows batch version of the et1 wrapper, installed unconditionally
+	${RM} ${STAGEDIR}${PREFIX}/bin/et1.cmd
 
 .include <bsd.port.mk>

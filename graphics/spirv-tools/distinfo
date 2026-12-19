@@ -1,5 +1,5 @@
-TIMESTAMP = 1750708773
-SHA256 (KhronosGroup-SPIRV-Tools-v2025.3.rc1_GH0.tar.gz) = efcb234aaf9963af4dded380b660d1ea3482d94b82e9dcb9be6e39b610ea82d6
-SIZE (KhronosGroup-SPIRV-Tools-v2025.3.rc1_GH0.tar.gz) = 3335092
-SHA256 (KhronosGroup-SPIRV-Headers-1.5.4.raytracing.fixed-430-g2a611a9_GH0.tar.gz) = f88c4918fc307c406b03587689bec0b7b5aaf9539955d3ee7a698342c2c52e8e
-SIZE (KhronosGroup-SPIRV-Headers-1.5.4.raytracing.fixed-430-g2a611a9_GH0.tar.gz) = 538631
+TIMESTAMP = 1796727909
+SHA256 (KhronosGroup-SPIRV-Tools-v2026.5_GH0.tar.gz) = ae39751afefb074ada047871beae5dce488d5f0c1c8144e778e0518db5fc8fca
+SIZE (KhronosGroup-SPIRV-Tools-v2026.5_GH0.tar.gz) = 3617938
+SHA256 (KhronosGroup-SPIRV-Headers-v1.202609.0-16-gfb13794_GH0.tar.gz) = ff1e6957389af5a64910a18c67685a79416c539df788b2448edfa060840ffc0f
+SIZE (KhronosGroup-SPIRV-Headers-v1.202609.0-16-gfb13794_GH0.tar.gz) = 599351

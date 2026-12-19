@@ -1,5 +1,6 @@
 PORTNAME=	digdag
 DISTVERSION=	0.10.5.1
+PORTREVISION=	2
 CATEGORIES=	sysutils java
 MASTER_SITES=	https://github.com/treasure-data/digdag/releases/download/v${DISTVERSION}/ \
 		LOCAL/ehaupt
@@ -11,9 +12,11 @@ WWW=		https://www.digdag.io/
 
 LICENSE=	APACHE20
 
-USES=		java
+USES=		cpe java
 JAVA_VENDOR=	openjdk
 USE_RC_SUBR=	${PORTNAME}
+
+CPE_VENDOR=	treasuredata
 
 NO_ARCH=	yes
 NO_BUILD=	yes

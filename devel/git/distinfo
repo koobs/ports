@@ -1,7 +1,7 @@
-TIMESTAMP = 1751994170
-SHA256 (git-2.50.1.tar.xz) = 7e3e6c36decbd8f1eedd14d42db6674be03671c2204864befa2a41756c5c8fc4
-SIZE (git-2.50.1.tar.xz) = 7880972
-SHA256 (git-manpages-2.50.1.tar.xz) = 7dd86882bbc22bef8852924de96b9cb378aad8532089e301c82093da3e7c5478
-SIZE (git-manpages-2.50.1.tar.xz) = 598416
-SHA256 (git-htmldocs-2.50.1.tar.xz) = d15ccd1518b822e317d14b63de4444bb288909294f117cbbfa385c60ab739bca
-SIZE (git-htmldocs-2.50.1.tar.xz) = 1615796
+TIMESTAMP = 1794338167
+SHA256 (git-2.56.1.tar.xz) = f0b0bf89264b9bd2e1c640363e7529643989da76281600473c50745cd34a607f
+SIZE (git-2.56.1.tar.xz) = 8494608
+SHA256 (git-manpages-2.56.1.tar.xz) = 6ea093f15745a9ac85fe1b1d4fe488413d54e68d0fcb10bab62f047f362cf6de
+SIZE (git-manpages-2.56.1.tar.xz) = 636072
+SHA256 (git-htmldocs-2.56.1.tar.xz) = e4ef5070b48658d72a301a69c72c7a227e6444258663ee8f93ddfa5ae9d6ff02
+SIZE (git-htmldocs-2.56.1.tar.xz) = 1741716

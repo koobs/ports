@@ -1,6 +1,5 @@
 PORTNAME=	libucl
-DISTVERSION=	0.9.2
-PORTREVISION=	1
+DISTVERSION=	0.10.0
 CATEGORIES=	textproc devel
 
 # implicit-approval+: bapt dvl
@@ -11,18 +10,19 @@ WWW=		https://github.com/vstakhov/libucl
 LICENSE=	BSD2CLAUSE
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-BROKEN_mips=		fails to link: undefined reference to '__sync_add_and_fetch_4'
-BROKEN_mips64=		fails to link: undefined reference to '__sync_add_and_fetch_4'
-
-USES=		autoreconf gmake libtool pathfix pkgconfig
+USES=		autoreconf cpe gmake libtool pathfix pkgconfig
 USE_GITHUB=	yes
 GH_ACCOUNT=	vstakhov
 USE_LDCONFIG=	yes
+
+CPE_VENDOR=	vstakhov
 
 GNU_CONFIGURE=	yes
 
 INSTALL_TARGET=	install-strip
 TEST_TARGET=	check
+
+CPPFLAGS=		-I../uthash
 
 CONFLICTS_INSTALL=	ucl
 

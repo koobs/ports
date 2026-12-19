@@ -1,12 +1,8 @@
 PORTNAME=	libjxl
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.11.1
+DISTVERSION=	0.13.0
 PORTREVISION=	1
 CATEGORIES=	graphics
-
-PATCH_SITES=	https://github.com/${GH_ACCOUNT}/${GH_PROJECT}/commit/
-PATCH_SITES+=	LOCAL/jbeich/${PORTNAME}_patches # backup
-PATCHFILES+=	d2411cebb0c3.patch:-p1 # https://github.com/libjxl/libjxl/pull/4007
 
 MAINTAINER=	jbeich@FreeBSD.org
 COMMENT=	JPEG XL reference encoder/decoder
@@ -23,8 +19,8 @@ USES=		cmake:testing compiler:c++11-lib cpe localbase:ldflags pkgconfig shared-m
 CPE_VENDOR=	${PORTNAME}_project
 USE_GITHUB=	yes
 USE_LDCONFIG=	yes
-GH_TUPLE=	libjxl:testdata:ff8d743:testdata/testdata \
-		webmproject:sjpeg:e5ab130:sjpeg/third_party/sjpeg \
+GH_TUPLE=	libjxl:testdata:73695d3:testdata/testdata \
+		webmproject:sjpeg:dd4d985:sjpeg/third_party/sjpeg \
 		${NULL}
 CMAKE_ON=	JPEGXL_ENABLE_PLUGINS
 CMAKE_ON+=	${AVX512 AVX512_SPR AVX512_ZEN4:L:S/^/JPEGXL_ENABLE_/}
@@ -51,7 +47,7 @@ JPEG_CMAKE_BOOL_OFF=	CMAKE_DISABLE_FIND_PACKAGE_JPEG
 JPEG_CMAKE_BOOL_OFF+=	JPEGXL_ENABLE_JPEGLI_LIBJPEG # XXX WITH_JPEG8, libmap.conf(5)
 
 LCMS2_LIB_DEPENDS=	liblcms2.so:graphics/lcms2
-LCMS2_GH_TUPLE_OFF=	jbeich:skcms:42030a7:skcms/third_party/skcms
+LCMS2_GH_TUPLE_OFF=	google:skcms:96d9171:skcms/third_party/skcms
 LCMS2_CMAKE_BOOL_OFF=	JPEGXL_ENABLE_SKCMS
 .if make(makesum)
 GH_TUPLE+=		${LCMS2_GH_TUPLE_OFF}

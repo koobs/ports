@@ -1,14 +1,17 @@
 PORTNAME=	audiowmark
 DISTVERSION=	0.6.5
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	audio
 MASTER_SITES=	https://github.com/swesterfeld/${PORTNAME}/releases/download/${DISTVERSION}/
+
+PATCH_SITES=	https://github.com/swesterfeld/audiowmark/commit/
+PATCHFILES=	c9d1f8ccb0da91954b3362a0652a8770259ade73.patch:-p1
 
 MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Audio and video watermarking tool
 WWW=		https://github.com/swesterfeld/audiowmark
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	${LOCALBASE}/include/fftw3.h:math/fftw3

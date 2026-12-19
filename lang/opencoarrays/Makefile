@@ -1,6 +1,6 @@
 PORTNAME=	opencoarrays
 DISTVERSION=	2.10.1
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	lang parallel
 
 MAINTAINER=	miguel@gocobachi.dev
@@ -9,8 +9,6 @@ WWW=		http://www.opencoarrays.org/
 
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
-
-BROKEN_aarch64=	lack of IEEE754 support in gcc causes "Cannot find an intrinsic module named 'ieee_arithmetic'", see bug #255890
 
 BUILD_DEPENDS=	bash:shells/bash
 RUN_DEPENDS=	bash:shells/bash
@@ -35,13 +33,11 @@ OPTIONS_DEFAULT=	MPICH
 OPTIONS_EXCLUDE_armv6=	MPICH
 OPTIONS_EXCLUDE_armv7=	MPICH
 OPTIONS_EXCLUDE_i386=	MPICH
-OPTIONS_EXCLUDE_mips=	MPICH
 OPTIONS_EXCLUDE_powerpc=	MPICH
 OPTIONS_EXCLUDE_powerpcspe=	MPICH
 OPTIONS_DEFAULT_armv6=	OPENMPI
 OPTIONS_DEFAULT_armv7=	OPENMPI
 OPTIONS_DEFAULT_i386=	OPENMPI
-OPTIONS_DEFAULT_mips=	OPENMPI
 OPTIONS_DEFAULT_powerpc=	OPENMPI
 OPTIONS_DEFAULT_powerpcspe=	OPENMPI
 

@@ -3,7 +3,7 @@ PORTVERSION=	8.4.1
 PORTREVISION=	2
 CATEGORIES=	lang tcl devel
 MASTER_SITES=	SF/${PORTNAME:tl}/TclX/${PORTVERSION}:tclx \
-    		http://core.tcl.tk/tclconfig/raw/:tclm4
+    		http://core.tcl-lang.org/tclconfig/raw/:tclm4
 DISTFILES=	tclx${PORTVERSION}${EXTRACT_SUFX}:tclx \
     		${TCLM4}:tclm4
 EXTRACT_ONLY=	tclx${PORTVERSION}${EXTRACT_SUFX}
@@ -20,7 +20,7 @@ LICENSE_PERMS=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
 WRKSRC=		${WRKDIR}/${PORTNAME:tl}${PORTVERSION:R}
 
-USES=		autoreconf alias tcl:tea tar:bzip2
+USES=		autoreconf tcl:tea tar:bzip2
 USE_LDCONFIG=	${PREFIX}/lib/tclx${PORTVERSION:R}
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS+=--enable-shared \

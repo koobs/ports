@@ -1,6 +1,6 @@
---- net/socket/tcp_socket_posix.cc.orig	2025-05-31 17:16:41 UTC
+--- net/socket/tcp_socket_posix.cc.orig	2026-10-31 12:09:36 UTC
 +++ net/socket/tcp_socket_posix.cc
-@@ -99,6 +99,17 @@ bool SetTCPKeepAlive(int fd, bool enable, int delay) {
+@@ -104,6 +104,17 @@ bool SetTCPKeepAlive(int fd, bool enable, int delay) {
        PLOG(ERROR) << "Failed to set TCP_KEEPALIVE on fd: " << fd;
        return false;
      }

@@ -1,5 +1,5 @@
 PORTNAME=	hare
-DISTVERSION=	0.25.2
+DISTVERSION=	0.26.0.1
 CATEGORIES=	devel
 MASTER_SITES=	https://git.sr.ht/~sircmpwn/${PORTNAME}/archive/${DISTVERSIONFULL}${EXTRACT_SUFX}?dummy=/
 PKGNAMESUFFIX=	-lang
@@ -12,7 +12,7 @@ LICENSE=	GPLv3 MPL20
 LICENSE_COMB=	multi
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-ONLY_FOR_ARCHS=	amd64 # aarch64 riscv64
+ONLY_FOR_ARCHS=	amd64 riscv64 # aarch64
 
 BUILD_DEPENDS=	harec:lang/harec \
 		qbe:devel/qbe \

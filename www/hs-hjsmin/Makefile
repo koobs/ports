@@ -6,12 +6,9 @@ MAINTAINER=	haskell@FreeBSD.org
 COMMENT=	Haskell implementation of a javascript minifier
 WWW=		https://github.com/erikd/hjsmin
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 
 USES=		cabal
-
-USE_LOCALE=	en_US.UTF-8
-
 USE_CABAL=	alex-3.5.3.0 \
 		ansi-terminal-1.1.2 \
 		ansi-terminal-types-1.1 \

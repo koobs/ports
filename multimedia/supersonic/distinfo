@@ -1,5 +1,5 @@
-TIMESTAMP = 1750194723
-SHA256 (go/multimedia_supersonic/supersonic-v0.16.0/v0.16.0.mod) = 3f166e3feaff7f35ae4dee785e031fc2415995df8c83bd023f163b9f012a2019
-SIZE (go/multimedia_supersonic/supersonic-v0.16.0/v0.16.0.mod) = 2849
-SHA256 (go/multimedia_supersonic/supersonic-v0.16.0/v0.16.0.zip) = 31ac2bac9797d3347e72adaaaf642ba4be33b61aac8ff9e94f84d4607d91de30
-SIZE (go/multimedia_supersonic/supersonic-v0.16.0/v0.16.0.zip) = 65420655
+TIMESTAMP = 1787290327
+SHA256 (go/multimedia_supersonic/supersonic-v0.22.1/v0.22.1.mod) = a605ffd115c276e7f5c789f12745f41daf7f80e2deff82696f737dc9c80227e5
+SIZE (go/multimedia_supersonic/supersonic-v0.22.1/v0.22.1.mod) = 3343
+SHA256 (go/multimedia_supersonic/supersonic-v0.22.1/v0.22.1.zip) = 3bd80c669df326a8186fe93c7ddbb5989950da1f5af2cb4dee9b0fb8bfbf8229
+SIZE (go/multimedia_supersonic/supersonic-v0.22.1/v0.22.1.zip) = 67355452

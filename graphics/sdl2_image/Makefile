@@ -1,6 +1,7 @@
 PORTNAME=	sdl2_image
 DISTVERSIONPREFIX=	release-
-DISTVERSION=	2.8.8
+DISTVERSION=	2.8.12
+PORTREVISION=	2
 CATEGORIES=	graphics
 
 MAINTAINER=	amdmi3@FreeBSD.org
@@ -10,8 +11,9 @@ WWW=		https://github.com/libsdl-org/SDL_image
 LICENSE=	ZLIB
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
-USES=		cmake sdl
+USES=		cmake cpe sdl
 USE_GITHUB=	yes
+CPE_VENDOR=	libsdl
 GH_ACCOUNT=	libsdl-org
 GH_PROJECT=	SDL_image
 USE_SDL=	sdl2
@@ -47,7 +49,6 @@ TEST_CONFIGURE_ENV=	LOCALBASE="${LOCALBASE}"
 TEST_LIB_DEPENDS=	libunwind.so:devel/libunwind
 TEST_TEST_TARGET=	test
 TEST_IMPLIES=		PNG JPEG  # does not build otherwise
-TEST_BROKEN=		does not build  # XXX: probably devel/sdl20 problem
 
 WEBP_LIB_DEPENDS=	libwebp.so:graphics/webp
 WEBP_CMAKE_BOOL=	SDL2IMAGE_WEBP

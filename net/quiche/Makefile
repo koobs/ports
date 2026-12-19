@@ -1,6 +1,6 @@
 PORTNAME=	quiche
-DISTVERSION=	0.24.2
-PORTREVISION=	2
+DISTVERSION=	0.24.5
+PORTREVISION=	11
 CATEGORIES=	net
 
 MAINTAINER=	junho.choi@gmail.com
@@ -12,11 +12,13 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 
 BUILD_DEPENDS=	git>0:devel/git
 
-USES=		cargo llvm:build,lib
+USES=		cargo cpe llvm:build,lib
 USE_GITHUB=	yes
 GH_ACCOUNT=	cloudflare
 GH_TUPLE=	google:boringssl:e1d6cd95a:boringssl/quiche/deps/boringssl
 USE_LDCONFIG=	yes
+
+CPE_VENDOR=	cloudflare
 
 CARGO_FEATURES=		ffi pkg-config-meta
 CARGO_BUILD=		yes
@@ -25,6 +27,10 @@ CARGO_TEST=		yes
 CARGO_TEST_ARGS+=	--all-targets
 
 MAKE_ENV+=	BORING_BSSL_RUST_CPPLIB=c++
+
+# BoringSSL ships no PowerPC assembly, so use the portable C implementations.
+CFLAGS_powerpc64le=	-DOPENSSL_NO_ASM
+CXXFLAGS_powerpc64le=	-DOPENSSL_NO_ASM
 
 RUSTFLAGS=	${ARCH:S/i386/YES/:C/^[a-z].*//:S/YES/-C target-feature=+sse,+sse2/} # add sse sse2 target-features only on i386
 

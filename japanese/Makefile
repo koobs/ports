@@ -5,7 +5,6 @@
     SUBDIR += FreeWnn-lib
     SUBDIR += FreeWnn-server
     SUBDIR += R-cran-zipangu
-    SUBDIR += Wnn6-lib
     SUBDIR += Wnn7-lib
     SUBDIR += a2ps
     SUBDIR += ack
@@ -47,12 +46,15 @@
     SUBDIR += edyvalue
     SUBDIR += eijiro-fpw
     SUBDIR += epwutil
-    SUBDIR += eterm
     SUBDIR += fcitx-anthy
-    SUBDIR += fcitx-mozc
     SUBDIR += fcitx-skk
     SUBDIR += fcitx5-anthy
     SUBDIR += fcitx5-cskk
+    SUBDIR += fcitx5-hazkey
+    SUBDIR += fcitx5-karukan
+    SUBDIR += fcitx5-mozc
+    SUBDIR += fcitx5-mozc3
+    SUBDIR += fcitx5-skk
     SUBDIR += flower-fpw
     SUBDIR += foldoc-fpw
     SUBDIR += font-aozoramincho
@@ -92,9 +94,7 @@
     SUBDIR += font-moralerspace
     SUBDIR += font-moralerspace-hw
     SUBDIR += font-moralerspace-hwjpdoc
-    SUBDIR += font-moralerspace-hwnf
     SUBDIR += font-moralerspace-jpdoc
-    SUBDIR += font-moralerspace-nf
     SUBDIR += font-motoya-al
     SUBDIR += font-mplus-bitmap
     SUBDIR += font-mplus-ipa
@@ -129,6 +129,7 @@
     SUBDIR += hns
     SUBDIR += ibus-anthy
     SUBDIR += ibus-mozc
+    SUBDIR += ibus-mozc3
     SUBDIR += ibus-skk
     SUBDIR += icanna
     SUBDIR += ipadic
@@ -164,7 +165,6 @@
     SUBDIR += lynx
     SUBDIR += lynx-current
     SUBDIR += man
-    SUBDIR += man-doc
     SUBDIR += mecab
     SUBDIR += mecab-ipadic
     SUBDIR += mecab-ipadic-eucjp
@@ -176,8 +176,12 @@
     SUBDIR += migemo.el
     SUBDIR += mime_pls
     SUBDIR += mozc-el
+    SUBDIR += mozc-modeless
     SUBDIR += mozc-server
     SUBDIR += mozc-tool
+    SUBDIR += mozc3-el
+    SUBDIR += mozc3-server
+    SUBDIR += mozc3-tool
     SUBDIR += multiskkserv
     SUBDIR += mypaedia-fpw-package
     SUBDIR += namazu2
@@ -191,7 +195,6 @@
     SUBDIR += ngraph-fonts
     SUBDIR += nkf
     SUBDIR += open_jtalk
-    SUBDIR += p5-2chproxy
     SUBDIR += p5-Date-Japanese-Era
     SUBDIR += p5-Date-Japanese-Holiday
     SUBDIR += p5-DateTime-Calendar-Japanese-Era
@@ -223,10 +226,12 @@
     SUBDIR += plain2
     SUBDIR += plan
     SUBDIR += prn-ps
+    SUBDIR += proxy2ch
     SUBDIR += py-SudachiPy
     SUBDIR += py-fugashi
     SUBDIR += py-ipadic
     SUBDIR += py-jaconv
+    SUBDIR += py-mojimoji
     SUBDIR += py-unidic
     SUBDIR += qkc
     SUBDIR += qolibri
@@ -254,13 +259,11 @@
     SUBDIR += seaside
     SUBDIR += sj3-lib
     SUBDIR += sj3-server
-    SUBDIR += skk
     SUBDIR += skk-jawiki
     SUBDIR += skk-jisyo
     SUBDIR += skk-jisyo-cdb
     SUBDIR += skk-tools
     SUBDIR += skkinput
-    SUBDIR += skkinput3
     SUBDIR += skkserv
     SUBDIR += slimeforest
     SUBDIR += slrn
@@ -270,6 +273,7 @@
     SUBDIR += srd-fpw-package
     SUBDIR += sudachi
     SUBDIR += suicavalue
+    SUBDIR += tc
     SUBDIR += tdiary
     SUBDIR += tegaki-zinnia-japanese
     SUBDIR += tex-ptex
@@ -280,7 +284,9 @@
     SUBDIR += tomoe
     SUBDIR += uim-anthy-unicode
     SUBDIR += uim-mozc
+    SUBDIR += uim-mozc3
     SUBDIR += uim-tomoe-gtk
+    SUBDIR += unidic-to-mozc
     SUBDIR += vera-fpw
     SUBDIR += vftool
     SUBDIR += w3m
@@ -289,7 +295,6 @@
     SUBDIR += wdic-fpw
     SUBDIR += web1913-fpw
     SUBDIR += webalizer
-    SUBDIR += wnn7egg
     SUBDIR += wordnet-fpw
     SUBDIR += wordpress
     SUBDIR += wwasw-fpw

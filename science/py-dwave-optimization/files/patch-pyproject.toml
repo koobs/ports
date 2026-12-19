@@ -1,13 +1,28 @@
---- pyproject.toml.orig	2024-07-15 16:16:29 UTC
+--- pyproject.toml.orig	2026-10-31 02:10:19 UTC
 +++ pyproject.toml
-@@ -1,8 +1,8 @@ requires = [
+@@ -1,9 +1,9 @@ requires = [
  [build-system]
  requires = [
--    "cython==3.0.8",
-+    "cython>=3.0.8",
-     'numpy==1.19.0;python_version<"3.9"',  # C API for numpy.random
--    'oldest-supported-numpy;python_version>="3.9"',
-+    'numpy;python_version>="3.9"',
-     "setuptools>=46.4.0",
-     "setuptools_dso>=2.10,<3.0;platform_system != 'Windows'",  # On Windows we don't distribute a dynamic library
-     "wheel>=0.30.0",
+     # Same as dependency-groups.build, last refreshed August 2026
+-    "cython~=3.2.0",
+-    "meson~=1.12.0",
+-    "meson-python~=0.20.0",
++    "cython>=3.2.0",
++    "meson>=1.10.2",
++    "meson-python>=0.18.0",
+     "ninja~=1.13.0",
+ ]
+ build-backend = 'mesonpy'
+@@ -61,9 +61,9 @@ build = [
+ ]
+ build = [
+     # Same as build-system.requires
+-    "cython~=3.2.0",
+-    "meson~=1.12.0",
+-    "meson-python~=0.20.0",
++    "cython>=3.2.0",
++    "meson>=1.10.2",
++    "meson-python>=0.18.0",
+     "ninja~=1.13.0",
+ ]
+ blas-build = [

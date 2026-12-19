@@ -1,6 +1,6 @@
---- base/system/sys_info.cc.orig	2025-03-09 21:38:10 UTC
+--- base/system/sys_info.cc.orig	2026-10-31 12:09:36 UTC
 +++ base/system/sys_info.cc
-@@ -224,7 +224,7 @@ std::string SysInfo::SocManufacturer() {
+@@ -247,7 +247,7 @@ std::string SysInfo::SocManufacturer() {
  #endif
  
  void SysInfo::GetHardwareInfo(base::OnceCallback<void(HardwareInfo)> callback) {

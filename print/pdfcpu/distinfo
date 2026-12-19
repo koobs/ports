@@ -1,5 +1,5 @@
-TIMESTAMP = 1748512452
-SHA256 (go/print_pdfcpu/pdfcpu-v0.11.0/v0.11.0.mod) = db5871d3eb47a101042473138f41828f52b6ad8c175e08e95f518a145d99a107
-SIZE (go/print_pdfcpu/pdfcpu-v0.11.0/v0.11.0.mod) = 404
-SHA256 (go/print_pdfcpu/pdfcpu-v0.11.0/v0.11.0.zip) = 6b8629f95990ad1a5332e01fc6e9122b174cbd759c0b2feb48282587c3c83b0f
-SIZE (go/print_pdfcpu/pdfcpu-v0.11.0/v0.11.0.zip) = 274967380
+TIMESTAMP = 1793352367
+SHA256 (go/print_pdfcpu/pdfcpu-v0.16.4/v0.16.4.mod) = 84cafa715bb4f153155f4f6824b1dbe5bac7f4e3a915af753a7ba51b0c85e1e6
+SIZE (go/print_pdfcpu/pdfcpu-v0.16.4/v0.16.4.mod) = 515
+SHA256 (go/print_pdfcpu/pdfcpu-v0.16.4/v0.16.4.zip) = 7845e9cffe069fcd7e7be32d1abbbb11553ea8a1ba8e062a5542ad4ee12aa2a2
+SIZE (go/print_pdfcpu/pdfcpu-v0.16.4/v0.16.4.zip) = 17471068

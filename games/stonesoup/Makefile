@@ -1,5 +1,5 @@
 PORTNAME=	stonesoup
-DISTVERSION=	0.33.1
+DISTVERSION=	0.35.0
 CATEGORIES=	games
 
 MAINTAINER=	fuz@FreeBSD.org
@@ -15,8 +15,11 @@ FLAVORS=	console sdl
 FLAVOR?=	${FLAVORS[1]}
 sdl_PKGNAMESUFFIX=	-sdl
 
-USES=		bison compiler:c++11-lib gmake lua:51 perl5 pkgconfig \
+USES=		bison compiler:c++11-lib cpe gmake lua:54 perl5 pkgconfig \
 		python:build shebangfix sqlite tar:xz
+
+CPE_VENDOR=	dungeon_crawl_stone_soup_project
+CPE_PRODUCT=	dungeon_crawl_stone_soup
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	crawl
@@ -43,7 +46,7 @@ MAKE_ARGS=	prefix=${PREFIX} \
 		FORCE_CXX=${CXX} \
 		GAME=${GAME} \
 		INSTALL_UGRP=root:games \
-		LUA_PACKAGE=lua-5.1 \
+		LUA_PACKAGE=lua-5.4 \
 		NO_AUTO_OPT=YesPlease \
 		NO_OPTIMIZE=YesPlease \
 		NO_TRY_GOLD=YesPlease \

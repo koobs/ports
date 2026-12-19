@@ -1,5 +1,5 @@
 PORTNAME=	dragonfly
-PORTVERSION=	1.4.1
+PORTVERSION=	1.4.2
 CATEGORIES=	graphics rubygems
 MASTER_SITES=	RG
 
@@ -16,7 +16,9 @@ RUN_DEPENDS=	rubygem-addressable>=2.3<3:www/rubygem-addressable \
 		rubygem-ostruct>=0.6<1:devel/rubygem-ostruct \
 		rubygem-rack>=1.3,3:www/rubygem-rack
 
-USES=		gem shebangfix
+USES=		cpe gem shebangfix
+
+CPE_VENDOR=	dragonfly_project
 
 NO_ARCH=	yes
 

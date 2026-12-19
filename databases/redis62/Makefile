@@ -1,17 +1,21 @@
 PORTNAME=	redis
-DISTVERSION=	6.2.19
+DISTVERSION=	6.2.24
+PORTREVISION=	2
 CATEGORIES=	databases
 MASTER_SITES=	https://download.redis.io/releases/
 PKGNAMESUFFIX=	62
 
-MAINTAINER=	yasu@FreeBSD.org
+MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Persistent key-value database with built-in net interface
 WWW=		https://redis.io/
 
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES+=		compiler:c11 cpe gmake tcl:test
+DEPRECATED=	Upstream END of life reaches on 2027-04-01
+EXPIRATION_DATE=	2027-04-01
+
+USES+=		compiler:c11 cpe gmake tcl:test,86
 CPE_VENDOR=	redislabs
 CPE_PRODUCT=	redis
 USE_RC_SUBR=	redis sentinel
@@ -21,7 +25,7 @@ MAKE_ENV=	OPTIMIZATION= \
 
 LDFLAGS+=	-lpthread -lm -lexecinfo
 
-CONFLICTS_INSTALL=	redis redis-devel redis72 redis74
+CONFLICTS_INSTALL=	redis redis-devel redis72 redis74 redis80
 
 PORTSCOUT=	limit:^6\.2
 SUB_FILES=	pkg-message

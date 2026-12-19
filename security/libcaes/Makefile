@@ -1,5 +1,5 @@
 PORTNAME=	libcaes
-DISTVERSION=	alpha-20240413
+DISTVERSION=	alpha-20261028
 CATEGORIES=	security
 MASTER_SITES=	https://github.com/libyal/libcaes/releases/download/${PORTVERSION:E}/ \
 		LOCAL/antoine
@@ -9,7 +9,9 @@ COMMENT=	Library to support cross-platform AES encryption
 WWW=		https://github.com/libyal/libcaes
 
 LICENSE=	LGPL3+
-LICENSE_FILE=	${WRKSRC}/COPYING
+LICENSE_FILE=	${WRKSRC}/COPYING.LESSER
+
+BUILD_DEPENDS=	${PY_SETUPTOOLS}
 
 GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=${PREFIX}/share

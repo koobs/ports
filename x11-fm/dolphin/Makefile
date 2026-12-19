@@ -19,16 +19,14 @@ USES=		cmake compiler:c++11-lib desktop-file-utils gettext kde:6 qt:6 \
 USE_KDE=	activities attica auth baloo baloo-widgets bookmarks codecs \
 		completion config configwidgets coreaddons crash dbusaddons \
 		itemmodels itemviews jobwidgets kcmutils kde-cli-tools kio \
-		newstuff notifications parts phonon service solid sonnet \
+		newstuff notifications parts service solid sonnet \
 		texteditor textwidgets userfeedback widgetsaddons windowsystem \
 		xmlgui \
 		doctools:build ecm:build
 USE_QT=		base imageformats:run
 USE_XORG=	x11
 
-SHLIB_VER=	6.0.0
-PLIST_SUB+=	SHLIB_VER="${SHLIB_VER}" \
-		SHLIB_SHVER="${SHLIB_VER:R:R}"
+PLIST_SUB+=	SHLIB_SHVER=6
 
 OPTIONS_DEFINE=	DOCS
 

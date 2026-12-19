@@ -1,5 +1,5 @@
---- libbeat/autodiscover/providers/docker/docker.go.orig	2024-07-09 00:00:36.000000000 +0200
-+++ libbeat/autodiscover/providers/docker/docker.go	2024-07-13 21:40:25.908849000 +0200
+--- libbeat/autodiscover/providers/docker/docker.go.orig	2026-08-26 15:33:57 UTC
++++ libbeat/autodiscover/providers/docker/docker.go
 @@ -15,7 +15,7 @@
  // specific language governing permissions and limitations
  // under the License.
@@ -9,12 +9,12 @@
  
  package docker
  
-@@ -32,7 +32,7 @@
+@@ -33,7 +33,7 @@ import (
  	"github.com/elastic/beats/v7/libbeat/common"
  
- 	"github.com/elastic/elastic-agent-autodiscover/bus"
--	"github.com/elastic/elastic-agent-autodiscover/docker"
-+	docker "github.com/elastic/elastic-agent-autodiscover/docker"
- 	"github.com/elastic/elastic-agent-autodiscover/utils"
+ 	"github.com/elastic/beats/v7/pkg/autodiscover/bus"
+-	"github.com/elastic/beats/v7/pkg/autodiscover/docker"
++	docker "github.com/elastic/beats/v7/pkg/autodiscover/docker"
+ 	"github.com/elastic/beats/v7/pkg/autodiscover/utils"
  	"github.com/elastic/elastic-agent-libs/config"
  	"github.com/elastic/elastic-agent-libs/keystore"

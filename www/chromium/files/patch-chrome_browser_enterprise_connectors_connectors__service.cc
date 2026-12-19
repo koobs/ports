@@ -1,6 +1,6 @@
---- chrome/browser/enterprise/connectors/connectors_service.cc.orig	2025-07-02 06:08:04 UTC
+--- chrome/browser/enterprise/connectors/connectors_service.cc.orig	2026-11-11 14:44:17 UTC
 +++ chrome/browser/enterprise/connectors/connectors_service.cc
-@@ -449,7 +449,7 @@ policy::PolicyScope ConnectorsService::GetPolicyScope(
+@@ -327,7 +327,7 @@ policy::PolicyScope ConnectorsService::GetPolicyScope(
  bool ConnectorsService::ConnectorsEnabled() const {
    Profile* profile = Profile::FromBrowserContext(context_);
  

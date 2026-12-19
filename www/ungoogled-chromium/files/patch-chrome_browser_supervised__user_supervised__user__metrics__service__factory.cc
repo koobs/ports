@@ -1,7 +1,7 @@
---- chrome/browser/supervised_user/supervised_user_metrics_service_factory.cc.orig	2025-01-25 09:34:31 UTC
+--- chrome/browser/supervised_user/supervised_user_metrics_service_factory.cc.orig	2026-11-30 23:13:45 UTC
 +++ chrome/browser/supervised_user/supervised_user_metrics_service_factory.cc
-@@ -14,7 +14,7 @@
- #include "components/supervised_user/core/browser/supervised_user_service.h"
+@@ -16,7 +16,7 @@
+ #include "components/supervised_user/core/browser/supervised_user_metrics_service.h"
  #include "content/public/browser/browser_context.h"
  
 -#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
@@ -9,8 +9,8 @@
  #include "chrome/browser/supervised_user/linux_mac_windows/supervised_user_extensions_metrics_delegate_impl.h"
  #endif
  
-@@ -62,7 +62,7 @@ SupervisedUserMetricsServiceFactory::BuildServiceInsta
-   std::unique_ptr<supervised_user::SupervisedUserMetricsService ::
+@@ -71,7 +71,7 @@ SupervisedUserMetricsServiceFactory::BuildServiceInsta
+   std::unique_ptr<SupervisedUserMetricsService::
                        SupervisedUserMetricsServiceExtensionDelegate>
        extensions_metrics_delegate = nullptr;
 -#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)

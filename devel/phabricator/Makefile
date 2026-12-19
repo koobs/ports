@@ -1,6 +1,6 @@
 PORTNAME=	phabricator
-PORTVERSION=	20211218
-PORTREVISION=	5
+PORTVERSION=	20231113
+PORTREVISION=	1
 CATEGORIES=	devel
 PKGNAMESUFFIX=	${PHP_PKGNAMESUFFIX}
 
@@ -11,15 +11,19 @@ WWW=		https://www.phacility.com/phabricator/
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
+DEPRECATED=	Discontinued, use devel/phorgeit-phorge instead
+EXPIRATION_DATE=2026-12-31
+
 RUN_DEPENDS=	arcanist-lib${PHP_PKGNAMESUFFIX}>=20210113_4:devel/arcanist-lib@${PHP_FLAVOR} \
 		git:devel/git
 
 USES=		cpe dos2unix php:cli,flavors shebangfix
+IGNORE_WITH_PHP=	85 86
 CPE_VENDOR=	phacility
 DOS2UNIX_FILES=	externals/phpmailer/class.smtp.php externals/phpqrcode/phpqrcode.php
 USE_GITHUB=	yes
 GH_ACCOUNT=	phacility
-GH_TAGNAME=	dec9522
+GH_TAGNAME=	5720a38
 USE_PHP=	ctype curl fileinfo filter iconv mbstring mysqli pcntl posix \
 		zip
 USE_RC_SUBR=	phd

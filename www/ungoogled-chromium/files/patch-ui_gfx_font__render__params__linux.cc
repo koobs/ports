@@ -1,4 +1,4 @@
---- ui/gfx/font_render_params_linux.cc.orig	2025-03-09 21:38:10 UTC
+--- ui/gfx/font_render_params_linux.cc.orig	2026-08-13 07:41:05 UTC
 +++ ui/gfx/font_render_params_linux.cc
 @@ -24,7 +24,7 @@
  #include "ui/gfx/linux/fontconfig_util.h"
@@ -9,7 +9,7 @@
  #include "ui/linux/linux_ui.h"
  #endif
  
-@@ -222,7 +222,7 @@ FontRenderParams GetFontRenderParams(const FontRenderP
+@@ -237,7 +237,7 @@ FontRenderParams GetFontRenderParams(const FontRenderP
  
    // Start with the delegate's settings, but let Fontconfig have the final say.
    FontRenderParams params;

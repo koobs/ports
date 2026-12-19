@@ -1,6 +1,5 @@
 PORTNAME=	distlib
-DISTVERSION=	0.3.9
-PORTREVISION=	1
+DISTVERSION=	0.4.4
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -21,5 +20,7 @@ USE_PYTHON=	pep517 autoplist pytest # few tests fail intermittently, see https:/
 NO_ARCH=	yes
 
 TEST_ENV=	PYTHONHASHSEED=0 # needed for tests to succeed
+
+# tests as of 0.4.4: 2 failed, 257 passed in 20+s (known intermittent failures, see https://github.com/pypa/distlib/issues/205)
 
 .include <bsd.port.mk>

@@ -1,24 +1,23 @@
 PORTNAME=	epazote
-PORTVERSION=	2.1.2
-PORTREVISION=	27
+PORTVERSION=	5.2.0
+PORTREVISION=	1
 CATEGORIES=	sysutils
 
 MAINTAINER=	nbari@tequila.io
 COMMENT=	Automated HTTP (microservices) supervisor
-WWW=		https://epazote.io
+WWW=		https://epazote.io \
+		https://github.com/epazote/epazote
 
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go
+USES=		cargo
+
+# Mk/Features/lto.mk forces panic=abort. epazote refuses that: a panicking
+# service task must unwind, and Drop must still reap timed-out commands.
+WITHOUT_LTO=	yes
 
 USE_GITHUB=	yes
-GH_TUPLE=	epazote:scheduler:0.1.0:scheduler/vendor/github.com/epazote/scheduler \
-		go-yaml:yaml:cd8b52f:yaml/vendor/github.com/go-yaml/yaml
-GH_SUBDIR=	src/github.com/${PORTNAME}/${PORTNAME}
-
-GO_BUILDFLAGS=	-ldflags "-X main.version=${PORTVERSION}"
-GO_TARGET=	./cmd/epazote
 
 PLIST_FILES=	bin/epazote
 

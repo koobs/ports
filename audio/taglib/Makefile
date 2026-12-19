@@ -1,5 +1,6 @@
 PORTNAME=	taglib
-DISTVERSION=	2.1.1
+DISTVERSION=	2.3.2
+PORTREVISION=	1
 CATEGORIES=	audio
 MASTER_SITES=	https://github.com/${PORTNAME}/${PORTNAME}/releases/download/v${DISTVERSION}/ \
 		https://taglib.org/releases/
@@ -19,7 +20,6 @@ TEST_DEPENDS=	cppunit-config:devel/cppunit
 USES=		cmake:testing compiler:c++17-lang cpe pathfix
 USE_LDCONFIG=	yes
 
-CMAKE_ARGS=	-DCMAKE_CXX_VISIBILITY_PRESET=hidden
 CMAKE_ON=	VISIBILITY_HIDDEN
 CMAKE_OFF=	BUILD_TESTING
 

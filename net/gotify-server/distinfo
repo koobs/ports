@@ -1,7 +1,7 @@
-TIMESTAMP = 1748321011
-SHA256 (go/net_gotify-server/server/gotify-server-yarn-offline-cache-2.6.3.tar.gz) = 6d25f0d1d4501c79bc18067078643d80554e2839361fc795cb153fea1f8b0a55
-SIZE (go/net_gotify-server/server/gotify-server-yarn-offline-cache-2.6.3.tar.gz) = 54031121
-SHA256 (go/net_gotify-server/server/v2.6.3.mod) = f365848732e5f9711d130a4ef355c225ef0a7550b777874895a287fd9fb3be8a
-SIZE (go/net_gotify-server/server/v2.6.3.mod) = 2119
-SHA256 (go/net_gotify-server/server/v2.6.3.zip) = e79d170cbbb3dcfecddb2793896186d56521a6be3dfbf8fac3ac42c831b90b9d
-SIZE (go/net_gotify-server/server/v2.6.3.zip) = 728447
+TIMESTAMP = 1796452400
+SHA256 (go/net_gotify-server/gotify-server-v3.2.0_GH0/gotify-server-yarn-offline-cache-3.2.0.tar.gz) = 7ea38ffb8ab09b8b727678e9e700e8c1ff596b05656ba6130c3a42065d9add91
+SIZE (go/net_gotify-server/gotify-server-v3.2.0_GH0/gotify-server-yarn-offline-cache-3.2.0.tar.gz) = 223858865
+SHA256 (go/net_gotify-server/gotify-server-v3.2.0_GH0/go.mod) = 0f64770c7457206c511e18250d7e3ac9b9738a06a11e3424263637dbce1278e2
+SIZE (go/net_gotify-server/gotify-server-v3.2.0_GH0/go.mod) = 3665
+SHA256 (go/net_gotify-server/gotify-server-v3.2.0_GH0/gotify-server-v3.2.0_GH0.tar.gz) = 01ea264aac7ac98f527a9417e14eb86eac37a20ec4835e1fed5f3ecdd7650aa0
+SIZE (go/net_gotify-server/gotify-server-v3.2.0_GH0/gotify-server-v3.2.0_GH0.tar.gz) = 557845

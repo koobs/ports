@@ -1,6 +1,5 @@
 PORTNAME=	uv
-DISTVERSION=	0.7.13
-PORTREVISION=	1
+DISTVERSION=	0.13.15
 CATEGORIES=	devel
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -14,15 +13,12 @@ LICENSE_COMB=	dual
 LICENSE_FILE_APACHE20=	${WRKSRC}/LICENSE-APACHE
 LICENSE_FILE_MIT=	${WRKSRC}/LICENSE-MIT
 
-BROKEN_armv7=	compilation fails: rustc-LLVM ERROR: out of memory
-BROKEN_i386=	compilation of the libopenssl_sys-abc7d27a34743709 crate fails: ld: error: undefined symbol: __atomic_is_lock_free, etc
+LIB_DEPENDS=	libzstd.so:archivers/zstd
 
-LIB_DEPENDS=	libgit2.so:devel/libgit2 \
-		libssh2.so:security/libssh2 \
-		libzstd.so:archivers/zstd
-
-USES=		cargo gmake localbase perl5 pkgconfig
+USES=		cargo cpe gmake localbase perl5 pkgconfig
 USE_PERL5=	build
+
+CPE_VENDOR=	astral
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	astral-sh
@@ -30,11 +26,30 @@ GH_ACCOUNT=	astral-sh
 OPENSSLINC=	/usr/include
 OPENSSLLIB=	/usr/lib
 
-PROGS=		uv uvx
+RUSTFLAGS+=	-C link-args=-Wl,-rpath=${LOCALBASE}/lib
+CARGO_INSTALL=	no
+
+PROGS=		uv \
+		uvx \
+		uv-build \
+		uv-globfilter
 
 PLIST_FILES=	${PROGS:S/^/bin\//}
 
 PORTSCOUT=	limit:.*\..*$$ # prevent tags like perma-39
+
+.include <bsd.port.pre.mk>
+
+.if ${ARCH:Marmv?}
+LTO_UNSAFE=	yes
+CARGO_ENV+=	CARGO_PROFILE_RELEASE_LTO=false
+.endif
+
+post-patch:
+	@${REINPLACE_CMD} -e 's|/etc/uv|${PREFIX}/etc/uv|g' \
+		-e 's|/etc/xdg|${PREFIX}/etc/xdg|g' \
+		${WRKSRC}/crates/uv-dirs/src/lib.rs \
+		${WRKSRC}/crates/uv-settings/src/settings.rs
 
 do-install:
 # workaround for error: found a virtual manifest at `xx` instead of a package manifest
@@ -44,4 +59,4 @@ do-install:
 		${STAGEDIR}${PREFIX}/bin
 .endfor
 
-.include <bsd.port.mk>
+.include <bsd.port.post.mk>

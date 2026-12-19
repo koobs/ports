@@ -1,4 +1,4 @@
---- fdbserver/fdbserver.actor.cpp.orig	2024-01-17 13:58:04 UTC
+--- fdbserver/fdbserver.actor.cpp.orig	2025-01-15 16:19:53 UTC
 +++ fdbserver/fdbserver.actor.cpp
 @@ -84,7 +84,11 @@
  #if defined(__linux__) || defined(__FreeBSD__)
@@ -12,7 +12,7 @@
  #ifdef ALLOC_INSTRUMENTATION
  #include <cxxabi.h>
  #endif
-@@ -2238,9 +2242,14 @@ int main(int argc, char* argv[]) {
+@@ -2244,9 +2248,14 @@ int main(int argc, char* argv[]) {
  			f = result;
  		} else if (role == ServerRole::FlowProcess) {
  			TraceEvent(SevDebug, "StartingFlowProcess").detail("From", "fdbserver");

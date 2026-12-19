@@ -1,4 +1,8 @@
---- cmake/SearchForStuff.cmake.orig	2025-06-23 10:47:03 UTC
+Backport [1] to fix build with Qt 6.10.
+
+[1] https://github.com/PCSX2/pcsx2/commit/8dffc857079e942ca77b091486c20c3c6530e4ed
+
+--- cmake/SearchForStuff.cmake.orig	2025-06-29 19:47:12 UTC
 +++ cmake/SearchForStuff.cmake
 @@ -1,6 +1,8 @@
  #-------------------------------------------------------------------------------

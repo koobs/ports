@@ -1,6 +1,6 @@
 PORTNAME=	librsvg
-DISTVERSION=	2.60.0
-PORTREVISION=	4
+DISTVERSION=	2.63.4
+PORTREVISION=	2
 CATEGORIES=	graphics gnome
 MASTER_SITES=	GNOME
 PKGNAMESUFFIX=	2-rust
@@ -40,21 +40,21 @@ CARGO_TEST=	no
 
 CONFIGURE_ENV=  ${CARGO_ENV}
 MAKE_ENV=       ${CARGO_ENV}
+MESON_ARGS=	-Dpixbuf-loader=enabled
 
-OPTIONS_DEFINE=	DOCS TESTS VALA
+OPTIONS_DEFINE=		DOCS TESTS VAPI
+OPTIONS_DEFAULT=	VAPI
+OPTIONS_SUB=		yes
 
 DOCS_BUILD_DEPENDS=	gi-docgen:textproc/py-gi-docgen
 DOCS_MESON_ENABLED=	docs
 
 TESTS_MESON_ARGS=	-Dtests=true
 
-VALA_USES=		vala:build
-VALA_MESON_ENABLED=	vala
-VALA_PLIST_FILES=	share/vala/vapi/librsvg-2.0.deps \
-			share/vala/vapi/librsvg-2.0.vapi
-
+VAPI_MESON_ENABLED=	vala
+VAPI_USES=		vala:build
 
 post-install-DOCS-off:
-	${LOCALBASE}/bin/rst2man --no-datestamp ${WRKSRC}/rsvg-convert.rst --output=${STAGEDIR}${PREFIX}/share/man/man1/rsvg-convert.1
+	${LOCALBASE}/bin/rst2man --no-datestamp ${WRKSRC}/rsvg-convert.rst > ${STAGEDIR}${PREFIX}/share/man/man1/rsvg-convert.1
 
 .include <bsd.port.mk>

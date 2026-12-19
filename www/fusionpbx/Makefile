@@ -1,5 +1,6 @@
 PORTNAME=	fusionpbx
 PORTVERSION=	5.3.0
+PORTREVISION=	1
 CATEGORIES=	www
 
 MAINTAINER=	richard2891@gmail.com
@@ -17,6 +18,7 @@ USES=		cpe fakeroot php sqlite
 USE_GITHUB=	yes
 USE_PHP=	gd imap ldap odbc pdo pdo_odbc pdo_sqlite phar session \
 		simplexml sockets xml
+IGNORE_WITH_PHP=	86
 
 VARBASE=	var
 

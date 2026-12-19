@@ -1,6 +1,6 @@
 PORTNAME=	jogl
 PORTVERSION=	1.1.1
-PORTREVISION=	10
+PORTREVISION=	14
 CATEGORIES=	graphics devel java
 MASTER_SITES=	http://download.java.net/media/jogl/builds/archive/jsr-231-1.1.1/
 EXTRACT_SUFX=	-src.zip
@@ -8,6 +8,9 @@ EXTRACT_SUFX=	-src.zip
 MAINTAINER=	peterj@FreeBSD.org
 COMMENT=	Java bindings for OpenGL
 WWW=		https://jogl.dev.java.net/
+
+DEPRECATED=	old (released 2008) and can't be easily updated to a current version of Java, superseded by graphics/jogamp-jogl
+EXPIRATION_DATE=	2027-02-01
 
 LIB_DEPENDS=	libdrm.so:graphics/libdrm
 BUILD_DEPENDS=	${JAVALIBDIR}/antlr.jar:devel/antlr
@@ -30,7 +33,9 @@ USES=		gl java:ant,run xorg zip
 USE_XORG=	x11 xau xdamage xdmcp xext xfixes xorgproto xt xxf86vm
 USE_GL=		gl
 USE_LDCONFIG=	yes
-USE_LOCALE=	en_US.UTF-8
+# gluegen/src/java/net/highteq/nativetaglet/NativeTaglet.java:3: error: package com.sun.tools.doclets does not exist
+JAVA_VERSION=	8
+NO_SHLIB_REQUIRES_GLOB=	libjawt.so libjvm.so
 
 BUILD_WRKSRC=	${WRKSRC}/jogl/make
 BUILD_BINPATH=	${WRKSRC}/bin

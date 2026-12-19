@@ -1,8 +1,8 @@
 Set DATADIR url to Help pages
 
---- gui-wx/wxmain.cpp.orig	2021-01-23 03:06:47 UTC
+--- gui-wx/wxmain.cpp.orig	2026-10-22 00:17:38 UTC
 +++ gui-wx/wxmain.cpp
-@@ -1446,29 +1446,29 @@ void MainFrame::OnMenu(wxCommandEvent& event)
+@@ -1412,29 +1412,29 @@ void MainFrame::OnMenu(wxCommandEvent& event)
          case ID_TILE:           ToggleTileLayers(); break;
              
          // Help menu

@@ -1,26 +1,24 @@
 PORTNAME=	watch
-DISTVERSIONPREFIX=	v
-DISTVERSION=	3.3.17
-PORTREVISION=	1
+DISTVERSION=	4.0.8
 CATEGORIES=	misc
+MASTER_SITES=	SF/procps-ng/Production
 PKGNAMEPREFIX=	gnu-
+DISTNAME=	procps-ng-${DISTVERSION}
 
 MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	GNU watch command
 WWW=		https://gitlab.com/procps-ng/procps/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 
-USES=		autoreconf gettext-tools gmake libtool localbase:ldflags \
+USES=		cpe gettext-tools gmake libtool localbase:ldflags \
 		ncurses pkgconfig tar:xz
-USE_CSTD=	gnu99
-USE_GITLAB=	yes
-GL_ACCOUNT=	procps-ng
-GL_PROJECT=	procps
-GL_TAGNAME=	19a508ea121c0c4ac6d0224575a036de745eaaf8
+CPE_VENDOR=	procps-ng_project
+CPE_PRODUCT=	procps-ng
+
 GNU_CONFIGURE=	yes
 
-ALL_TARGET=	watch
+ALL_TARGET=	src/watch
 
 PLIST_FILES=	bin/${PKGBASE} \
 		share/man/man1/gnu-watch.1.gz
@@ -30,16 +28,22 @@ OPTIONS_DEFAULT=	UNICODE
 
 NLS_USES=			gettext
 NLS_CONFIGURE_OFF=		--disable-nls
-NLS_LDFLAGS=			-lintl
+
 UNICODE_CONFIGURE_ENABLE=	watch8bit
 
 post-patch:
-	${REINPLACE_CMD} 's/ncursesw/${NCURSES_IMPL}/g' ${WRKSRC}/configure.ac
+	@${REINPLACE_CMD} -e '\
+		s|WATCH|${PKGBASE:tu}|g; \
+		s|watch \\-|${PKGBASE} \\-|g; \
+		s|B watch|B ${PKGBASE}|g; \
+		s|fBwatch|fB${PKGBASE}|g; \
+		s|watch uname|${PKGBASE} uname|g' \
+		${PATCH_WRKSRC}/man/watch.1
 
 do-install:
-	${INSTALL_PROGRAM} ${WRKSRC}/${PORTNAME} \
-		${STAGEDIR}${PREFIX}/bin/${PKGBASE}
-	${INSTALL_MAN} ${WRKSRC}/watch.1 \
-		${STAGEDIR}${PREFIX}/share/man/man1/${PKGBASE}.1
+	${INSTALL_PROGRAM} ${WRKSRC}/src/watch \
+		${STAGEDIR}${PREFIX}/bin/gnu-watch
+	${INSTALL_MAN} ${WRKSRC}/man/watch.1 \
+		${STAGEDIR}${PREFIX}/share/man/man1/gnu-watch.1
 
 .include <bsd.port.mk>

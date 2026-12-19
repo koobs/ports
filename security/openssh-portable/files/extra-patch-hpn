@@ -510,20 +510,18 @@ diff -urN -x configure -x config.guess -x config.h.in -x config.sub work.clean/o
  
  	/*
  	 * Permit one packet in or out per rekey - this allows us to
---- work.clean/openssh-6.8p1/packet.h	2015-03-17 00:49:20.000000000 -0500
-+++ work/openssh-6.8p1/packet.h	2015-04-03 16:10:34.728161000 -0500
-@@ -206,6 +206,11 @@ int	sshpkt_get_end(struct ssh *ssh);
- void	sshpkt_fmt_connection_id(struct ssh *ssh, char *s, size_t l);
+--- work.orig/openssh/packet.h.orig	2026-08-10 19:22:17.000000000 -0700
++++ work/openssh/packet.h	2026-08-11 15:53:39.430108000 -0700
+@@ -207,4 +207,9 @@ char	*connection_info_message(struct ssh *ssh);
  const u_char	*sshpkt_ptr(struct ssh *, size_t *lenp);
+ char	*connection_info_message(struct ssh *ssh);
  
 +#ifdef NONE_CIPHER_ENABLED
 +void  packet_request_rekeying(void);
 +int   ssh_packet_authentication_state(struct ssh *ssh);
 +#endif
 +
- #if !defined(WITH_OPENSSL)
- # undef BIGNUM
- # undef EC_KEY
+ #endif				/* PACKET_H */
 --- work/openssh/readconf.c.orig	2025-04-09 00:02:43.000000000 -0700
 +++ work/openssh/readconf.c	2025-04-10 22:29:45.138038000 -0700
 @@ -71,6 +71,9 @@
@@ -693,9 +691,9 @@ diff -urN -x configure -x config.guess -x config.h.in -x config.sub work.clean/o
  	char **patterns = NULL;
  	size_t n, npatterns = 0;
  	struct timeval tv[2];
---- work/openssh/servconf.c.orig	2025-04-09 00:02:43.000000000 -0700
-+++ work/openssh/servconf.c	2025-04-10 22:30:44.919047000 -0700
-@@ -69,6 +69,9 @@
+--- work/openssh/servconf.c.orig	2026-07-21 08:56:02.560966000 -0700
++++ work/openssh/servconf.c	2026-07-21 09:12:31.696064000 -0700
+@@ -62,6 +62,9 @@
  #include "myproposal.h"
  #include "digest.h"
  #include "version.h"
@@ -703,27 +701,13 @@ diff -urN -x configure -x config.guess -x config.h.in -x config.sub work.clean/o
 +#include "sshbuf.h"
 +#endif
  
- #if !defined(SSHD_PAM_SERVICE)
- # define SSHD_PAM_SERVICE		"sshd"
-@@ -204,6 +207,14 @@ initialize_server_options(ServerOptions *options)
- 	options->authorized_principals_file = NULL;
- 	options->authorized_principals_command = NULL;
- 	options->authorized_principals_command_user = NULL;
-+#ifdef NONE_CIPHER_ENABLED
-+	options->none_enabled = -1;
-+#endif
-+#ifdef HPN_ENABLED
-+	options->tcp_rcv_buf_poll = -1;
-+	options->hpn_disabled = -1;
-+	options->hpn_buffer_size = -1;
-+#endif
- 	options->ip_qos_interactive = -1;
- 	options->ip_qos_bulk = -1;
- 	options->version_addendum = NULL;
-@@ -471,6 +482,57 @@ fill_default_server_options(ServerOptions *options)
- 	}
- 	if (options->permit_tun == -1)
- 		options->permit_tun = SSH_TUNMODE_NO;
+ #define SSHD_CONFIG_BLOB_VERSION	1
+ 
+@@ -303,7 +306,58 @@ fill_default_server_options(ServerOptions *options)
+ #undef SSHCONF_UNSUPPORTED_INT
+ #undef SSHCONF_UNSUPPORTED_STRING
+ #undef SSHCONF_ALIAS
++
 +#ifdef NONE_CIPHER_ENABLED
 +	if (options->none_enabled == -1) 
 +		options->none_enabled = 0;
@@ -742,7 +726,7 @@ diff -urN -x configure -x config.guess -x config.h.in -x config.sub work.clean/o
 +		} else {
 +			int sock, socksize;
 +			socklen_t socksizelen = sizeof(socksize);
-+
+ 
 +			/*
 +			 * get the current RCV size and set it to that
 +			 * create a socket but don't connect it
@@ -775,51 +759,25 @@ diff -urN -x configure -x config.guess -x config.h.in -x config.sub work.clean/o
 +	}
 +#endif
 +
- 	if (options->ip_qos_interactive == -1)
- 		options->ip_qos_interactive = IPTOS_DSCP_AF21;
- 	if (options->ip_qos_bulk == -1)
-@@ -573,6 +635,12 @@ typedef enum {
- 	sUsePrivilegeSeparation, sAllowAgentForwarding,
- 	sHostCertificate, sInclude,
- 	sRevokedKeys, sTrustedUserCAKeys, sAuthorizedPrincipalsFile,
-+#ifdef NONE_CIPHER_ENABLED
-+	sNoneEnabled,
-+#endif
-+#ifdef HPN_ENABLED
-+	sTcpRcvBufPoll, sHPNDisabled, sHPNBufferSize,
-+#endif
- 	sAuthorizedPrincipalsCommand, sAuthorizedPrincipalsCommandUser,
- 	sKexAlgorithms, sCASignatureAlgorithms, sIPQoS, sVersionAddendum,
- 	sAuthorizedKeysCommand, sAuthorizedKeysCommandUser,
-@@ -727,6 +795,14 @@ static struct {
- 	{ "revokedkeys", sRevokedKeys, SSHCFG_ALL },
- 	{ "trustedusercakeys", sTrustedUserCAKeys, SSHCFG_ALL },
- 	{ "authorizedprincipalsfile", sAuthorizedPrincipalsFile, SSHCFG_ALL },
-+#ifdef NONE_CIPHER_ENABLED
-+	{ "noneenabled", sNoneEnabled, SSHCFG_ALL },
-+#endif
-+#ifdef HPN_ENABLED
-+	{ "hpndisabled", sHPNDisabled, SSHCFG_ALL },
-+	{ "hpnbuffersize", sHPNBufferSize, SSHCFG_ALL },
-+	{ "tcprcvbufpoll", sTcpRcvBufPoll, SSHCFG_ALL },
-+#endif
- 	{ "kexalgorithms", sKexAlgorithms, SSHCFG_GLOBAL },
- 	{ "include", sInclude, SSHCFG_ALL },
- 	{ "ipqos", sIPQoS, SSHCFG_ALL },
-@@ -1568,6 +1644,25 @@ process_server_config_line_depth(ServerOptions *option
- 		intptr = &options->hostbased_authentication;
- 		goto parse_flag;
+ #ifdef USE_PAM
+ 	if (options->pam_service_name == NULL)
+ 		options->pam_service_name = xstrdup(SSHD_PAM_SERVICE);
+@@ -1350,8 +1404,27 @@ process_server_config_line_depth(ServerOptions *option
  
+ 	case sHostbasedAuthentication:
+ 		intptr = &options->hostbased_authentication;
++		goto parse_flag;
++
 +#ifdef NONE_CIPHER_ENABLED
 +	case sNoneEnabled:
 +		intptr = &options->none_enabled;
-+		goto parse_flag;
+ 		goto parse_flag;
 +#endif
 +#ifdef HPN_ENABLED
 +	case sTcpRcvBufPoll:
 +		intptr = &options->tcp_rcv_buf_poll;
 +		goto parse_flag;
-+
+ 
 +	case sHPNDisabled:
 +		intptr = &options->hpn_disabled;
 +		goto parse_flag;
@@ -832,24 +790,41 @@ diff -urN -x configure -x config.guess -x config.h.in -x config.sub work.clean/o
  	case sHostbasedUsesNameFromPacketOnly:
  		intptr = &options->hostbased_uses_name_from_packet_only;
  		goto parse_flag;
---- work.clean/openssh-6.8p1/servconf.h	2015-03-17 00:49:20.000000000 -0500
-+++ work/openssh-6.8p1/servconf.h	2015-04-03 13:48:37.316827000 -0500
-@@ -169,6 +169,15 @@
- 
- 	int	use_pam;		/* Enable auth via PAM */
+--- work/openssh/servconf.h.orig	2026-07-21 08:56:02.562664000 -0700
++++ work/openssh/servconf.h	2026-07-21 09:05:57.527148000 -0700
+@@ -264,13 +264,31 @@ SSHCONF_ALIAS(KeepAlive, TCPKeepAlive, SSHCFG_GLOBAL)
+ SSHCONF_ALIAS(UseBlacklist, UseBlocklist, SSHCFG_GLOBAL) \
+ SSHCONF_ALIAS(KeepAlive, TCPKeepAlive, SSHCFG_GLOBAL)
  
 +#ifdef NONE_CIPHER_ENABLED
-+	int	none_enabled;		/* enable NONE cipher switch */	
++#define SSHD_CONFIG_HPN_NONE_ENABLED  \
++    SSHCONF_INTFLAG(none_enabled, NoneEnabled, SSHCFG_ALL, -1, SSHCFG_COPY_MATCH)
++#else
++#define SSHD_CONFIG_HPN_NONE_ENABLED
 +#endif
 +#ifdef HPN_ENABLED
-+	int     tcp_rcv_buf_poll;       /* poll tcp rcv window in autotuning kernels*/
-+	int	hpn_disabled;		/* disable hpn functionality. false by default */
-+	int	hpn_buffer_size;	/* set the hpn buffer size - default 3MB */
++#define SSHD_CONFIG_ENTRIES_HPN \
++SSHCONF_INTFLAG(hpn_buffer_size, HPNBufferSize, SSHCFG_ALL, -1, SSHCFG_COPY_MATCH) \
++SSHCONF_INTFLAG(tcp_rcv_buf_poll, TcpRcvBufPoll, SSHCFG_ALL, -1, SSHCFG_COPY_MATCH) \
++SSHCONF_INTFLAG(hpn_disabled, HPNDisabled, SSHCFG_ALL, -1, SSHCFG_COPY_MATCH) \
++SSHD_CONFIG_HPN_NONE_ENABLED
++#else
++#define SSHD_CONFIG_ENTRIES_HPN \
++SSHD_CONFIG_HPN_NONE_ENABLED
 +#endif
 +
- 	int	permit_tun;
+ #define SSHD_CONFIG_ENTRIES_BASE \
+ 	SSHD_CONFIG_ENTRIES_CUSTOM \
+ 	SSHD_CONFIG_ENTRIES_MAIN \
+ 	SSHD_CONFIG_ENTRIES_LEGACY \
+ 	SSHD_CONFIG_ENTRIES_ALIASES \
+ 	SSHD_CONFIG_ENTRIES_PAM \
+-	SSHD_CONFIG_ENTRIES_LASTLOG
++	SSHD_CONFIG_ENTRIES_LASTLOG \
++	SSHD_CONFIG_ENTRIES_HPN
  
- 	int	num_permitted_opens;
+ #ifdef USE_PAM
+ #define SSHD_CONFIG_ENTRIES_PAM \
 --- work/openssh-7.7p1/serverloop.c.orig	2018-04-01 22:38:28.000000000 -0700
 +++ work/openssh-7.7p1/serverloop.c	2018-06-27 16:53:02.246871000 -0700
 @@ -550,6 +550,12 @@ server_request_tun(struct ssh *ssh)
@@ -905,9 +880,9 @@ diff -urN -x configure -x config.guess -x config.h.in -x config.sub work.clean/o
  .It Fl r
  Recursively copy entire directories when uploading and downloading.
  Note that
---- work/openssh/ssh.c.orig	2024-06-30 21:36:28.000000000 -0700
-+++ work/openssh/ssh.c	2024-07-01 13:58:31.555859000 -0700
-@@ -1070,6 +1070,14 @@ main(int ac, char **av)
+--- work/openssh/ssh.c.orig	2025-10-05 19:25:16.000000000 -0700
++++ work/openssh/ssh.c	2025-10-06 08:20:57.445863000 -0700
+@@ -1092,6 +1092,14 @@ main(int ac, char **av)
  			break;
  		case 'T':
  			options.request_tty = REQUEST_TTY_NO;
@@ -922,7 +897,7 @@ diff -urN -x configure -x config.guess -x config.h.in -x config.sub work.clean/o
  			break;
  		case 'o':
  			line = xstrdup(optarg);
-@@ -2159,6 +2167,78 @@ ssh_session2_setup(struct ssh *ssh, int id, int succes
+@@ -2235,6 +2243,78 @@ ssh_session2_setup(struct ssh *ssh, int id, int succes
  	    NULL, fileno(stdin), command, environ);
  }
  
@@ -1001,7 +976,7 @@ diff -urN -x configure -x config.guess -x config.h.in -x config.sub work.clean/o
  /* open new channel for a session */
  static int
  ssh_session2_open(struct ssh *ssh)
-@@ -2177,9 +2257,17 @@ ssh_session2_open(struct ssh *ssh)
+@@ -2253,9 +2333,17 @@ ssh_session2_open(struct ssh *ssh)
  	if (in == -1 || out == -1 || err == -1)
  		fatal("dup() in/out/err failed");
  
@@ -1019,22 +994,22 @@ diff -urN -x configure -x config.guess -x config.h.in -x config.sub work.clean/o
  		window >>= 1;
  		packetmax >>= 1;
  	}
-@@ -2188,6 +2276,12 @@ ssh_session2_open(struct ssh *ssh)
- 	    window, packetmax, CHAN_EXTENDED_WRITE,
+@@ -2265,6 +2353,12 @@ ssh_session2_open(struct ssh *ssh)
  	    "client-session", CHANNEL_NONBLOCK_STDIO);
- 
+ 	if (tty_flag)
+ 		channel_set_tty(ssh, c);
 +#ifdef HPN_ENABLED
 +	if (options.tcp_rcv_buf_poll > 0 && !options.hpn_disabled) {
 +		c->dynamic_window = 1;
 +		debug ("Enabled Dynamic Window Scaling");
 +	}
 +#endif
- 	debug3_f("channel_new: %d", c->self);
+ 	debug3_f("channel_new: %d%s", c->self, tty_flag ? " (tty)" : "");
  
  	channel_send_open(ssh, c->self);
-@@ -2203,6 +2297,15 @@ ssh_session2(struct ssh *ssh, const struct ssh_conn_in
+@@ -2280,6 +2374,15 @@ ssh_session2(struct ssh *ssh, const struct ssh_conn_in
  {
- 	int r, interactive, id = -1;
+ 	int r, id = -1;
  	char *cp, *tun_fwd_ifname = NULL;
 +
 +#ifdef HPN_ENABLED
@@ -1233,17 +1208,6 @@ diff -urN -x configure -x config.guess -x config.h.in -x config.sub work.clean/o
  	/*
  	 * Create a new session and process group since the 4.4BSD
  	 * setlogin() affects the entire process group.  We don't
---- work.clean/openssh-9.8p1/sshd-session.c.orig	2024-07-01 13:54:25.745441000 -0700
-+++ work/openssh-9.8p1/sshd-session.c	2024-07-01 13:54:57.335695000 -0700
-@@ -1305,7 +1305,7 @@ main(int ac, char **av)
- 		alarm(options.login_grace_time);
- 
- 	if ((r = kex_exchange_identification(ssh, -1,
--	    options.version_addendum)) != 0)
-+	    options.version_addendum, options.hpn_disabled)) != 0)
- 		sshpkt_fatal(ssh, r, "banner exchange");
- 
- 	ssh_packet_set_nonblocking(ssh);
 --- work.clean/openssh-6.8p1/sshd_config	2015-04-01 22:07:18.248858000 -0500
 +++ work/openssh-6.8p1/sshd_config	2015-04-01 22:16:49.932279000 -0500
 @@ -111,6 +111,20 @@ AuthorizedKeysFile	.ssh/authorized_keys
@@ -1267,8 +1231,8 @@ diff -urN -x configure -x config.guess -x config.h.in -x config.sub work.clean/o
  # Example of overriding settings on a per-user basis
  #Match User anoncvs
  #	X11Forwarding no
---- work/openssh/version.h.orig	2025-02-18 00:15:08.000000000 -0800
-+++ work/openssh/version.h	2025-02-19 07:59:36.425254000 -0800
+--- work/openssh/version.h.orig	2026-11-04 15:57:26.000000000 -0800
++++ work/openssh/version.h	2026-11-05 11:37:41.944835000 -0800
 @@ -4,3 +4,4 @@
  
  #define SSH_PORTABLE	"p2"
@@ -1285,16 +1249,29 @@ diff -urN -x configure -x config.guess -x config.h.in -x config.sub work.clean/o
  
  struct kex *kex_new(void);
  int	 kex_ready(struct ssh *, char *[PROPOSAL_MAX]);
---- work/openssh/sshd-auth.c.orig	2025-04-10 22:36:29.699636000 -0700
-+++ work/openssh/sshd-auth.c	2025-04-10 22:36:33.770235000 -0700
-@@ -827,6 +827,10 @@ do_ssh2_kex(struct ssh *ssh)
+--- work.orig/openssh/sshd-auth.c.orig	2026-08-11 15:51:34.569391000 -0700
++++ work/openssh/sshd-auth.c	2026-08-11 15:55:01.241174000 -0700
+@@ -773,6 +773,14 @@ do_ssh2_kex(struct ssh *ssh)
  	struct kex *kex;
  	int r;
  
 +#ifdef NONE_CIPHER_ENABLED
-+        if (options.none_enabled == 1)
++        if (options.none_enabled == 1) {
 +                debug ("WARNING: None cipher enabled");
++		char *old_ciphers = options.ciphers;
++		xasprintf(&options.ciphers, "%s,none", old_ciphers);
++		free(old_ciphers);
++	}
 +#endif
- 	if (options.rekey_limit || options.rekey_interval)
- 		ssh_packet_set_rekey_limits(ssh, options.rekey_limit,
- 		    options.rekey_interval);
+ 	ssh_packet_set_rekey_limits(ssh, options.rekey_limit,
+ 	    options.rekey_interval);
+ 
+@@ -786,7 +794,7 @@ do_ssh2_kex(struct ssh *ssh)
+ 	free(hkalgs);
+ 
+ 	if ((r = kex_exchange_identification(ssh, -1,
+-	    options.version_addendum)) != 0) {
++	    options.version_addendum, options.hpn_disabled)) != 0) {
+ 		BLOCKLIST_NOTIFY(ssh, BLOCKLIST_AUTH_FAIL, "Banner exchange");
+ 		sshpkt_fatal(ssh, r, "banner exchange");
+ 	}

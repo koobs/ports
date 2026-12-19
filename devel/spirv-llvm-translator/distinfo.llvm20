@@ -1,5 +1,5 @@
-TIMESTAMP = 1749738483
-SHA256 (KhronosGroup-SPIRV-LLVM-Translator-v20.1.4_GH0.tar.gz) = f6c414f9384c8f68775d9461e55e7c492f01759f5a1754f30dad4cbfb049c7d7
-SIZE (KhronosGroup-SPIRV-LLVM-Translator-v20.1.4_GH0.tar.gz) = 1808447
-SHA256 (KhronosGroup-SPIRV-Headers-1.5.4.raytracing.fixed-405-g0e71067_GH0.tar.gz) = a91a256254d14f2f8afacef620821b279c7cd7f00fbfcab041720bd82a8561d0
-SIZE (KhronosGroup-SPIRV-Headers-1.5.4.raytracing.fixed-405-g0e71067_GH0.tar.gz) = 545390
+TIMESTAMP = 1795700454
+SHA256 (KhronosGroup-SPIRV-LLVM-Translator-v20.1.20_GH0.tar.gz) = 6f152329557d0a0517f2ac13875a39c9d6058fbcc9095769bf241aa182cc1a52
+SIZE (KhronosGroup-SPIRV-LLVM-Translator-v20.1.20_GH0.tar.gz) = 1885814
+SHA256 (KhronosGroup-SPIRV-Headers-1.5.4.raytracing.fixed-520-g5c6004e_GH0.tar.gz) = 5100816323d0700b2219891b1b032c2217858ef494e11c9dbb66c1aa6199f081
+SIZE (KhronosGroup-SPIRV-Headers-1.5.4.raytracing.fixed-520-g5c6004e_GH0.tar.gz) = 596912

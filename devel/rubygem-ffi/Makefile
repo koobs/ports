@@ -1,5 +1,5 @@
 PORTNAME=	ffi
-PORTVERSION=	1.17.2
+PORTVERSION=	1.17.4
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
@@ -12,6 +12,9 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libffi.so:devel/libffi
 
-USES=		gem
+USES=		cpe gem
+
+CPE_VENDOR=	ruby-ffi_project
+CPE_PRODUCT=	ruby-ffi
 
 .include <bsd.port.mk>

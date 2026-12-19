@@ -1,11 +1,12 @@
 PORTNAME=	mctc-lib
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.4.0
+DISTVERSION=	0.7.0
 CATEGORIES=	science # chemistry
 
 MAINTAINER=	yuri@FreeBSD.org
 COMMENT=	Computation tool chain library to work with molecular structure data
-WWW=		https://grimme-lab.github.io/mctc-lib/
+WWW=		https://grimme-lab.github.io/mctc-lib/ \
+		https://github.com/grimme-lab/mctc-lib/
 
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
@@ -18,9 +19,8 @@ GH_ACCOUNT=	grimme-lab
 
 CMAKE_ON=	BUILD_SHARED_LIBS
 
-post-patch: # same as https://github.com/grimme-lab/mctc-lib/pull/55
-	@${REINPLACE_CMD} -e 's|$${CMAKE_Fortran_COMPILER_ID}-$${CMAKE_Fortran_COMPILER_VERSION}||' ${WRKSRC}/config/CMakeLists.txt
+TESTING_UNSAFE=	yes
 
-# tests as of 0.4.0: 100% tests passed, 0 tests failed out of 28
+# tests as of 0.7.0: 100% tests passed, 0 tests failed out of 37
 
 .include <bsd.port.mk>

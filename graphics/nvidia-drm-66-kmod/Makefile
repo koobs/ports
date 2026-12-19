@@ -2,9 +2,8 @@ PORTNAME=	nvidia-drm-66-kmod
 PORTREVISION=	2
 CATEGORIES=	graphics
 
-BUILD_DEPENDS+=	${KMODDIR}/drm.ko:graphics/drm-66-kmod
-RUN_DEPENDS+=	${KMODDIR}/drm.ko:graphics/drm-66-kmod
-CONFLICTS_INSTALL=	nvidia-drm-510-kmod* nvidia-drm-515-kmod* nvidia-drm-61-kmod*
+RUN_DEPENDS+=	drm-66-kmod>=0:graphics/drm-66-kmod
+CONFLICTS_INSTALL=	nvidia-drm-515-kmod* nvidia-drm-61-kmod* nvidia-drm-612-kmod* nvidia-drm-latest-kmod*
 
 .include "${.CURDIR}/../drm-66-kmod/Makefile.version"
 .include "${.CURDIR}/../nvidia-drm-kmod/Makefile.common"

@@ -1,5 +1,5 @@
-TIMESTAMP = 1750521592
-SHA256 (go/security_aws-iam-authenticator/aws-iam-authenticator-v0.7.3/v0.7.3.mod) = 8ecdfec2a08ef66fd57567c82bc179409b8cf25a6a783345c9b07f258524ad01
-SIZE (go/security_aws-iam-authenticator/aws-iam-authenticator-v0.7.3/v0.7.3.mod) = 4278
-SHA256 (go/security_aws-iam-authenticator/aws-iam-authenticator-v0.7.3/v0.7.3.zip) = aa54c7e555826a93cd55c4f651af71ddad0408367085e6f9044bedf386824008
-SIZE (go/security_aws-iam-authenticator/aws-iam-authenticator-v0.7.3/v0.7.3.zip) = 227851
+TIMESTAMP = 1795363465
+SHA256 (go/security_aws-iam-authenticator/aws-iam-authenticator-v0.7.24/v0.7.24.mod) = 7d1c86bde930b1717947142e113e9800a767c0f537ccf7c0d235968930de5782
+SIZE (go/security_aws-iam-authenticator/aws-iam-authenticator-v0.7.24/v0.7.24.mod) = 5289
+SHA256 (go/security_aws-iam-authenticator/aws-iam-authenticator-v0.7.24/v0.7.24.zip) = 3e435df6804fd0b1f28a6fe57d2c08deef7efdee9f1c5d49bbd44df277e376da
+SIZE (go/security_aws-iam-authenticator/aws-iam-authenticator-v0.7.24/v0.7.24.zip) = 247491

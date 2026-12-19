@@ -1,6 +1,6 @@
 PORTNAME=	backuppc
 PORTVERSION=	3.3.2
-PORTREVISION=	6
+PORTREVISION=	7
 CATEGORIES=	sysutils
 MASTER_SITES=	https://github.com/backuppc/backuppc/releases/download/${PORTVERSION}/ \
 		SF
@@ -21,7 +21,6 @@ USES=		cpe perl5
 CONFLICTS_INSTALL=	backuppc4 backuppc-devel
 
 USE_RC_SUBR=	backuppc
-CPE_VENDOR=	craig_barratt
 NO_ARCH=	yes
 NO_BUILD=	yes
 

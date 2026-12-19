@@ -1,11 +1,11 @@
---- src/core/RSettings.cpp.orig	2025-02-10 09:29:49 UTC
+--- src/core/RSettings.cpp.orig	2026-08-26 20:00:19 UTC
 +++ src/core/RSettings.cpp
-@@ -393,9 +393,13 @@ QString RSettings::getApplicationPath() {
+@@ -405,9 +405,13 @@ QString RSettings::getApplicationPath() {
      }
  #endif
  
 +#ifdef Q_OS_FREEBSD
-+	ret.cd("/usr/local/share/qcad");
++	ret.cd("%%DATADIR%%");
 +#else
      if (ret.dirName() == "debug" || ret.dirName() == "release") {
          ret.cdUp();

@@ -1,6 +1,5 @@
 PORTNAME=	gnupg
-PORTVERSION=	1.5.3
-PORTREVISION=	1
+PORTVERSION=	1.5.4
 CATEGORIES=	security
 
 MAINTAINER=	sunpoet@FreeBSD.org
@@ -14,6 +13,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 LIB_DEPENDS=	libgpgme.so:security/gpgme
 
 USES=		localbase php:pecl
+IGNORE_WITH_PHP=	86
 
 CONFIGURE_ARGS=	--with-gnupg=${LOCALBASE}/include
 

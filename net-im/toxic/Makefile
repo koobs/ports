@@ -1,14 +1,13 @@
 PORTNAME=	toxic
-PORTVERSION=	0.16.1
+PORTVERSION=	0.16.3
 DISTVERSIONPREFIX=	v
-PORTREVISION=	1
 CATEGORIES=	net-im
 
 MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Console client for Tox
 WWW=		https://tox.chat/
 
-LICENSE=	GPLv3+
+LICENSE=	GPL-3.0-or-later
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${LOCALBASE}/lib/libtoxcore.a:net-im/tox	\

@@ -1,8 +1,8 @@
---- chrome/browser/themes/theme_helper.cc.orig	2025-04-15 08:30:07 UTC
+--- chrome/browser/themes/theme_helper.cc.orig	2026-10-31 12:09:36 UTC
 +++ chrome/browser/themes/theme_helper.cc
-@@ -16,7 +16,7 @@
- #include "ui/gfx/image/image.h"
- #include "ui/native_theme/native_theme.h"
+@@ -29,7 +29,7 @@
+ #include "chrome/browser/themes/browser_theme_pack.h"
+ #endif
  
 -#if BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)

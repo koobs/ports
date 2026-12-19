@@ -1,10 +1,10 @@
 Remove compile time information (reproducible builds)
 
---- perl.c.orig	2024-12-07 09:40:14 UTC
+--- perl.c.orig	2026-11-11 17:43:49 UTC
 +++ perl.c
-@@ -2112,23 +2112,7 @@ S_Internals_V(pTHX_ CV *cv)
-     PUSHs(Perl_newSVpvn_flags(aTHX_ non_bincompat_options,
-                               sizeof(non_bincompat_options) - 1, SVs_TEMP));
+@@ -2155,23 +2155,7 @@ S_Internals_V(pTHX_ CV *cv)
+     PUSHs(newSVpvn_flags(non_bincompat_options,
+                          sizeof(non_bincompat_options) - 1, SVs_TEMP));
  
 -#ifndef PERL_BUILD_DATE
 -#  ifdef __DATE__

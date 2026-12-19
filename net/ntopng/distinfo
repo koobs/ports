@@ -1,5 +1,5 @@
-TIMESTAMP = 1748257798
-SHA256 (ntop-ntopng-6.4.d20250522-7c537ad_GH0.tar.gz) = 828e0c0b97b535ed31267affe93f67518826352aad75c58453f2b54d26f9f2a5
-SIZE (ntop-ntopng-6.4.d20250522-7c537ad_GH0.tar.gz) = 80791169
-SHA256 (ntop-ntopng-dist-7f098fd_GH0.tar.gz) = 86dfd05d89e1f3683c880f18d405fbdd7a346c7ffb5c304b5799e39944dbbb71
-SIZE (ntop-ntopng-dist-7f098fd_GH0.tar.gz) = 3408329
+TIMESTAMP = 1790146424
+SHA256 (ntop-ntopng-7.0.d20260922-b4f7acd_GH0.tar.gz) = 518b1368b90ccf3df7a178a0f44f93d38ddba5893710a53208f3059ed1b831f8
+SIZE (ntop-ntopng-7.0.d20260922-b4f7acd_GH0.tar.gz) = 84603845
+SHA256 (ntop-ntopng-dist-73db7d7_GH0.tar.gz) = 339a2f8c746973ef6285a4a1282ddf34d8e16b86e45cd92040a91fc8b45d049f
+SIZE (ntop-ntopng-dist-73db7d7_GH0.tar.gz) = 4943160

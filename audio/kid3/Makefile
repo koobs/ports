@@ -1,6 +1,5 @@
 PORTNAME=	kid3
-PORTVERSION=	3.9.6
-PORTREVISION=	1
+PORTVERSION=	3.10.2
 CATEGORIES=	audio kde
 MASTER_SITES=	KDE/stable/${PORTNAME}/${PORTVERSION}
 PKGNAMESUFFIX=	-${FLAVOR}
@@ -31,8 +30,7 @@ CMAKE_ARGS=	-DWITH_DOCBOOKDIR="${LOCALBASE}/share/xsl/docbook" \
 		-DWITH_PLUGINSDIR=lib/kid3 \
 		-DFFMPEG_ROOT="${LOCALBASE}" \
 		-DWITH_APPS="${_KID3_APPS:S/ /;/gW}"
-CMAKE_OFF=	WITH_ID3LIB \
-		WITH_MP4V2 \
+CMAKE_OFF=	WITH_MP4V2 \
 		WITH_QML
 CMAKE_ON=	BUILD_WITH_QT6 \
 		WITH_TAGLIB
@@ -45,7 +43,7 @@ PLIST_SUB+=	KF="@comment " \
 _KID3_APPS+=	QT
 .elif ${FLAVOR} == kf6
 USES+=		kde:6
-USE_KDE=	colorscheme config configwidgets coreaddons kio \
+USE_KDE=	colorscheme config configwidgets coreaddons guiaddons kio \
 		widgetsaddons xmlgui doctools:build ecm:build
 PLIST_SUB+=	KF="" \
 		QT="@comment " \

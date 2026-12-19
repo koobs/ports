@@ -1,8 +1,9 @@
 PORTNAME=	python-docx
-PORTVERSION=	1.1.0
+PORTVERSION=	1.2.0
 CATEGORIES=	textproc python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
+DISTNAME=	python_docx-${PORTVERSION}
 
 MAINTAINER=	wen@FreeBSD.org
 COMMENT=	Python library for creating and updating Microsoft Word files
@@ -15,8 +16,10 @@ BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}setuptools>=61.0.0:devel/py-setuptools@${P
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}lxml>=3.3.4:devel/py-lxml@${PY_FLAVOR}
 
 # Python3 ready
-USES=		python
-USE_PYTHON=	autoplist pep517
+USES=		cpe python
+USE_PYTHON=	autoplist pep517 pytest
 NO_ARCH=	yes
+
+CPE_VENDOR=	python-openxml_project
 
 .include <bsd.port.mk>

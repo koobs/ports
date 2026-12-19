@@ -1,5 +1,5 @@
-TIMESTAMP = 1748261778
-SHA256 (go/sysutils_kopia/kopia-v0.20.1/v0.20.1.mod) = ba1a78d23432eec3951e1fa397c0e7678b63a88df0f4c94c12c373f963d81cad
-SIZE (go/sysutils_kopia/kopia-v0.20.1/v0.20.1.mod) = 7159
-SHA256 (go/sysutils_kopia/kopia-v0.20.1/v0.20.1.zip) = 020e2f87adcb99eaad4fc3895a08d2433ae4a242758c95cc28dd340b76ec4deb
-SIZE (go/sysutils_kopia/kopia-v0.20.1/v0.20.1.zip) = 2369873
+TIMESTAMP = 1781608020
+SHA256 (go/sysutils_kopia/kopia-v0.23.1/v0.23.1.mod) = f18267679cd2e9da7515922ee8f25b64ac79c82aa2da1c4caaadcab20d6f0bc2
+SIZE (go/sysutils_kopia/kopia-v0.23.1/v0.23.1.mod) = 6885
+SHA256 (go/sysutils_kopia/kopia-v0.23.1/v0.23.1.zip) = e4b348a5a14037587fd692691c472d588a3d315bae13e330d5019cda7fa9f2a6
+SIZE (go/sysutils_kopia/kopia-v0.23.1/v0.23.1.zip) = 2445543

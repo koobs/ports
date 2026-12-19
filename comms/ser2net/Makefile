@@ -1,14 +1,13 @@
 PORTNAME=	ser2net
-PORTVERSION=	4.6.4
-PORTREVISION=	1
+PORTVERSION=	4.6.5
 CATEGORIES=	comms net
-MASTER_SITES=	SF/${PORTNAME}/${PORTNAME}
+MASTER_SITES=	https://github.com/cminyard/${PORTNAME}/releases/download/v${PORTVERSION}/
 
 MAINTAINER=	rodrigo@FreeBSD.org
 COMMENT=	Allows to access serial ports over IP
 WWW=		https://www.sourceforge.net/projects/ser2net/
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 LIB_DEPENDS=	libgensio.so:comms/gensio \

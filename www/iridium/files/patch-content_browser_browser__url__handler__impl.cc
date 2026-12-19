@@ -1,4 +1,4 @@
---- content/browser/browser_url_handler_impl.cc.orig	2025-05-07 06:48:23 UTC
+--- content/browser/browser_url_handler_impl.cc.orig	2026-11-17 21:17:00 UTC
 +++ content/browser/browser_url_handler_impl.cc
 @@ -14,6 +14,7 @@
  #include "content/browser/webui/web_ui_impl.h"
@@ -8,7 +8,7 @@
  #include "content/public/common/url_constants.h"
  #include "content/public/common/url_utils.h"
  #include "third_party/blink/public/common/chrome_debug_urls.h"
-@@ -271,6 +272,10 @@ namespace iridium {
+@@ -272,6 +273,10 @@ namespace iridium {
  
  static void gfxlog_request2(const std::string &caller, const GURL &url)
  {
@@ -16,6 +16,6 @@
 +	if (!command_line->HasSwitch(switches::kTrk))
 +		return;
 +
- 	auto browser = chrome::FindLastActive();
+ 	auto browser = GlobalBrowserCollection::GetInstance()->GetLastActiveBrowser();
  	if (browser == nullptr)
  		return;

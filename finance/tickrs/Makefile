@@ -1,10 +1,10 @@
 PORTNAME=	tickrs
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.14.9
-PORTREVISION=	17
+DISTVERSION=	0.15.0
+PORTREVISION=	9
 CATEGORIES=	finance
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Realtime ticker data in your terminal
 WWW=		https://github.com/tarkah/tickrs
 

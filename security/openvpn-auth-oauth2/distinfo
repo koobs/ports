@@ -1,5 +1,5 @@
-TIMESTAMP = 1750538779
-SHA256 (go/security_openvpn-auth-oauth2/openvpn-auth-oauth2-v1.24.0/v1.24.0.mod) = cf3d2994878a3a111e074a20790a0601c70c68202c2a54702aa09fb62dd5d9dd
-SIZE (go/security_openvpn-auth-oauth2/openvpn-auth-oauth2-v1.24.0/v1.24.0.mod) = 1329
-SHA256 (go/security_openvpn-auth-oauth2/openvpn-auth-oauth2-v1.24.0/v1.24.0.zip) = bb420b79a1ca9fc94ecc859c0663eb00b6672ee9aacfad0367c319954f1b047e
-SIZE (go/security_openvpn-auth-oauth2/openvpn-auth-oauth2-v1.24.0/v1.24.0.zip) = 1869608
+TIMESTAMP = 1795759828
+SHA256 (go/security_openvpn-auth-oauth2/openvpn-auth-oauth2-v2.3.4/v2.3.4.mod) = a5642fec77a025c14ca56c0caa19b31fb08c55784d760f45f778420c1735b291
+SIZE (go/security_openvpn-auth-oauth2/openvpn-auth-oauth2-v2.3.4/v2.3.4.mod) = 3550
+SHA256 (go/security_openvpn-auth-oauth2/openvpn-auth-oauth2-v2.3.4/v2.3.4.zip) = d7be6f73e5ddfd47825ccadbdd6687a781a6c88f09d11d2f8fa7a94fa93290ec
+SIZE (go/security_openvpn-auth-oauth2/openvpn-auth-oauth2-v2.3.4/v2.3.4.zip) = 1177202

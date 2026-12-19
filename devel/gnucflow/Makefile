@@ -1,5 +1,5 @@
 PORTNAME=	gnucflow
-PORTVERSION=	1.7
+PORTVERSION=	1.8
 PORTREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	GNU/cflow/
@@ -12,22 +12,20 @@ WWW=		https://www.gnu.org/software/cflow/
 LICENSE=	GPLv3+
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-CONFLICTS=	bsdcflow cflow
-
 USES=		cpe gmake tar:bzip2
 CPE_VENDOR=	gnu
 CPE_PRODUCT=	cflow
 GNU_CONFIGURE=	yes
-GNU_CONFIGURE_MANPREFIX=	${PREFIX}/share
 TEST_TARGET=	check
 
 INFO=		cflow
 
+CONFLICTS=	bsdcflow cflow
+
 OPTIONS_DEFINE=	NLS
 OPTIONS_SUB=	yes
 
-NLS_USES=		gettext
-NLS_CONFIGURE_ON=	--with-libintl-prefix="${LOCALBASE}"
-NLS_CONFIGURE_OFF=	--disable-nls
+NLS_USES=	gettext
+NLS_CONFIGURE_ENABLE=nls
 
 .include <bsd.port.mk>

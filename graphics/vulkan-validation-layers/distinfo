@@ -1,5 +1,5 @@
-TIMESTAMP = 1751051574
-SHA256 (KhronosGroup-Vulkan-ValidationLayers-v1.4.320_GH0.tar.gz) = 96488f23efe7ca71d3ec539c43ed0eacba7ace9adeb052b6fde771c256c1bf66
-SIZE (KhronosGroup-Vulkan-ValidationLayers-v1.4.320_GH0.tar.gz) = 6468110
-SHA256 (KhronosGroup-SPIRV-Headers-1.5.4.raytracing.fixed-430-g2a611a9_GH0.tar.gz) = f88c4918fc307c406b03587689bec0b7b5aaf9539955d3ee7a698342c2c52e8e
-SIZE (KhronosGroup-SPIRV-Headers-1.5.4.raytracing.fixed-430-g2a611a9_GH0.tar.gz) = 538631
+TIMESTAMP = 1796052371
+SHA256 (KhronosGroup-Vulkan-ValidationLayers-v1.4.369_GH0.tar.gz) = 4a6dba5faf3130369fe2766506fd0a309efdb3cb5ee05f19b97157ce333f6fe5
+SIZE (KhronosGroup-Vulkan-ValidationLayers-v1.4.369_GH0.tar.gz) = 8571075
+SHA256 (KhronosGroup-SPIRV-Headers-6efe5ae6b7c6ad29da3f2cc3f164b9c3d72b78b1_GH0.tar.gz) = d035de73b4085301bf921dc66997ce993fbf7c0d78f3308e67b6be2513a8b88c
+SIZE (KhronosGroup-SPIRV-Headers-6efe5ae6b7c6ad29da3f2cc3f164b9c3d72b78b1_GH0.tar.gz) = 595957

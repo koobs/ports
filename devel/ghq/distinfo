@@ -1,5 +1,5 @@
-TIMESTAMP = 1750185709
-SHA256 (go/devel_ghq/ghq-v1.8.0/v1.8.0.mod) = fc9d8984e35284f9743319277c381943613da3d1090c291c861f9fe8a5da950c
-SIZE (go/devel_ghq/ghq-v1.8.0/v1.8.0.mod) = 894
-SHA256 (go/devel_ghq/ghq-v1.8.0/v1.8.0.zip) = e7913987303feba3bd21132630ad0d7dab1570185cdb0d4bc47efbd6dacd582d
-SIZE (go/devel_ghq/ghq-v1.8.0/v1.8.0.zip) = 76536
+TIMESTAMP = 1793785746
+SHA256 (go/devel_ghq/ghq-v1.12.0/v1.12.0.mod) = 57a194141d1debf9c73e700a00f1656e2c18f1a55da53296c12e40cf32392af1
+SIZE (go/devel_ghq/ghq-v1.12.0/v1.12.0.mod) = 771
+SHA256 (go/devel_ghq/ghq-v1.12.0/v1.12.0.zip) = ec7cbba6a488e88ec43c8f490d76d1e49a118ba0f6d30553d71eaa7b2c512cd5
+SIZE (go/devel_ghq/ghq-v1.12.0/v1.12.0.zip) = 101784

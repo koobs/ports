@@ -1,6 +1,6 @@
 PORTNAME=	hotcrp
 PORTVERSION=	3.0.0
-PORTREVISION=	1
+PORTREVISION=	3
 CATEGORIES=	www
 MASTER_SITES=	${WWW}
 
@@ -13,7 +13,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	pdftohtml:graphics/poppler-utils
 
-USES=		php mysql:server
+USES=		cpe php mysql:server
 USE_PHP=	ctype gd mysqli session zlib
 
 NO_BUILD=	yes

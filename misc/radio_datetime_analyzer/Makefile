@@ -1,25 +1,23 @@
 PORTNAME=	radio_datetime_analyzer
-DISTVERSION=	1.1.0
-PORTREVISION=	1
+DISTVERSION=	1.2.0
+PORTREVISION=	11
 CATEGORIES=	misc
-MASTER_SITES=	https://codeberg.org/rene0/${PORTNAME}/archive/${DISTVERSIONFULL}${EXTRACT_SUFX}?dummy=/
-DISTFILES=	${DISTNAME}${EXTRACT_SUFX} # prevent USES=cargo from overriding default DISTFILES
+FJ_ACCOUNT=	rene0
 
 MAINTAINER=	rene@FreeBSD.org
 COMMENT=	Analyzer for DCF77 and MSF log files
-WWW=		https://codeberg.org/rene0/${PORTNAME}
 
-LICENSE=	APACHE20 MIT
+LICENSE=	Apache-2.0 MIT
 LICENSE_COMB=	dual
 
 USES=		cargo
-WRKSRC=		${WRKDIR}/${PORTNAME}
+USE_FORGEJO=	yes
 
 OPTIONS_DEFINE=	DOCS EXAMPLES
 
 PLIST_FILES=	bin/radio_datetime_analyzer
 PORTDOCS=	README.md
-PORTEXAMPLES=	sample_dcf77.log sample_msf.log
+PORTEXAMPLES=	edge-999.log sample_dcf77.log sample_msf.log
 
 post-install-DOCS-on:
 	${MKDIR} ${STAGEDIR}${DOCSDIR}
@@ -27,7 +25,7 @@ post-install-DOCS-on:
 
 post-install-EXAMPLES-on:
 	${MKDIR} ${STAGEDIR}${EXAMPLESDIR}
-.for f in sample_dcf77.log sample_msf.log
+.for f in ${PORTEXAMPLES}
 	${INSTALL_DATA} ${WRKSRC}/src/transmitters/test/${f} ${STAGEDIR}${EXAMPLESDIR}
 .endfor
 

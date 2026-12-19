@@ -1,13 +1,13 @@
 PORTNAME=	mined
 PORTVERSION=	2022.27
-PORTREVISION=	3
+PORTREVISION=	5
 CATEGORIES=	editors
 
 MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Text mode editor with Unicode support
 WWW=		https://mined.github.io/
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 
 BUILD_DEPENDS=	${NONEXISTENT}:textproc/UCD:fetch
 
@@ -23,7 +23,7 @@ MAKE_ARGS=	GMAKE="${MAKE_CMD}" CC="${CC}" OPT="${CFLAGS}"
 INSTALL_TARGET=	localinstall
 MAKE_JOBS_UNSAFE=	yes
 
-UCD_VER=	16.0.0
+UCD_VER=	18.0.0
 UCD_DISTDIR=	${DISTDIR}/unicode-UCD/${UCD_VER}
 
 OPTIONS_DEFINE=	DOCS

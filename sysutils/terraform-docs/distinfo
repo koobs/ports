@@ -1,5 +1,5 @@
-TIMESTAMP = 1743919159
-SHA256 (go/sysutils_terraform-docs/terraform-docs-v0.20.0/v0.20.0.mod) = 09f8569ede207f4c63a2c359e62a0d78d3271ea2010af68b093a76339df45335
-SIZE (go/sysutils_terraform-docs/terraform-docs-v0.20.0/v0.20.0.mod) = 3149
-SHA256 (go/sysutils_terraform-docs/terraform-docs-v0.20.0/v0.20.0.zip) = 2909246642468f46baf165d564138ea866bd31e8639743a9390aa823383dfb0b
-SIZE (go/sysutils_terraform-docs/terraform-docs-v0.20.0/v0.20.0.zip) = 452678
+TIMESTAMP = 1781880230
+SHA256 (go/sysutils_terraform-docs/terraform-docs-v0.24.0/v0.24.0.mod) = a44d0e010e606af860856d31a0d35d917be29d1b24734ff37a5d9152bf6d16ba
+SIZE (go/sysutils_terraform-docs/terraform-docs-v0.24.0/v0.24.0.mod) = 2918
+SHA256 (go/sysutils_terraform-docs/terraform-docs-v0.24.0/v0.24.0.zip) = 8562442209eda76e8dd0971b2b2781c2446abf7fca007d01754cdc0218b105d4
+SIZE (go/sysutils_terraform-docs/terraform-docs-v0.24.0/v0.24.0.zip) = 459332

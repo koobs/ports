@@ -1,9 +1,10 @@
 PORTNAME=	esbuild
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.25.0
-PORTREVISION=	5
+# DO NOT UPDATE WITHOUT THIS BEING DONE
+# post to phabricator & chromium@ before committing so they can update
+DISTVERSION=	0.28.2
+PORTREVISION=	2
 CATEGORIES=	devel www
-# also bump & test ESBUILD_VERSION in net-im/signal-desktop
 
 MAINTAINER=	dch@FreeBSD.org
 COMMENT=	Extremely fast JavaScript bundler and minifier

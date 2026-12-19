@@ -1,6 +1,6 @@
 PORTNAME=	fontforge
 DISTVERSION=	20230101
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	print
 MASTER_SITES=	https://github.com/${PORTNAME}/${PORTNAME}/releases/download/${DISTVERSION}/
 
@@ -121,5 +121,6 @@ post-patch-FREETYPE-on:
 post-stage-DOCS-on:
 	@${RM} ${STAGEDIR}${DOCSDIR}/.buildinfo \
 		${STAGEDIR}${DOCSDIR}/.nojekyll
+	${RMDIR} ${STAGEDIR}${DOCSDIR}/_sources
 
 .include <bsd.port.mk>

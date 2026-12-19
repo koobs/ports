@@ -1,5 +1,5 @@
 PORTNAME=	magic
-PORTVERSION=	5.45
+PORTVERSION=	5.48
 PORTREVISION=	1
 CATEGORIES=	devel python
 MASTER_SITES=	https://astron.com/pub/file/ \
@@ -16,7 +16,9 @@ WWW=		https://www.darwinsys.com/file/
 
 LICENSE=	BSD2CLAUSE
 
-USES=		python
+USES=		cpe python
+CPE_PRODUCT=	file
+CPE_VENDOR=	file_project
 USE_PYTHON=	autoplist distutils
 
 # both install module as magic.py

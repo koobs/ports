@@ -1,6 +1,6 @@
 PORTNAME=	prometheus-client-mmap
-PORTVERSION=	1.2.10
-PORTREVISION=	1
+PORTVERSION=	1.6.1
+PORTREVISION=	3
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
@@ -8,12 +8,12 @@ MAINTAINER=	mfechner@FreeBSD.org
 COMMENT=	Suite of instrumentation metric primitives
 WWW=		https://gitlab.com/gitlab-org/prometheus-client-mmap
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 
-RUN_DEPENDS=	rubygem-base64>=0:converters/rubygem-base64 \
-		rubygem-bigdecimal>=0:math/rubygem-bigdecimal \
+RUN_DEPENDS=	rubygem-base6402>=0:converters/rubygem-base6402 \
+		rubygem-bigdecimal-gitlab>=0:math/rubygem-bigdecimal-gitlab \
 		rubygem-logger-gitlab>=0:devel/rubygem-logger-gitlab \
-		rubygem-rb_sys>=0.9.109<0.10:lang/rubygem-rb_sys
+		rubygem-rb_sys>=0.9.128<0.10:lang/rubygem-rb_sys
 
 USES=		cargo gem gmake llvm:build
 

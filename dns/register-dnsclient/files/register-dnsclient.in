@@ -1,0 +1,88 @@
+#!/bin/sh
+# %%PORTNAME%%
+
+name=$(basename $0)
+
+if [ ! -t 1 ]
+then
+    tmp_output="$(mktemp /tmp/$name.XXXXXXXXXX)"
+    exec 3>&1 4>&2
+    exec > $tmp_output 2>&1
+fi
+
+clean_exit() {
+    local rc=$1
+
+    [ -f "$KRB5CCNAME" ] && %%GSSAPIBASE%%/bin/kdestroy
+
+    if [ ! -t 1 ]
+    then
+        exec 1>&3 3>&-
+        exec 2>&4 4>&-
+        if [ $rc -ne 0 ]
+        then
+            [ -s $tmp_output ] && cat $tmp_output
+            cp /dev/null $tmp_output
+            rm -f $tmp_output
+            exit $rc
+        fi
+        cp /dev/null $tmp_output
+        rm -f $tmp_output
+        exit $rc
+    else
+        exit $rc
+    fi
+}
+
+# Defaults, overridable via %%LOCALBASE%%/etc/$name.conf
+# NSUPDATE_FLAGS carries additional flags only; -g (GSS-API) is mandatory
+# for this script to work and is always passed regardless of this setting.
+NSUPDATE_FLAGS=""
+RETRY_MAX=1
+RETRY_BASE_DELAY=5
+RETRY_MAX_DELAY=60
+
+[ -f "%%LOCALBASE%%/etc/$name.conf" ] && . "%%LOCALBASE%%/etc/$name.conf"
+
+export KRB5CCNAME="$(mktemp /tmp/krb5cc_${name}.XXXXXXXXXX)"
+KRB5_CLIENT_PRINCIPAL="$(hostname -s)\$"
+
+%%GSSAPIBASE%%/bin/kinit -k "$KRB5_CLIENT_PRINCIPAL"
+rc=$?
+if [ $rc -ne 0 ]
+then
+    KRB5_CLIENT_PRINCIPAL="$(hostname -s | tr '[:lower:]' '[:upper:]')\$"
+    >&2 echo "$name: retrying with $KRB5_CLIENT_PRINCIPAL"
+    %%GSSAPIBASE%%/bin/kinit -k "$KRB5_CLIENT_PRINCIPAL"
+    rc=$?
+    if [ $rc -ne 0 ]
+    then
+        >&2 echo "$name: kinit failed"
+        rc=1
+    fi
+fi
+
+[ $rc -ne 0 ] && clean_exit $rc
+
+attempt=1
+delay=$RETRY_BASE_DELAY
+while true
+do
+    %%LOCALBASE%%/bin/nsupdate -g $NSUPDATE_FLAGS %%LOCALBASE%%/etc/$name.nsupdate
+    rc=$?
+    [ $rc -eq 0 ] && break
+    [ $attempt -ge $RETRY_MAX ] && break
+    >&2 echo "$name: nsupdate failed (attempt $attempt/$RETRY_MAX), retrying in ${delay} s"
+    sleep $delay
+    attempt=$((attempt + 1))
+    delay=$((delay * 2))
+    [ $delay -gt $RETRY_MAX_DELAY ] && delay=$RETRY_MAX_DELAY
+done
+if [ $rc -ne 0 ]
+then
+    >&2 echo "$name: nsupdate failed after $attempt attempt(s)"
+    rc=2
+fi
+
+clean_exit $rc
+

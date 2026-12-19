@@ -1,9 +1,10 @@
 PORTNAME=	wget
 DISTVERSION=	1.25.0
+PORTREVISION=	1
 CATEGORIES=	ftp www
 MASTER_SITES=	GNU
 
-MAINTAINER=	yasu@FreeBSD.org
+MAINTAINER=	adamw@FreeBSD.org
 COMMENT=	Retrieve files from the Net via HTTP(S) and FTP
 WWW=		https://www.gnu.org/s/wget/
 

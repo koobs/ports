@@ -1,5 +1,5 @@
-TIMESTAMP = 1750777412
-SHA256 (go/textproc_go-yq/go-yq-v4.45.4/v4.45.4.mod) = 3828ced67e69ab15e357b5d5d065a4d1b5b4fede629b646c0699b6820c564ffa
-SIZE (go/textproc_go-yq/go-yq-v4.45.4/v4.45.4.mod) = 982
-SHA256 (go/textproc_go-yq/go-yq-v4.45.4/v4.45.4.zip) = dc3ddd7f4ad66e98d26e5deb8826c95fd4d22f1e11989cd3690ddd93780d3fca
-SIZE (go/textproc_go-yq/go-yq-v4.45.4/v4.45.4.zip) = 456199
+TIMESTAMP = 1795829492
+SHA256 (go/textproc_go-yq/go-yq-v4.54.3/v4.54.3.mod) = c1a9a0dbffcab26be9dc432e5be47e16518ef36d3a152703956ff30d1cdf0064
+SIZE (go/textproc_go-yq/go-yq-v4.54.3/v4.54.3.mod) = 1367
+SHA256 (go/textproc_go-yq/go-yq-v4.54.3/v4.54.3.zip) = ff6e1eacfed07d54236eacb8a9b91c758dc2b3fd11b3006c1285317b926afecb
+SIZE (go/textproc_go-yq/go-yq-v4.54.3/v4.54.3.zip) = 638273

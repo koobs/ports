@@ -1,14 +1,13 @@
 PORTNAME=	blst
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.3.14
-PORTREVISION=	1
+DISTVERSION=	0.3.17
 CATEGORIES=	security devel
 
 MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Implementation of BLS12-381 signature algorithm
-WWW=		https://github.com/supranational/blst
+WWW=		https://github.com/supranational/blst/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USE_GITHUB=	yes
@@ -17,6 +16,7 @@ GH_ACCOUNT=	supranational
 USE_LDCONFIG=	yes
 
 SUB_FILES=	libblst.pc
+SUB_LIST=	PORTVERSION=${PORTVERSION}
 
 do-build:
 	cd ${WRKSRC} && ./build.sh -shared

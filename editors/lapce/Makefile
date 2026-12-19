@@ -1,7 +1,7 @@
 PORTNAME=	lapce
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.4.3 # Cargo.lock patched: `make patch cargo-crates`
-PORTREVISION=	1
+DISTVERSION=	0.4.6 # Cargo.lock patched: `make patch cargo-crates`
+PORTREVISION=	9
 CATEGORIES=	editors
 
 MAINTAINER=	eduardo@FreeBSD.org
@@ -11,14 +11,17 @@ WWW=		https://lapce.dev/
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-NOT_FOR_ARCHS=	i386
+NOT_FOR_ARCHS=	armv7 i386
+NOT_FOR_ARCHS_REASON_armv7=	[cranelift-codegen 0.101.4] error when identifying target: "no supported isa found for arch `armv7`"
 NOT_FOR_ARCHS_REASON_i386=	doesn't build: [zstd-sys 2.0.1+zstd.1.5.2] AR_i686_unknown_freebsd = None
+NOT_FOR_ARCHS_REASON=	${NOT_FOR_ARCHS_REASON_${ARCH}}
 
 LIB_DEPENDS=	libssh2.so:security/libssh2 \
 		libgit2.so:devel/libgit2
-RUN_DEPENDS=	xdg-desktop-portal>0:deskutils/xdg-desktop-portal
+RUN_DEPENDS=	tree-sitter-grammars>0:textproc/tree-sitter-grammars \
+		xdg-desktop-portal>0:deskutils/xdg-desktop-portal
 
-USES=		cargo desktop-file-utils dos2unix gmake localbase:ldflags perl5 pkgconfig ssl xorg
+USES=		cargo cpe desktop-file-utils dos2unix gmake localbase:ldflags perl5 pkgconfig ssl xorg
 USE_GITHUB=	yes
 USE_XORG=	xcb
 
@@ -44,5 +47,7 @@ post-install:
 
 post-patch:
 	@${REINPLACE_CMD} -e 's|%%PREFIX%%|${PREFIX}|g' ${WRKSRC}/cargo-crates/fontdb-0.16.2/src/lib.rs
+	@${REINPLACE_CMD} -e 's|%%PREFIX%%|${PREFIX}|g' ${WRKSRC}/cargo-crates/fontdb-0.23.0/src/lib.rs
+	@${REINPLACE_CMD} -e 's|%%DATADIR%%|${PREFIX}/share|g' ${WRKSRC}/lapce-core/src/directory.rs
 
 .include <bsd.port.mk>

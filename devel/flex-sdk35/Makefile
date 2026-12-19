@@ -1,6 +1,6 @@
 PORTNAME=	flex-sdk
 PORTVERSION=	3.5.0.12683
-PORTREVISION=	1
+PORTREVISION=	3
 CATEGORIES=	devel java
 MASTER_SITES=	http://fpdownload.adobe.com/pub/flex/sdk/builds/flex3/
 DISTFILES=	flex_sdk_${PORTVERSION}_mpl.zip
@@ -11,7 +11,9 @@ COMMENT=	Adobe Flex SDK
 WWW=		http://opensource.adobe.com/wiki/display/flexsdk/Flex+3
 
 CONFLICTS=	flex-sdk
-USES=		java zip
+USES=		cpe java zip
+CPE_VENDOR=	adobe
+CPE_PRODUCT=	flex_sdk
 SUB_FILES=	${SCRIPTS:C/\$/.sh/g}
 PLIST_SUB=	PORTNAME=${PORTNAME}
 SUB_LIST=	PORTNAME=${PORTNAME}

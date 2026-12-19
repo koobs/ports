@@ -1,10 +1,10 @@
 PORTNAME=	glibd
-PORTVERSION=	2.4.3
 DISTVERSIONPREFIX=	v
-PORTREVISION=	3
+DISTVERSION=	2.4.4.g
+PORTREVISION=	2
 CATEGORIES=	devel
 
-MAINTAINER=	arrowd@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	D language bindings for the GLib Utility Library
 WWW=		https://github.com/gtkd-developers/GlibD
 
@@ -23,6 +23,7 @@ USE_GNOME=	glib20 introspection
 USE_GITHUB=	yes
 GH_ACCOUNT=	gtkd-developers
 GH_PROJECT=	GlibD
+GH_TAGNAME=	9c37e2e1012b67bc06c46fa742f9bb4190937e81
 
 PIE_UNSAFE=	yes
 

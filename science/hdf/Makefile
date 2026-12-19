@@ -1,54 +1,67 @@
 PORTNAME=	hdf
-DISTVERSION=	4.3.0
+PORTVERSION=	4.4.0
 PORTEPOCH=	1
 CATEGORIES=	science archivers graphics
-MASTER_SITES=	https://github.com/HDFGroup/hdf4/releases/download/hdf${DISTVERSION}/
-DISTNAME=	hdf${DISTVERSION}
+MASTER_SITES=	https://github.com/HDFGroup/hdf4/releases/download/hdf${PORTVERSION}/
+DISTNAME=	hdf${PORTVERSION}
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	Hierarchical Data Format library (from NCSA)
-WWW=		https://www.hdfgroup.org/solutions/hdf4/
+WWW=		https://www.hdfgroup.org/solutions/hdf4/ \
+		https://github.com/HDFGroup/hdf4
 
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-NOT_FOR_ARCHS=		aarch64 armv6 armv7
+NOT_FOR_ARCHS=	aarch64 armv6 armv7
 NOT_FOR_ARCHS_REASON=	fails to compile: no machine type has been defined
 
 LIB_DEPENDS=	libsz.so:science/libaec
 
-USES=		fortran jpeg libtool
+USES=		cmake:testing jpeg localbase
+
+CMAKE_OFF=	BUILD_TESTING \
+		HDF4_BUILD_DOC \
+		HDF4_BUILD_STATIC_TOOLS \
+		HDF4_ENABLE_ANALYZER_TOOLS \
+		HDF4_ENABLE_COVERAGE \
+		HDF4_ENABLE_FORMATTERS \
+		HDF4_ENABLE_SANITIZERS \
+		HDF4_EXTERNALLY_CONFIGURED \
+		HDF4_MINGW_STATIC_GCC_LIBS \
+		HDF4_NO_PACKAGES \
+		HDF4_ONLY_SHARED_LIBS \
+		HDF4_PACK_EXAMPLES \
+		HDF4_USE_LIBAEC_STATIC \
+		HDF4_USE_ZLIB_NG \
+		HDF4_USE_ZLIB_STATIC \
+		JPEG_USE_EXTERNAL \
+		JPEG_USE_LOCALCONTENT \
+		LIBAEC_USE_LOCALCONTENT \
+		SZIP_USE_EXTERNAL \
+		ZLIB_USE_EXTERNAL \
+		ZLIB_USE_LOCALCONTENT
+CMAKE_ON=	BUILD_SHARED_LIBS \
+		BUILD_STATIC_LIBS \
+		HDF4_BUILD_TOOLS \
+		HDF4_ENABLE_DEPRECATED_SYMBOLS \
+		HDF4_ENABLE_SZIP_ENCODING \
+		HDF4_MODULE_MODE_JPEG \
+		HDF4_USE_FOLDERS
 USE_LDCONFIG=	yes
 
-WRKSRC=		${WRKDIR}/hdfsrc
-
-GNU_CONFIGURE=	yes
-CONFIGURE_ARGS=	--enable-shared \
-		--with-jpeg=${LOCALBASE} \
-		--with-szlib=${LOCALBASE}
-
-INSTALL_TARGET=	install-strip
-TEST_TARGET=	check
-
-OPTIONS_DEFINE=		JAVA
-OPTIONS_DEFAULT=	JAVA
-OPTIONS_SUB=		yes
-
-JAVA_CONFIGURE_ENABLE=	java
-JAVA_USES=		java:build
-JAVA_VARS=		JAVA_VERSION=17
-JAVA_CONFIGURE_ENV=	JAVA_HOME=${JAVA_HOME} \
-			PATH=${JAVA_HOME}/bin:${PATH}
-JAVA_MAKE_ENV=		PATH=${JAVA_HOME}/bin:${PATH}
-
-.include <bsd.port.pre.mk>
-
-.if ${GCC_DEFAULT} >= 10
-# workaround for Type mismatch between actual argument at (1) and actual argument at (2) (CHARACTER(0)/INTEGER(4)).
-# in theory, this should set FCFLAGS, but the port does not conform
-FFLAGS+=	-fallow-argument-mismatch
-.endif
+PLIST_SUB=	PORTVERSION=${PORTVERSION}
 
 CONFLICTS_INSTALL=	netcdf-4.[0-9]*
 
-.include <bsd.port.post.mk>
+OPTIONS_DEFINE=	FORTRAN JAVA
+OPTIONS_DEFAULT=FORTRAN JAVA
+OPTIONS_SUB=	yes
+
+FORTRAN_CMAKE_BOOL=	HDF4_BUILD_FORTRAN
+FORTRAN_USES=		fortran
+JAVA_CMAKE_BOOL=	HDF4_BUILD_JAVA
+JAVA_CONFIGURE_ENV=	JAVA_HOME=${JAVA_HOME}
+JAVA_USES=		java:build
+
+.include <bsd.port.mk>

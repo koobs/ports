@@ -1,5 +1,5 @@
 PORTNAME=	omegaT
-DISTVERSION=	6.0.1
+DISTVERSION=	6.1.1
 CATEGORIES=	editors java x11
 MASTER_SITES=	SF/${PORTNAME:tl}/OmegaT%20-%20Standard/OmegaT%20${DISTVERSION}/
 DISTNAME=	OmegaT_${DISTVERSION}_Without_JRE
@@ -9,7 +9,7 @@ MAINTAINER=	rodrigo@FreeBSD.org
 COMMENT=	Powerful translation memory application written in Java
 WWW=		https://omegat.org/
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 
 RUN_DEPENDS=	${LOCALBASE}/bin/bash:shells/bash
 

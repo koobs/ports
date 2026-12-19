@@ -1,3 +1,3 @@
-TIMESTAMP = 1738089156
-SHA256 (flask_socketio-5.5.1.tar.gz) = d946c944a1074ccad8e99485a6f5c79bc5789e3ea4df0bb9c864939586c51ec4
-SIZE (flask_socketio-5.5.1.tar.gz) = 37401
+TIMESTAMP = 1797358126
+SHA256 (flask_socketio-5.7.3.tar.gz) = 0cc9da2eb48363acd9084a7a87343db7e7093e51a79d57c6b6d9ad99b55a22a7
+SIZE (flask_socketio-5.7.3.tar.gz) = 38824

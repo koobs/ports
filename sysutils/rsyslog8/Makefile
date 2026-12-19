@@ -1,6 +1,5 @@
 PORTNAME=	rsyslog
-PORTVERSION=	8.2506.0
-PORTREVISION=	2
+PORTVERSION=	8.2612.1
 CATEGORIES=	sysutils
 MASTER_SITES=	http://www.rsyslog.com/files/download/rsyslog/
 
@@ -8,29 +7,47 @@ MAINTAINER=	matthew@FreeBSD.org
 COMMENT=	Syslogd supporting SQL, TCP, and TLS
 WWW=		https://www.rsyslog.com/
 
-PATCH_SITES=	https://github.com/rgerhards/${PORTNAME}/commit/
-PATCHFILES=	72b8bcc05318f0a72ec828d1a5329fa98c021eb8.patch:-p1
-
 LICENSE=	GPLv3 LGPL3 APACHE20
 LICENSE_COMB=	multi
+LICENSE_FILE_GPLv3=	${WRKSRC}/COPYING
+LICENSE_FILE_APACHE20=	${WRKSRC}/COPYING.ASL20
+LICENSE_FILE_LGPL3=	${WRKSRC}/COPYING.LESSER
 
-LIB_DEPENDS=	libestr.so:devel/libestr \
+FLAVORS=		default mysql pgsql
+mysql_PKGNAMESUFFIX=	-mysql
+pgsql_PKGNAMESUFFIX=	-pgsql
+
+BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}docutils>0:textproc/py-docutils@${PY_FLAVOR}
+
+LIB_DEPENDS=	libcurl.so:ftp/curl \
+		libestr.so:devel/libestr \
 		libfastjson.so:devel/libfastjson \
 		liblogging-rfc3195.so:devel/liblogging \
+		libprotobuf-c.so:devel/protobuf-c \
+		libsnappy.so:archivers/snappy \
 		libuuid.so:misc/libuuid \
-		libcurl.so:ftp/curl
-BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}docutils>0:textproc/py-docutils@${PY_FLAVOR}
+		libyaml.so:textproc/libyaml
 
 USES=		cpe libtool pkgconfig autoreconf python:env
 
 PORTSCOUT=	limit:^8\.
 
-OPTIONS_DEFINE=	DBI DOCS DTLS ELASTIC GCRYPT GSSAPI HTTP JSONPARSE KAFKA \
-		MYSQL NORMALIZE PGSQL RABBITMQ RELP SNMP
+OPTIONS_DEFINE=	BEATS DBI DOCS DTLS ELASTIC GCRYPT GSSAPI HTTP JSONPARSE \
+		KAFKA MYSQL NORMALIZE PGSQL RABBITMQ RELP SNMP
 OPTIONS_RADIO=	SSLLIB
 OPTIONS_RADIO_SSLLIB=	GNUTLS OPENSSL
 OPTIONS_DEFAULT=GCRYPT
 OPTIONS_SUB=	yes
+
+.if ${FLAVOR:U} == mysql
+OPTIONS_SLAVE=	MYSQL
+.elif ${FLAVOR:U} == pgsql
+OPTIONS_SLAVE=	PGSQL
+.endif
+
+BEATS_DESC=		Enable input from Elastic *Beats
+BEATS_CONFIGURE_ENABLE=	imbeats
+BEATS_PLIST_FILES=	lib/rsyslog/imbeats.so
 
 DBI_DESC=		LibDBI output module for rsyslog
 DBI_LIB_DEPENDS=	libdbi.so:databases/libdbi
@@ -120,10 +137,6 @@ SNMP_PLIST_FILES=	lib/rsyslog/omsnmp.so
 
 .ifdef WITH_MYSQL_MICROSECONDS
 EXTRA_PATCHES+=	${FILESDIR}/extra-patch-mysql-microseconds
-.endif
-
-.ifdef WITH_SANE_HOSTNAME
-EXTRA_PATCHES+=	${FILESDIR}/extra-patch-sane-hostname
 .endif
 
 CFLAGS+=	-I${LOCALBASE}/include

@@ -1,14 +1,14 @@
 PORTNAME=	nemu
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.3.1
-PORTREVISION=	1
+DISTVERSION=	3.5.0
 CATEGORIES=	emulators
 
 MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Ncurses UI for QEMU
 WWW=		https://github.com/nemuTUI/nemu
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-2-Clause
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libudev.so:devel/libudev-devd \
 		libjson-c.so:devel/json-c

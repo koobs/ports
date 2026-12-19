@@ -1,6 +1,6 @@
 PORTNAME=	owntone
-DISTVERSION=	28.12
-PORTREVISION=	3
+DISTVERSION=	29.4
+PORTREVISION=	1
 CATEGORIES=	audio
 MASTER_SITES=	https://github.com/owntone/owntone-server/releases/download/${DISTVERSION}/
 
@@ -13,6 +13,7 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 
 LIB_DEPENDS=	libavahi-client.so:net/avahi-app \
 		libavcodec.so:multimedia/ffmpeg \
+		libpipewire-0.3.so:multimedia/pipewire \
 		libconfuse.so:devel/libconfuse \
 		libcurl.so:ftp/curl \
 		libevent_pthreads.so:devel/libevent \
@@ -28,8 +29,8 @@ LIB_DEPENDS=	libavahi-client.so:net/avahi-app \
 		libprotobuf-c.so:devel/protobuf-c \
 		libuuid.so:misc/libuuid
 
-USES=		tar:xz localbase libtool iconv:wchar_t pkgconfig gnome gmake \
-		gperf sqlite gnome pathfix
+USES=		cpe tar:xz localbase libtool iconv:wchar_t pkgconfig gnome \
+		gmake gperf sqlite gnome
 USE_GNOME=	libxml2
 
 GNU_CONFIGURE=	yes
@@ -77,6 +78,9 @@ WEBINTERFACE_LIB_DEPENDS=	libwebsockets.so:net/libwebsockets
 
 NLS_USES=			gettext-runtime
 NLS_CONFIGURE_ENABLE=		nls
+
+CPE_VENDOR=			${PORTNAME}
+CPE_PRODUCT=			${PORTNAME}_server
 
 post-install:
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/owntone/owntone-sqlext.so

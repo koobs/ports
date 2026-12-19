@@ -1,10 +1,11 @@
 PORTNAME=	luakit
 DISTVERSION=	2.4.0
-PORTREVISION=	1
+PORTREVISION=	3
 PORTEPOCH=	1
 CATEGORIES=	www
+MASTER_SITES=	https://github.com/luakit/luakit/releases/download/${DISTVERSION}/
 
-MAINTAINER=	mew14930xvi@inbox.lv
+MAINTAINER=	mce@FreeBSD.org
 COMMENT=	Fast, small, webkit2 based browser framework extensible with Lua
 WWW=		https://luakit.github.io
 
@@ -19,7 +20,6 @@ RUN_DEPENDS=	${LUA_PKGNAMEPREFIX}luafilesystem>=0:devel/luafilesystem@${LUA_FLAV
 
 USES=		compiler:c++11-lang desktop-file-utils gettext-runtime gmake \
 		gnome lua:51 pkgconfig shebangfix sqlite
-USE_GITHUB=	yes
 USE_GNOME=	glib20 gtk30
 SHEBANG_FILES=	build-utils/gentokens.lua
 

@@ -1,6 +1,7 @@
 PORTNAME=	otree
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.4.0
+DISTVERSION=	0.7.1
+PORTREVISION=	4
 CATEGORIES=	textproc
 
 MAINTAINER=	olgeni@FreeBSD.org
@@ -14,166 +15,279 @@ USES=		cargo
 USE_GITHUB=	yes
 GH_ACCOUNT=	fioncat
 
-CARGO_CRATES=	aho-corasick-1.1.3 \
+CARGO_CRATES=	aho-corasick-1.1.4 \
 		allocator-api2-0.2.21 \
-		anstream-0.6.18 \
-		anstyle-1.0.10 \
-		anstyle-parse-0.2.6 \
-		anstyle-query-1.1.2 \
-		anstyle-wincon-3.0.7 \
-		anyhow-1.0.97 \
-		autocfg-1.4.0 \
+		anstream-1.0.0 \
+		anstyle-1.0.14 \
+		anstyle-parse-1.0.0 \
+		anstyle-query-1.1.5 \
+		anstyle-wincon-3.0.11 \
+		anyhow-1.0.103 \
+		approx-0.5.1 \
+		atomic-0.6.1 \
+		autocfg-1.5.1 \
+		base64-0.22.1 \
+		bit-set-0.5.3 \
+		bit-vec-0.6.3 \
 		bitflags-1.3.2 \
-		bitflags-2.9.0 \
-		camino-1.1.9 \
-		cargo-platform-0.1.9 \
-		cargo_metadata-0.19.2 \
-		cassowary-0.3.0 \
-		castaway-0.2.3 \
-		cfg-if-1.0.0 \
-		clap-4.5.34 \
-		clap_builder-4.5.34 \
-		clap_derive-4.5.32 \
-		clap_lex-0.7.4 \
-		colorchoice-1.0.3 \
-		compact_str-0.8.1 \
-		core-foundation-sys-0.8.7 \
-		crossbeam-deque-0.8.6 \
-		crossbeam-epoch-0.9.18 \
-		crossbeam-utils-0.8.21 \
-		crossterm-0.28.1 \
+		bitflags-2.13.0 \
+		block-buffer-0.10.4 \
+		bon-3.9.3 \
+		bon-macros-3.9.3 \
+		bumpalo-3.20.3 \
+		by_address-1.2.1 \
+		bytemuck-1.25.0 \
+		castaway-0.2.4 \
+		cfg-if-1.0.4 \
+		cfg_aliases-0.2.1 \
+		clap-4.6.1 \
+		clap_builder-4.6.0 \
+		clap_derive-4.6.1 \
+		clap_lex-1.1.0 \
+		colorchoice-1.0.5 \
+		compact_str-0.9.1 \
+		console-0.16.4 \
+		convert_case-0.10.0 \
+		cpufeatures-0.2.17 \
+		critical-section-1.2.0 \
+		crossterm-0.29.0 \
 		crossterm_winapi-0.9.1 \
-		darling-0.20.11 \
-		darling_core-0.20.11 \
-		darling_macro-0.20.11 \
-		deranged-0.4.1 \
-		derive_builder-0.20.2 \
-		derive_builder_core-0.20.2 \
-		derive_builder_macro-0.20.2 \
+		crypto-common-0.1.7 \
+		csscolorparser-0.6.2 \
+		darling-0.23.0 \
+		darling_core-0.23.0 \
+		darling_macro-0.23.0 \
+		deltae-0.3.2 \
+		deranged-0.5.8 \
+		derive_more-2.1.1 \
+		derive_more-impl-2.1.1 \
+		digest-0.10.7 \
 		dirs-6.0.0 \
 		dirs-sys-0.5.0 \
-		either-1.15.0 \
+		dispatch2-0.3.1 \
+		document-features-0.2.12 \
+		either-1.16.0 \
+		encode_unicode-1.0.0 \
 		equivalent-1.0.2 \
-		errno-0.3.10 \
+		errno-0.3.14 \
+		euclid-0.22.14 \
+		fancy-regex-0.11.0 \
+		fast-srgb8-1.0.0 \
+		fastrand-2.4.1 \
 		filedescriptor-0.8.3 \
-		filetime-0.2.25 \
+		finl_unicode-1.4.0 \
+		fixedbitset-0.4.2 \
 		fnv-1.0.7 \
-		foldhash-0.1.5 \
+		foldhash-0.2.0 \
 		fsevent-sys-4.1.0 \
-		getrandom-0.2.15 \
-		hashbrown-0.15.2 \
+		futures-core-0.3.32 \
+		futures-task-0.3.32 \
+		futures-util-0.3.32 \
+		generic-array-0.14.7 \
+		getrandom-0.2.17 \
+		getrandom-0.3.4 \
+		getrandom-0.4.3 \
+		hashbrown-0.16.1 \
+		hashbrown-0.17.1 \
+		hcl-edit-0.9.6 \
+		hcl-primitives-0.1.11 \
+		hcl-rs-0.19.7 \
 		heck-0.5.0 \
+		hex-0.4.3 \
 		humansize-2.1.3 \
 		ident_case-1.0.1 \
-		indexmap-2.8.0 \
-		indoc-2.0.6 \
-		inotify-0.11.0 \
-		inotify-sys-0.1.5 \
-		instability-0.3.7 \
-		is_terminal_polyfill-1.70.1 \
-		itertools-0.13.0 \
-		itoa-1.0.15 \
-		kqueue-1.0.8 \
-		kqueue-sys-1.0.4 \
-		libc-0.2.171 \
-		libm-0.2.11 \
-		libredox-0.1.3 \
-		libyml-0.0.5 \
-		linux-raw-sys-0.4.15 \
-		lock_api-0.4.12 \
-		log-0.4.27 \
-		lru-0.12.5 \
-		memchr-2.7.4 \
-		mio-1.0.3 \
-		notify-8.0.0 \
-		notify-types-2.0.0 \
-		ntapi-0.4.1 \
-		num-conv-0.1.0 \
+		indexmap-2.14.0 \
+		indoc-2.0.7 \
+		inotify-0.11.3 \
+		inotify-sys-0.1.7 \
+		instability-0.3.12 \
+		is_terminal_polyfill-1.70.2 \
+		itertools-0.14.0 \
+		itoa-1.0.18 \
+		js-sys-0.3.103 \
+		kasuari-0.4.12 \
+		kqueue-1.2.0 \
+		kqueue-sys-1.1.2 \
+		kstring-2.0.2 \
+		lab-0.11.0 \
+		lazy_static-1.5.0 \
+		libc-0.2.186 \
+		libm-0.2.16 \
+		libredox-0.1.18 \
+		line-clipping-0.3.7 \
+		linux-raw-sys-0.12.1 \
+		litrs-1.0.0 \
+		lock_api-0.4.14 \
+		log-0.4.33 \
+		lru-0.18.0 \
+		mac_address-1.1.8 \
+		memchr-2.8.2 \
+		memmem-0.1.1 \
+		memo-map-0.3.3 \
+		memoffset-0.9.1 \
+		minijinja-2.21.0 \
+		minimal-lexical-0.2.1 \
+		mio-1.2.1 \
+		nix-0.29.0 \
+		nom-7.1.3 \
+		notify-8.2.0 \
+		notify-types-2.1.0 \
+		noyalib-0.0.13 \
+		ntapi-0.4.3 \
+		num-conv-0.2.2 \
+		num-derive-0.4.2 \
+		num-traits-0.2.19 \
 		num_threads-0.1.7 \
-		once_cell-1.21.3 \
+		objc2-0.6.4 \
+		objc2-core-foundation-0.3.2 \
+		objc2-encode-4.1.0 \
+		objc2-foundation-0.3.2 \
+		objc2-io-kit-0.3.2 \
+		objc2-open-directory-0.3.2 \
+		once_cell-1.21.4 \
+		once_cell_polyfill-1.70.2 \
 		option-ext-0.2.0 \
-		parking_lot-0.12.3 \
-		parking_lot_core-0.9.10 \
+		ordered-float-4.6.0 \
+		palette-0.7.6 \
+		palette_derive-0.7.6 \
+		parking_lot-0.12.5 \
+		parking_lot_core-0.9.12 \
 		paste-1.0.15 \
+		pest-2.8.7 \
+		pest_derive-2.8.7 \
+		pest_generator-2.8.7 \
+		pest_meta-2.8.7 \
+		phf-0.11.3 \
+		phf_codegen-0.11.3 \
+		phf_generator-0.11.3 \
+		phf_macros-0.11.3 \
+		phf_shared-0.11.3 \
+		pin-project-lite-0.2.17 \
+		portable-atomic-1.13.1 \
 		powerfmt-0.2.0 \
-		proc-macro2-1.0.94 \
-		quote-1.0.40 \
-		ratatui-0.29.0 \
-		rayon-1.10.0 \
-		rayon-core-1.12.1 \
-		redox_syscall-0.5.10 \
-		redox_users-0.5.0 \
-		regex-1.11.1 \
-		regex-automata-0.4.9 \
-		regex-syntax-0.8.5 \
+		pratt-0.4.0 \
+		prettyplease-0.2.37 \
+		proc-macro2-1.0.106 \
+		quick-xml-0.41.0 \
+		quote-1.0.46 \
+		r-efi-5.3.0 \
+		r-efi-6.0.0 \
+		rand-0.8.6 \
+		rand_core-0.6.4 \
+		ratatui-0.30.2 \
+		ratatui-core-0.1.2 \
+		ratatui-crossterm-0.1.2 \
+		ratatui-macros-0.7.2 \
+		ratatui-termina-0.1.0 \
+		ratatui-termwiz-0.1.2 \
+		ratatui-widgets-0.3.2 \
+		redox_syscall-0.5.18 \
+		redox_users-0.5.2 \
+		regex-1.12.4 \
+		regex-automata-0.4.14 \
+		regex-syntax-0.8.11 \
+		rustc-hash-2.1.3 \
 		rustc_version-0.4.1 \
-		rustix-0.38.44 \
-		rustversion-1.0.20 \
-		ryu-1.0.20 \
+		rustix-1.1.4 \
+		rustversion-1.0.23 \
+		ryu-1.0.23 \
 		same-file-1.0.6 \
 		scopeguard-1.2.0 \
-		semver-1.0.26 \
-		serde-1.0.219 \
-		serde_derive-1.0.219 \
-		serde_json-1.0.140 \
-		serde_spanned-0.6.8 \
-		serde_yml-0.0.12 \
-		signal-hook-0.3.17 \
-		signal-hook-mio-0.2.4 \
-		signal-hook-registry-1.4.2 \
-		simple-error-0.3.1 \
-		smallvec-1.14.0 \
+		semver-1.0.28 \
+		serde-1.0.228 \
+		serde_core-1.0.228 \
+		serde_derive-1.0.228 \
+		serde_ignored-0.1.14 \
+		serde_json-1.0.150 \
+		serde_spanned-1.1.1 \
+		sha2-0.10.9 \
+		signal-hook-0.3.18 \
+		signal-hook-mio-0.2.5 \
+		signal-hook-registry-1.4.8 \
+		simple-error-0.3.2 \
+		siphasher-1.0.3 \
+		slab-0.4.12 \
+		smallvec-1.15.2 \
 		static_assertions-1.1.0 \
 		strsim-0.11.1 \
-		strum-0.26.3 \
-		strum_macros-0.26.4 \
-		syn-2.0.100 \
-		sysinfo-0.33.1 \
+		strum-0.28.0 \
+		strum_macros-0.28.0 \
+		syn-1.0.109 \
+		syn-2.0.118 \
+		sysinfo-0.39.5 \
+		tempfile-3.27.0 \
+		termina-0.3.3 \
+		terminfo-0.9.0 \
+		termios-0.3.3 \
+		termwiz-0.23.3 \
 		thiserror-1.0.69 \
-		thiserror-2.0.12 \
+		thiserror-2.0.18 \
 		thiserror-impl-1.0.69 \
-		thiserror-impl-2.0.12 \
-		time-0.3.41 \
-		time-core-0.1.4 \
-		time-macros-0.2.22 \
-		toml-0.8.20 \
-		toml_datetime-0.6.8 \
-		toml_edit-0.22.24 \
-		tui-tree-widget-0.23.0 \
-		unicode-ident-1.0.18 \
-		unicode-segmentation-1.12.0 \
-		unicode-truncate-1.1.0 \
-		unicode-width-0.1.14 \
+		thiserror-impl-2.0.18 \
+		time-0.3.53 \
+		time-core-0.1.9 \
+		time-macros-0.2.31 \
+		toml-1.1.2+spec-1.1.0 \
+		toml_datetime-1.1.1+spec-1.1.0 \
+		toml_parser-1.1.2+spec-1.1.0 \
+		toml_writer-1.1.1+spec-1.1.0 \
+		tui-tree-widget-0.24.0 \
+		typenum-1.20.1 \
+		ucd-trie-0.1.7 \
+		unicode-ident-1.0.24 \
+		unicode-segmentation-1.13.3 \
+		unicode-truncate-2.0.1 \
 		unicode-width-0.2.0 \
 		utf8parse-0.2.2 \
-		vergen-9.0.4 \
-		vergen-lib-0.1.6 \
+		uuid-1.23.4 \
+		vecmap-rs-0.2.5 \
+		vergen-10.0.1 \
+		vergen-lib-10.0.1 \
 		version_check-0.9.5 \
+		vtparse-0.6.2 \
 		walkdir-2.5.0 \
-		wasi-0.11.0+wasi-snapshot-preview1 \
+		wasi-0.11.1+wasi-snapshot-preview1 \
+		wasip2-1.0.4+wasi-0.2.12 \
+		wasm-bindgen-0.2.126 \
+		wasm-bindgen-macro-0.2.126 \
+		wasm-bindgen-macro-support-0.2.126 \
+		wasm-bindgen-shared-0.2.126 \
+		wezterm-bidi-0.2.3 \
+		wezterm-blob-leases-0.1.1 \
+		wezterm-color-types-0.3.0 \
+		wezterm-dynamic-0.2.1 \
+		wezterm-dynamic-derive-0.1.1 \
+		wezterm-input-types-0.1.0 \
 		winapi-0.3.9 \
 		winapi-i686-pc-windows-gnu-0.4.0 \
-		winapi-util-0.1.9 \
+		winapi-util-0.1.11 \
 		winapi-x86_64-pc-windows-gnu-0.4.0 \
-		windows-0.57.0 \
-		windows-core-0.57.0 \
-		windows-implement-0.57.0 \
-		windows-interface-0.57.0 \
-		windows-result-0.1.2 \
-		windows-sys-0.52.0 \
-		windows-sys-0.59.0 \
-		windows-targets-0.52.6 \
-		windows_aarch64_gnullvm-0.52.6 \
-		windows_aarch64_msvc-0.52.6 \
-		windows_i686_gnu-0.52.6 \
-		windows_i686_gnullvm-0.52.6 \
-		windows_i686_msvc-0.52.6 \
-		windows_x86_64_gnu-0.52.6 \
-		windows_x86_64_gnullvm-0.52.6 \
-		windows_x86_64_msvc-0.52.6 \
-		winnow-0.7.4
+		windows-0.62.2 \
+		windows-collections-0.3.2 \
+		windows-core-0.62.2 \
+		windows-future-0.3.2 \
+		windows-implement-0.60.2 \
+		windows-interface-0.59.3 \
+		windows-link-0.2.1 \
+		windows-numerics-0.3.1 \
+		windows-result-0.4.1 \
+		windows-strings-0.5.1 \
+		windows-sys-0.60.2 \
+		windows-sys-0.61.2 \
+		windows-targets-0.53.5 \
+		windows-threading-0.2.1 \
+		windows_aarch64_gnullvm-0.53.1 \
+		windows_aarch64_msvc-0.53.1 \
+		windows_i686_gnu-0.53.1 \
+		windows_i686_gnullvm-0.53.1 \
+		windows_i686_msvc-0.53.1 \
+		windows_x86_64_gnu-0.53.1 \
+		windows_x86_64_gnullvm-0.53.1 \
+		windows_x86_64_msvc-0.53.1 \
+		winnow-1.0.3 \
+		wit-bindgen-0.57.1 \
+		zmij-1.0.21
 
 PLIST_FILES=	bin/otree
 
 .include <bsd.port.mk>
-

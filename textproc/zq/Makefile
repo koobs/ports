@@ -1,5 +1,5 @@
 PORTNAME=	zq
-PORTREVISION=	3
+PORTREVISION=	9
 
 COMMENT=	Easier and faster alternative to jq
 

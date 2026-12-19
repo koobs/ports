@@ -1,9 +1,10 @@
 PORTNAME=	webgrind
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.9.2
+DISTVERSION=	1.9.4
+PORTREVISION=	1
 CATEGORIES=	www
 
-MAINTAINER=	franco@opnsense.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Xdebug Profiling Web Frontend in PHP
 WWW=		https://github.com/jokkedk/webgrind
 

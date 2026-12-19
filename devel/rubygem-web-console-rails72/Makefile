@@ -1,5 +1,6 @@
 PORTNAME=	web-console
 PORTVERSION=	4.2.1
+PORTREVISION=	1
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 PKGNAMESUFFIX=	-rails72
@@ -19,6 +20,8 @@ RUN_DEPENDS=	rubygem-activemodel72>=6.0.0:databases/rubygem-activemodel72 \
 USES=		cpe gem
 
 NO_ARCH=	yes
+
+PORTSCOUT=	limit:^4\.2\.
 
 CPE_VENDOR=	rubyonrails
 CPE_PRODUCT=	web_console

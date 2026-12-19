@@ -1,5 +1,5 @@
 PORTNAME=	Plack-Middleware-Session
-PORTVERSION=	0.35
+PORTVERSION=	0.36
 CATEGORIES=	www perl5
 MASTER_SITES=	CPAN
 PKGNAMEPREFIX=	p5-
@@ -10,7 +10,7 @@ WWW=		https://metacpan.org/release/Plack-Middleware-Session
 
 LICENSE=	ART10 GPLv1+
 LICENSE_COMB=	dual
-LICENSE_FILE=	${WRKSRC}/LICENSE
+LICENSE_FILE_GPLv1+ =	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${RUN_DEPENDS}
 RUN_DEPENDS=	p5-Cookie-Baker>=0.12:www/p5-Cookie-Baker \
@@ -27,8 +27,9 @@ TEST_DEPENDS=	p5-DBD-SQLite>=0:databases/p5-DBD-SQLite \
 		p5-Test-TCP>=0:devel/p5-Test-TCP \
 		p5-YAML>=0:textproc/p5-YAML
 
-USES=		perl5
+USES=		cpe perl5
 USE_PERL5=	modbuildtiny
+CPE_VENDOR=	plack
 
 NO_ARCH=	yes
 

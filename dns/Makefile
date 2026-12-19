@@ -1,23 +1,25 @@
     COMMENT = Domain Name Service tools
 
+    SUBDIR += aardvark-dns
     SUBDIR += acme-dns
     SUBDIR += adns
     SUBDIR += amass
     SUBDIR += axfr2acl
     SUBDIR += bind-tools
     SUBDIR += bind9-devel
-    SUBDIR += bind918
     SUBDIR += bind920
     SUBDIR += bindgraph
     SUBDIR += blocky
     SUBDIR += c-ares
+    SUBDIR += cascade
     SUBDIR += cli53
+    SUBDIR += cmdns-cli
     SUBDIR += coredns
     SUBDIR += ddclient
     SUBDIR += ddns
-    SUBDIR += denominator
     SUBDIR += dhisd
     SUBDIR += dlint
+    SUBDIR += dns-blackhole
     SUBDIR += dns-ui
     SUBDIR += dns2blackhole
     SUBDIR += dns2tcp
@@ -32,17 +34,18 @@
     SUBDIR += dnsdist
     SUBDIR += dnsenum
     SUBDIR += dnsflood
+    SUBDIR += dnsglobe
     SUBDIR += dnshistory
     SUBDIR += dnsjava
     SUBDIR += dnsjit
     SUBDIR += dnsmasq
-    SUBDIR += dnsmasq-devel
     SUBDIR += dnsmax-perl
     SUBDIR += dnsperf
     SUBDIR += dnsproxy
     SUBDIR += dnsrecon
     SUBDIR += dnsreflector
     SUBDIR += dnssec-rr
+    SUBDIR += dnst
     SUBDIR += dnstable
     SUBDIR += dnstable-convert
     SUBDIR += dnstop
@@ -54,7 +57,6 @@
     SUBDIR += dnswall
     SUBDIR += dnsx
     SUBDIR += doc
-    SUBDIR += dog
     SUBDIR += doggo
     SUBDIR += doh-proxy
     SUBDIR += dq
@@ -64,13 +66,11 @@
     SUBDIR += encrypted-dns-server
     SUBDIR += fastresolve
     SUBDIR += flamethrower
-    SUBDIR += fpdns
     SUBDIR += gdnsd2
     SUBDIR += gdnsd3
     SUBDIR += gen6dns
     SUBDIR += getdns
     SUBDIR += godns
-    SUBDIR += hesiod
     SUBDIR += hetzner_ddns
     SUBDIR += hostdb
     SUBDIR += https_dns_proxy
@@ -83,6 +83,7 @@
     SUBDIR += kf6-kdnssd
     SUBDIR += knock
     SUBDIR += knot-resolver
+    SUBDIR += knot-resolver6
     SUBDIR += knot3
     SUBDIR += ldapdns
     SUBDIR += ldns
@@ -124,6 +125,7 @@
     SUBDIR += p5-DNS-ZoneParse
     SUBDIR += p5-DNS-nsdiff
     SUBDIR += p5-Data-Validate-Domain
+    SUBDIR += p5-Domain-PublicSuffix
     SUBDIR += p5-IO-Async-Resolver-DNS
     SUBDIR += p5-Mozilla-PublicSuffix
     SUBDIR += p5-Net-Amazon-Route53
@@ -142,7 +144,6 @@
     SUBDIR += p5-Net-DNS-TestNS
     SUBDIR += p5-Net-DNS-ToolKit
     SUBDIR += p5-Net-DNS-Zone-Parser
-    SUBDIR += p5-Net-DNS-ZoneFile-Fast
     SUBDIR += p5-Net-DNSBL-MultiDaemon
     SUBDIR += p5-Net-DNSBL-Statistics
     SUBDIR += p5-Net-DRI
@@ -171,6 +172,7 @@
     SUBDIR += pear-Horde_Idna
     SUBDIR += pear-Net_DNS2
     SUBDIR += pear-Net_DNS21
+    SUBDIR += poweradmin
     SUBDIR += powerdns
     SUBDIR += powerdns-recursor
     SUBDIR += prometheus-dnssec-exporter
@@ -182,7 +184,6 @@
     SUBDIR += py-dns-lexicon
     SUBDIR += py-dnslib
     SUBDIR += py-dnspython
-    SUBDIR += py-dnspython1
     SUBDIR += py-easyzone
     SUBDIR += py-idna
     SUBDIR += py-ldns
@@ -206,6 +207,7 @@
     SUBDIR += rbllookup
     SUBDIR += rbllookup-ng
     SUBDIR += rdap
+    SUBDIR += register-dnsclient
     SUBDIR += renewck
     SUBDIR += rpsl2acl
     SUBDIR += rubygem-dnsruby
@@ -224,7 +226,7 @@
     SUBDIR += rubygem-validates_hostname
     SUBDIR += rubygem-validates_hostname-gitlab
     SUBDIR += rubygem-zonefile
-    SUBDIR += samba-nsupdate
+    SUBDIR += s6-dns
     SUBDIR += scavenge
     SUBDIR += sleuth
     SUBDIR += subfinder

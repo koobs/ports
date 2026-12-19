@@ -1,16 +1,16 @@
 PORTNAME=		minimap2
 DISTVERSIONPREFIX=	v
-DISTVERSION=		2.30
+DISTVERSION=		2.31
 CATEGORIES=		biology
 
-MAINTAINER=	jwb@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Pairwise aligner for genomic and spliced nucleotide sequences
 WWW=		https://github.com/lh3/minimap2
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
-NOT_FOR_ARCHS=		i386 mips powerpc powerpcspe
+NOT_FOR_ARCHS=		i386 powerpc powerpcspe
 NOT_FOR_ARCHS_REASON=	Requires 64-bit processor, except ARM NEON
 
 BUILD_DEPENDS=	simde>0:devel/simde

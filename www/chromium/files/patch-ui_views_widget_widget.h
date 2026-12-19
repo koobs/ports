@@ -1,7 +1,7 @@
---- ui/views/widget/widget.h.orig	2025-07-02 06:08:04 UTC
+--- ui/views/widget/widget.h.orig	2026-11-11 14:44:17 UTC
 +++ ui/views/widget/widget.h
-@@ -488,7 +488,7 @@ class VIEWS_EXPORT Widget : public internal::NativeWid
-     bool force_system_menu_for_frameless = false;
+@@ -498,7 +498,7 @@ class VIEWS_EXPORT Widget : public internal::NativeWid
+     bool dont_show_in_taskbar = false;
  #endif  // BUILDFLAG(IS_WIN)
  
 -#if BUILDFLAG(IS_LINUX)

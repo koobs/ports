@@ -1,24 +1,28 @@
 PORTNAME=	drawio
-PORTVERSION=	26.2.15
-PORTREVISION=	8
-DISTVERSIONPREFIX=	x86_64-
+PORTVERSION=	32.8.0
+DISTVERSIONPREFIX=	amd64-
+PORTREVISION=	1
 CATEGORIES=	graphics
 MASTER_SITES=	https://github.com/jgraph/drawio-desktop/releases/download/v${PORTVERSION}/
-EXTRACT_SUFX=	.rpm
+EXTRACT_SUFX=	.deb
 
-MAINTAINER=	x636808@gmail.com
+MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Diagramming and whiteboarding desktop app
 WWW=		https://drawio.com/
 
 LICENSE=	APACHE20
 
-USES=		desktop-file-utils electronfix:35 shared-mime-info
+USES=		cpe desktop-file-utils electronfix:44 shared-mime-info
+CPE_VENDOR=	diagrams
 
 NO_BUILD=	yes
 SUB_FILES=	drawio
 NO_WRKSUBDIR=	yes
 
 ELECTRONFIX_MAIN_EXECUTABLE=	drawio
+
+post-extract:
+	cd ${WRKSRC} && ${TAR} -xvf data.tar.xz
 
 do-install:
 	cd ${WRKSRC}/opt/ && ${COPYTREE_SHARE} ${PORTNAME} ${STAGEDIR}${PREFIX}/share

@@ -1,5 +1,5 @@
-TIMESTAMP = 1712440763
-SHA256 (go/devel_glab/glab-v1.38.0/v1.38.0.mod) = ca0d8130fd4a3eb3033eba19f0efbdb3c9f1ff87dd08c777945e1f399f825256
-SIZE (go/devel_glab/glab-v1.38.0/v1.38.0.mod) = 4249
-SHA256 (go/devel_glab/glab-v1.38.0/v1.38.0.zip) = 9cba64d5625d335f94898c429974fd576247c986c2455590138d8e25a33c543e
-SIZE (go/devel_glab/glab-v1.38.0/v1.38.0.zip) = 17103966
+TIMESTAMP = 1797492863
+SHA256 (go/devel_glab/glab-v1.140.0/v1.140.0.mod) = d8bf0f6127360e146ee3ac6ff6918a143df6db158a3854e4ff6cd41f2005ae3e
+SIZE (go/devel_glab/glab-v1.140.0/v1.140.0.mod) = 7514
+SHA256 (go/devel_glab/glab-v1.140.0/v1.140.0.zip) = e707084128d3a0bd482b83b36d62e7f5d5274099a204dc0fa42c0ba1dacc7fb3
+SIZE (go/devel_glab/glab-v1.140.0/v1.140.0.zip) = 20759379

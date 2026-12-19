@@ -1,35 +1,33 @@
 PORTNAME=	paps
-PORTVERSION=	0.8.0
-DISTVERSIONPREFIX=	v
-PORTREVISION=	2
+DISTVERSION=	0.8.1
 CATEGORIES=	print
+MASTER_SITES=	https://github.com/dov/${PORTNAME}/releases/download/v${DISTVERSION}/
 
-PATCH_SITES=	${WWW}/commit/
-PATCHFILES+=	e9270aaac5e0b8018a6fad9a562ee48e7b2c3113.patch:-p1 # https://github.com/dov/paps/pull/71
-
-MAINTAINER=	ports@FreeBSD.org
-COMMENT=	UTF-8 to PostScript converter using Pango
-WWW=		https://github.com/${GH_ACCOUNT}/${GH_PROJECT}
+MAINTAINER=	mce@FreeBSD.org
+COMMENT=	Text to PostScript, PDF and SVG converter using Pango
+WWW=		https://github.com/dov/paps
 
 LICENSE=	LGPL20
 LICENSE_FILE=	${WRKSRC}/COPYING.LIB
 
-BROKEN_i386=	compilation fails, see https://github.com/dov/paps/issues/60
+LIB_DEPENDS=	libfmt.so:devel/libfmt \
+		libpaper.so:print/libpaper
+RUN_DEPENDS=	source-highlight>0:textproc/source-highlight
 
-LIB_DEPENDS=	libfmt.so:devel/libfmt
-
-USES=		cmake:indirect compiler:c++17-lang meson gnome pkgconfig python:env shebangfix
-USE_CXXSTD=	c++17
-USE_GITHUB=	yes
-GH_ACCOUNT=	dov
+USES=		compiler:c++17-lang gnome meson pkgconfig python:env,run \
+		shebangfix tar:xz
 USE_GNOME=	cairo pango
-
 SHEBANG_FILES=	${WRKSRC}/scripts/src-to-paps
 
-PLIST_FILES=	bin/paps share/man/man1/paps.1.gz
+PLIST_FILES=	bin/paps \
+		bin/src-to-paps \
+		share/man/man1/paps.1.gz \
+		share/paps/pango_markup.outlang
 
-post-install:
-	${ECHO_CMD} "bin/src-to-paps" >> ${TMPPLIST}
-	${ECHO_CMD} "share/paps/pango_markup.outlang" >> ${TMPPLIST}
+post-patch:
+	${REINPLACE_CMD} -e "/^libpaper/s|)|, dirs: ['${LOCALBASE}/lib'], )|" \
+		${WRKSRC}/meson.build
+	${REINPLACE_CMD} -e '/pango_markup.outlang/s,/usr/local,${PREFIX},' \
+		${WRKSRC}/scripts/src-to-paps
 
 .include <bsd.port.mk>

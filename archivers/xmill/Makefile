@@ -3,14 +3,12 @@ DISTVERSION=	0.8
 CATEGORIES=	archivers
 MASTER_SITES=	SF
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	danfe@FreeBSD.org
 COMMENT=	Efficient compressor for XML
-WWW=		https://sourceforge.net/projects/xmill/
+WWW=		https://homes.cs.washington.edu/~suciu/XMILL/
 
-DEPRECATED=	Outdated and abandoned, last release in 2004
-EXPIRATION_DATE=2025-07-31
-
-USES=		dos2unix zip
+USES=		cpe dos2unix zip
+CPE_VENDOR=	att
 DOS2UNIX_FILES=	${MAKEFILE} XMill/*.cpp
 USE_CXXSTD=	c++14
 

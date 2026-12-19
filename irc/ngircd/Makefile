@@ -1,18 +1,19 @@
 PORTNAME=	ngircd
-DISTVERSION=	27
-PORTREVISION=	1
+DISTVERSION=	29
 PORTEPOCH=	1
 CATEGORIES=	irc
 MASTER_SITES=	https://ngircd.barton.de/pub/ngircd/ \
 		https://ngircd.mirror.3rz.de/pub/ngircd/ \
 		https://ngircd.sourceforge.io/pub/ngircd/
 
-MAINTAINER=	me@svmhdvn.name
+MAINTAINER=	siva@FreeBSD.org
 COMMENT=	Free open source daemon for Internet Relay Chat (IRC)
 WWW=		https://ngircd.barton.de/
 
 LICENSE=	GPLv2+
 LICENSE_FILE=	${WRKSRC}/COPYING
+
+TEST_DEPENDS=	expect:lang/expect
 
 USES=		cpe localbase:ldflags tar:xz
 CPE_VENDOR=	barton
@@ -20,6 +21,8 @@ CPE_VERSION=	${DISTVERSION:C/^([0-9]+)$/\1.0/}
 USE_RC_SUBR=	${PORTNAME}
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	--sysconfdir=${ETCDIR}
+
+TEST_TARGET=	check
 
 USERS=		${PORTNAME}
 GROUPS=		${PORTNAME}

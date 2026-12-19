@@ -1,5 +1,5 @@
 PORTNAME=	foot
-DISTVERSION=	1.22.3
+DISTVERSION=	1.28.0
 CATEGORIES=	x11 wayland
 MASTER_SITES=	https://codeberg.org/dnkl/${PORTNAME}/archive/${DISTVERSIONFULL}${EXTRACT_SUFX}?dummy=/
 
@@ -22,7 +22,6 @@ LIB_DEPENDS=	libepoll-shim.so:devel/libepoll-shim \
 USES=		compiler:c11 meson pkgconfig xorg
 USE_XORG=	pixman
 WRKSRC=		${WRKDIR}/${PORTNAME}
-MESON_ARGS=	-Dwerror=false # XXX Drop after 1.20.3/1.21.0 update
 
 OPTIONS_DEFINE=	DOCS LTO NOTIFY PGO UTF8PROC XDG
 OPTIONS_DEFAULT=LTO NOTIFY PGO UTF8PROC XDG
@@ -79,7 +78,7 @@ post-build-PGO-on:
 	(cd ${BUILD_WRKSRC} && ./${PORTNAME} --version) # -Wbackend-plugin/-Wmissing-profile
 .if defined(WAYLAND_DISPLAY)
 # Likely a local build, so optimize for the current config
-	(cd ${BUILD_WRKSRC} && LC_ALL=en_US.UTF-8 ./${PORTNAME} ${PYTHON_CMD} \
+	(cd ${BUILD_WRKSRC} && ./${PORTNAME} ${PYTHON_CMD} \
 		${WRKSRC}/scripts/generate-alt-random-writes.py \
 		${PGO_SCRIPT_ARGS})
 .else

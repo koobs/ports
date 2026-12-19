@@ -40,19 +40,12 @@ MASTER_SITE_PORTS_JP+= \
 
 .if !defined(IGNORE_MASTER_SITE_AFTERSTEP)
 MASTER_SITE_AFTERSTEP+= \
-	ftp://ftp.afterstep.org/%SUBDIR%/ \
-	ftp://ftp.kddlabs.co.jp/X11/AfterStep/%SUBDIR%/
+	ftp://ftp.afterstep.org/%SUBDIR%/
 .endif
 
 .if !defined(IGNORE_MASTER_SITE_APACHE)
 MASTER_SITE_APACHE+= \
-	https://dlcdn.apache.org/%SUBDIR%/ \
-	https://ftp.wayne.edu/apache/%SUBDIR%/ \
-	https://mirror.its.dal.ca/apache/%SUBDIR%/ \
-	http://mirror.cogentco.com/pub/apache/%SUBDIR%/ \
-	http://mirror.navercorp.com/apache/%SUBDIR%/ \
-	http://ftp.kddi-research.jp/infosystems/apache/%SUBDIR%/ \
-	http://miroir.univ-lorraine.fr/apache/%SUBDIR%/
+	https://dlcdn.apache.org/%SUBDIR%/
 .endif
 
 .if !defined(IGNORE_MASTER_SITE_APACHE_COMMONS_BINARIES)
@@ -113,7 +106,7 @@ MASTER_SITE_CRAN_ARCHIVE+= ${MASTER_SITE_CRAN:S,$,Archive/${PORTNAME}/,}
 .endif
 
 .if !defined(IGNORE_MASTER_SITE_CRATESIO)
-MASTER_SITE_CRATESIO+=	https://crates.io/api/v1/crates/%SUBDIR%/download?dummy=/
+MASTER_SITE_CRATESIO+=	https://static.crates.io/crates/%SUBDIR%?dummy=/
 .endif
 
 .if !defined(IGNORE_MASTER_SITE_DEBIAN)
@@ -246,6 +239,195 @@ MASTER_SITE_GENTOO+= \
 	http://ftp.uni-hannover.de/gentoo/%SUBDIR%/ \
 	http://gentoo-mirror.flux.utah.edu/%SUBDIR%/
 .endif
+
+# Keep this before USE_FORGEJO to avoid a bogus warning with make makesum
+.if !(make(fetch) && !empty(NO_CHECKSUM) && !empty(DISABLE_SIZE))
+.  if !empty(MASTER_SITES:M*/codeberg.org/*/archive/*)
+DEV_WARNING+=	"MASTER_SITES contains ${MASTER_SITES:M*/codeberg.org/*/archive/*}, please use USE_FORGEJO instead."
+.  endif
+.endif
+
+.if !defined(IGNORE_MASTER_SITE_FORGEJO)
+#
+# In order to use Forgejo your port must define USE_FORGEJO and the following
+# variables:
+#
+# FJ_SITE       - base URL of the Forgejo instance, including any port
+#                 or path prefix the instance is served under.
+#                 default: https://codeberg.org
+#
+# FJ_ACCOUNT    - account name of the Forgejo user hosting the project
+#                 default: ${PORTNAME}
+#
+# FJ_PROJECT    - name of the project on Forgejo
+#                 default: ${PORTNAME}
+#                 Forgejo archives extract to a directory named after the
+#                 project, so every group, including the default, must use
+#                 a distinct FJ_PROJECT.
+#
+# FJ_TAGNAME    - name of the tag to download (2.0.1, hash, ...)
+#                 Using the name of a branch here is incorrect. It is
+#                 possible to do FJ_TAGNAME= GIT_HASH to do a snapshot.
+#                 default: ${DISTVERSIONFULL}
+#
+# FJ_SUBDIR     - directory relative to WRKSRC where to move this distfile's
+#                 content after extracting.
+#
+# FJ_TUPLE      - above shortened to
+#                 [site[:port][/webroot]:]account:project:tagname[:group][/subdir]
+#
+.  if defined(USE_FORGEJO)
+.    if defined(FJ_TUPLE)
+.      for _tuple in ${FJ_TUPLE}
+_t_tmp=${_tuple}
+# Anything the pattern does not consume is a malformed part of the tuple.
+.        if !empty(_t_tmp:C@^(([^:]*://[^:/]*(:[0-9]{1,5})?(/[^:]*[^/])?:)?)([^:]*):([^:]*):([^:]*)(:[^:/]*)?(/.*)?@@)
+check-makevars::
+	@${ECHO_MSG} "The ${_tuple} FJ_TUPLE line is not in the form"
+	@${ECHO_MSG} "[site[:port][/webroot]:]account:project:tagname[:group][/subdir]"
+	@${FALSE}
+.        elif ${_t_tmp:C@^(([^:]*://[^:/]*(:[0-9]{1,5})?(/[^:]*[^/])?:)?)([^:]*):([^:]*):([^:]*)(:[^:/]*)?(/.*)?@\8@:S/://:C/[a-zA-Z0-9_.+-]//g}
+check-makevars::
+	@${ECHO_MSG} "The ${_tuple} FJ_TUPLE line has"
+	@${ECHO_MSG} "a group name containing something other than [a-zA-Z0-9_.+-]"
+	@${FALSE}
+.        endif
+.      endfor
+FJ_SITE+=	${FJ_TUPLE:C@^(([^:]*://[^:/]*(:[0-9]{1,5})?(/[^:]*[^/])?:)?)([^:]*):([^:]*):([^:]*)(:[^:/]*)?(/.*)?@\1\8@:S@::@:@:S@:$@@}
+FJ_ACCOUNT+=	${FJ_TUPLE:C@^(([^:]*://[^:/]*(:[0-9]{1,5})?(/[^:]*[^/])?:)?)([^:]*):([^:]*):([^:]*)(:[^:/]*)?(/.*)?@\5\8@}
+FJ_PROJECT+=	${FJ_TUPLE:C@^(([^:]*://[^:/]*(:[0-9]{1,5})?(/[^:]*[^/])?:)?)([^:]*):([^:]*):([^:]*)(:[^:/]*)?(/.*)?@\6\8@}
+FJ_TAGNAME+=	${FJ_TUPLE:C@^(([^:]*://[^:/]*(:[0-9]{1,5})?(/[^:]*[^/])?:)?)([^:]*):([^:]*):([^:]*)(:[^:/]*)?(/.*)?@\7\8@}
+FJ_SUBDIR+=	${FJ_TUPLE:C@^(([^:]*://[^:/]*(:[0-9]{1,5})?(/[^:]*[^/])?:)?)([^:]*):([^:]*):([^:]*)(:[^:/]*)?(/.*)?@\9\8@:M/*:S/^\///}
+.    endif
+
+# Check each tag name, including those from FJ_TUPLE, with any :group suffix
+# removed.
+.    for _fj_tag in ${FJ_TAGNAME:C@:[^/:]+$@@}
+.      if ${_fj_tag} == main || ${_fj_tag} == master
+IGNORE?=	Using ${_fj_tag} as FJ_TAGNAME is invalid. \
+		Must use a tag or commit hash so the upstream does \
+		not "reroll" as soon as the branch is updated
+.      endif
+.      if ${_fj_tag:C/^[0-9a-f]{7,39}$//} == "" && ${_fj_tag:M*[a-f]*} != ""
+DEV_WARNING+=	"FJ_TAGNAME ${_fj_tag} may be a short commit hash instead of the full 40-character hash"
+.      endif
+.    endfor
+
+.    if !${USE_FORGEJO:Mnodefault}
+MASTER_SITES+=	${FJ_SITE}/${FJ_ACCOUNT}/${FJ_PROJECT}/archive/${FJ_TAGNAME}${_FORGEJO_EXTRACT_SUFX}?dummy=/
+.    endif
+FJ_SITE_DEFAULT=	https://codeberg.org
+FJ_SITE?=	${FJ_SITE_DEFAULT}
+FJ_ACCOUNT_DEFAULT=	${PORTNAME}
+FJ_ACCOUNT?=	${FJ_ACCOUNT_DEFAULT}
+FJ_PROJECT_DEFAULT=	${PORTNAME}
+FJ_PROJECT?=	${FJ_PROJECT_DEFAULT}
+FJ_TAGNAME_DEFAULT=	${DISTVERSIONFULL}
+FJ_TAGNAME?=	${FJ_TAGNAME_DEFAULT}
+_FORGEJO_GROUPS=	DEFAULT
+# Set FJ_*_DEFAULT, FJ_*_group1, FJ_*_group2, ... for each FJ_* variable.
+.    for _fj_v in FJ_SITE FJ_ACCOUNT FJ_PROJECT FJ_TAGNAME FJ_SUBDIR
+.      for _v_ex in ${${_fj_v}}
+_FJ_GROUPS=	${_v_ex:S/^${_v_ex:C@:[^/:]+$@@}//:S/^://}
+.        if !empty(_FJ_GROUPS)
+.          for _group in ${_FJ_GROUPS:S/,/ /g}
+.            if ${_group} == all || ${_group} == ALL || ${_group} == default
+check-makevars::
+		@${ECHO_MSG} "Makefile error: the words all, ALL and default are reserved and cannot be"
+		@${ECHO_MSG} "used in group definitions. Please fix your ${_fj_v}"
+		@${FALSE}
+.            endif
+.            if !${_FORGEJO_GROUPS:M${_group}}
+_FORGEJO_GROUPS+=	${_group}
+.            endif
+${_fj_v}_${_group}=	${_v_ex:C@^(.*):[^/:]+$@\1@}
+.          endfor
+.        else
+${_fj_v}_DEFAULT=	${_v_ex:C@^(.*):[^/:]+$@\1@}
+.        endif
+.      endfor
+.    endfor
+# Remove :group suffixes now that per-group variables have been set
+FJ_SITE:=	${FJ_SITE_DEFAULT}
+FJ_ACCOUNT:=	${FJ_ACCOUNT_DEFAULT}
+FJ_PROJECT:=	${FJ_PROJECT_DEFAULT}
+FJ_TAGNAME:=	${FJ_TAGNAME_DEFAULT}
+FJ_SUBDIR:=	${FJ_SUBDIR_DEFAULT}
+.    if defined(FJ_TAGNAME)
+FJ_TAGNAME_SANITIZED=	${FJ_TAGNAME:S,/,-,g}
+.    endif
+
+_FORGEJO_REV=		0
+_FORGEJO_EXTRACT_SUFX=	.tar.gz
+
+_FORGEJO_CLONE_DIR?=	${WRKDIR}/git-clone
+_PORTS_DIRECTORIES+=	${_FORGEJO_CLONE_DIR}
+.    if !${USE_FORGEJO:Mnodefault}
+DISTNAME:=	${FJ_ACCOUNT}-${FJ_PROJECT}-${FJ_TAGNAME_SANITIZED}_FJ${_FORGEJO_REV}
+DISTFILES+=	${DISTNAME}${_FORGEJO_EXTRACT_SUFX}
+git-clone: git-clone-DEFAULT
+git-clone-DEFAULT: ${_FORGEJO_CLONE_DIR}
+	@git clone ${FJ_SITE_DEFAULT}/${FJ_ACCOUNT_DEFAULT}/${FJ_PROJECT_DEFAULT}.git ${_FORGEJO_CLONE_DIR}/${FJ_PROJECT_DEFAULT}
+	@${ECHO_MSG} "Cloned the default Forgejo repository into ${_FORGEJO_CLONE_DIR}/${FJ_PROJECT_DEFAULT}" | ${FMT_80}
+.    endif
+.    if !empty(FJ_SUBDIR)
+_SITES_extract:=	690:post-extract-fj-DEFAULT
+post-extract-fj-DEFAULT:
+	@${RMDIR} ${WRKSRC}/${FJ_SUBDIR_DEFAULT} 2>/dev/null || :
+	@${MKDIR} ${WRKSRC}/${FJ_SUBDIR_DEFAULT:H} 2>/dev/null || :
+	@${LN} -s ${FJ_SUBDIR_DEFAULT:C/[^\/]//g:C/\//..\//g:S/^$/./} ${WRKSRC}/${FJ_SUBDIR_DEFAULT}
+.    endif
+.    if !${USE_FORGEJO:Mnodefault}
+_FJ_PROJECTS=	${FJ_PROJECT_DEFAULT}
+.    else
+_FJ_PROJECTS=
+.    endif
+.    if !empty(_FORGEJO_GROUPS:NDEFAULT)
+.      for _group in ${_FORGEJO_GROUPS:NDEFAULT}
+.        if empty(FJ_SITE_${_group})
+FJ_SITE_${_group}=	${FJ_SITE_DEFAULT}
+.        endif
+FJ_ACCOUNT_${_group}?=	${FJ_ACCOUNT_DEFAULT}
+FJ_PROJECT_${_group}?=	${FJ_PROJECT_DEFAULT}
+FJ_TAGNAME_${_group}?=	${FJ_TAGNAME_DEFAULT}
+# Every archive extracts to ${WRKDIR}/${FJ_PROJECT}, so project names must
+# not repeat across groups.
+.        if ${_FJ_PROJECTS:M${FJ_PROJECT_${_group}}}
+check-makevars::
+	@${ECHO_MSG} "Makefile error: FJ_PROJECT ${FJ_PROJECT_${_group}} is used by more than one"
+	@${ECHO_MSG} "Forgejo group.  Archives extract to a directory named after the project,"
+	@${ECHO_MSG} "so every group, including the default, needs a distinct FJ_PROJECT."
+	@${FALSE}
+.        endif
+_FJ_PROJECTS+=	${FJ_PROJECT_${_group}}
+FJ_TAGNAME_${_group}_SANITIZED=	${FJ_TAGNAME_${_group}:S,/,-,g}
+_FJ_TUPLE_OUT:=	${_FJ_TUPLE_OUT} ${FJ_SITE_${_group}}:${FJ_ACCOUNT_${_group}}:${FJ_PROJECT_${_group}}:${FJ_TAGNAME_${_group}}:${_group}/${FJ_SUBDIR_${_group}}
+DISTNAME_${_group}:=	${FJ_ACCOUNT_${_group}}-${FJ_PROJECT_${_group}}-${FJ_TAGNAME_${_group}_SANITIZED}_FJ${_FORGEJO_REV}
+DISTFILE_${_group}:=	${DISTNAME_${_group}}${_FORGEJO_EXTRACT_SUFX}
+DISTFILES:=	${DISTFILES} ${DISTFILE_${_group}}:${_group}
+MASTER_SITES:=	${MASTER_SITES} ${FJ_SITE_${_group}}/${FJ_ACCOUNT_${_group}}/${FJ_PROJECT_${_group}}/archive/${FJ_TAGNAME_${_group}}${_FORGEJO_EXTRACT_SUFX}?dummy=/:${_group}
+WRKSRC_${_group}:=	${WRKDIR}/${FJ_PROJECT_${_group}}
+.        if !empty(FJ_SUBDIR_${_group})
+# Order the subdir moves so that foo/bar is moved in before foo/bar/baz by
+# encoding the path depth in the target priority.  This handles up to 9 levels.
+_SITES_extract:=	${_SITES_extract} 69${FJ_SUBDIR_${_group}:C=[^/]+= =g:[#]}:post-extract-fj-${_group}
+post-extract-fj-${_group}:
+	@${RMDIR} ${WRKSRC}/${FJ_SUBDIR_${_group}} 2>/dev/null || :
+	@${MKDIR} ${WRKSRC}/${FJ_SUBDIR_${_group}:H} 2>/dev/null || :
+	@${MV} ${WRKSRC_${_group}} ${WRKSRC}/${FJ_SUBDIR_${_group}}
+	@${LN} -s ${WRKSRC:T}/${FJ_SUBDIR_${_group}} ${WRKSRC_${_group}}
+.        endif
+git-clone: git-clone-${_group}
+git-clone-${_group}: ${_FORGEJO_CLONE_DIR}
+	@git clone ${FJ_SITE_${_group}}/${FJ_ACCOUNT_${_group}}/${FJ_PROJECT_${_group}}.git ${_FORGEJO_CLONE_DIR}/${FJ_PROJECT_${_group}}
+	@${ECHO_MSG} "Cloned the ${_group} Forgejo repository into ${_FORGEJO_CLONE_DIR}/${FJ_PROJECT_${_group}}" | ${FMT_80}
+.      endfor
+.    endif
+convert-to-fj-tuple:
+	@${ECHO_MSG} ${FJ_SITE}:${FJ_ACCOUNT}:${FJ_PROJECT}:${FJ_TAGNAME} ${_FJ_TUPLE_OUT:S/\/$//}
+WWW?=	${FJ_SITE}/${FJ_ACCOUNT}/${FJ_PROJECT}/
+.  endif # defined(USE_FORGEJO)
+.endif # !defined(IGNORE_MASTER_SITE_FORGEJO)
 
 # Keep this before USE_GITHUB
 .if !empty(MASTER_SITES:M*/github.com/*/archive/*)
@@ -591,25 +773,16 @@ _gnome_ver=	${_version_major}.${_version_minor}
 .    endif
 .  endif
 
-.  if !empty(MASTER_SITES:M*/archive/*)
-_GNOME_PATH=	%SUBDIR%
-.  else
 _GNOME_PATH=	%SUBDIR%/${_gnome_ver}
-.  endif
 
 MASTER_SITE_GNOME+= \
-	https://download.gnome.org/${_GNOME_PATH}/ \
-	http://ftp.belnet.be/mirror/ftp.gnome.org/gnomeftp/${_GNOME_PATH}/ \
-	https://ftp.acc.umu.se/pub/GNOME/${_GNOME_PATH}/ \
-	https://fr2.rpmfind.net/linux/gnome.org/${_GNOME_PATH}/ \
-	https://gitlab.gnome.org/GNOME/${PORTNAME}/-/archive/${PORTVERSION}/
-
+	https://download.gnome.org/${_GNOME_PATH}/
 .endif
 
 .if !defined(IGNORE_MASTER_SITE_GIMP)
 MASTER_SITE_GIMP+= \
-	http://gimp.mirrors.hoobly.com/pub/%SUBDIR%/ \
-	http://gimp.afri.cc/pub/%SUBDIR%/ \
+	https://ftp.gwdg.de/pub/misc/grafik/%SUBDIR%/ \
+	https://www.mirrorservice.org/sites/ftp.gimp.org/pub/%SUBDIR%/ \
 	https://download.gimp.org/pub/%SUBDIR%/
 .endif
 
@@ -621,7 +794,6 @@ MASTER_SITE_GNU+= \
 	https://www.nic.funet.fi/pub/gnu/gnu/%SUBDIR%/ \
 	http://mirror.navercorp.com/gnu/%SUBDIR%/ \
 	http://ftp.halifax.rwth-aachen.de/gnu/%SUBDIR%/ \
-	http://ftp.kddilabs.jp/GNU/gnu/%SUBDIR%/ \
 	ftp://mirrors.rit.edu/gnu/%SUBDIR%/ \
 	ftp://ftp.fu-berlin.de/unix/gnu/%SUBDIR%/ \
 	ftp://ftp.mirrorservice.org/sites/ftp.gnu.org/gnu/%SUBDIR%/ \
@@ -631,10 +803,10 @@ MASTER_SITE_GNU+= \
 # List: https://gnupg.org/download/mirrors.html (contains stale information)
 .if !defined(IGNORE_MASTER_SITE_GNUPG)
 MASTER_SITE_GNUPG+= \
+	https://gnupg.org/ftp/gcrypt/%SUBDIR%/ \
 	https://mirrors.dotsrc.org/gcrypt/%SUBDIR%/ \
 	https://www.mirrorservice.org/sites/ftp.gnupg.org/gcrypt/%SUBDIR%/ \
-	http://www.ring.gr.jp/pub/net/gnupg/%SUBDIR%/ \
-	https://gnupg.org/ftp/gcrypt/%SUBDIR%/
+	http://www.ring.gr.jp/pub/net/gnupg/%SUBDIR%/
 .endif
 
 .if !defined(IGNORE_MASTER_SITE_GNUSTEP)
@@ -652,7 +824,6 @@ MASTER_SITE_GNU_ALPHA+= \
 	https://www.mirrorservice.org/sites/alpha.gnu.org/gnu/%SUBDIR%/ \
 	http://gnu.c3sl.ufpr.br/alpha/%SUBDIR%/ \
 	https://mirror.cedia.org.ec/gnualpha/%SUBDIR%/ \
-	http://gnu-alpha.mirrors.hostinginnederland.nl/%SUBDIR%/ \
 	https://gnualpha.uib.no/%SUBDIR%/ \
 	https://mirrors.fe.up.pt/pub/gnu-alpha/%SUBDIR%/ \
 	http://mirror.lihnidos.org/GNU/alpha/gnu/%SUBDIR%/ \
@@ -677,7 +848,6 @@ MASTER_SITE_IDSOFTWARE+= \
 MASTER_SITE_ISC+= \
 	https://ftp.isc.org/isc/%SUBDIR%/ \
 	ftp://ftp.isc.org/isc/%SUBDIR%/ \
-	ftp://ftp.ciril.fr/pub/isc/%SUBDIR%/ \
 	ftp://ftp.freenet.de/pub/ftp.isc.org/isc/%SUBDIR%/ \
 	ftp://ftp.iij.ad.jp/pub/network/isc/%SUBDIR%/ \
 	ftp://ftp.u-aizu.ac.jp/pub/net/isc/%SUBDIR%/ \
@@ -722,8 +892,6 @@ MASTER_SITE_MOZILLA_ADDONS+= \
 
 .if !defined(IGNORE_MASTER_SITE_MYSQL)
 MASTER_SITE_MYSQL+= \
-	ftp://ftp.fi.muni.cz/pub/mysql/Downloads/%SUBDIR%/ \
-	ftp://ftp.gwdg.de/pub/misc/mysql/Downloads/%SUBDIR%/ \
 	https://dev.mysql.com/get/Downloads/%SUBDIR%/
 .endif
 
@@ -812,7 +980,6 @@ MASTER_SITE_PERL_CPAN_BY+= \
 	https://cpan.metacpan.org/modules/by-module/%SUBDIRPLUS%/ \
 	https://www.cpan.org/%CPANSORT%/%SUBDIR%/ \
 	ftp://ftp.cpan.org/pub/CPAN/%CPANSORT%/%SUBDIR%/ \
-	ftp://ftp.kddlabs.co.jp/lang/perl/CPAN/%CPANSORT%/%SUBDIR%/ \
 	http://ftp.jaist.ac.jp/pub/CPAN/%CPANSORT%/%SUBDIR%/ \
 	ftp://ftp.mirrorservice.org/sites/cpan.perl.org/CPAN/%CPANSORT%/%SUBDIR%/ \
 	ftp://ftp.auckland.ac.nz/pub/perl/CPAN/%CPANSORT%/%SUBDIR%/ \
@@ -918,8 +1085,7 @@ MASTER_SITE_SAVANNAH+= \
 MASTER_SITE_SOURCEFORGE+= ${p}://downloads.sourceforge.net/project/%SUBDIR%/
 .    for m in cfhcable cytranet deac-ams deac-fra deac-riga excellmedia \
 	freefr gigenet ixpeering jaist kumisystems liquidtelecom \
-	nchc netactuate netcologne onboardcloud phoenixnap \
-	razaoinfo sinalbr sitsa tenet ufpr versaweb
+	nchc netactuate onboardcloud phoenixnap sinalbr sitsa
 MASTER_SITE_SOURCEFORGE+= ${p}://${m}.dl.sourceforge.net/project/%SUBDIR%/
 .    endfor
 .  endfor
@@ -942,19 +1108,9 @@ MASTER_SITE_SUDO+= \
 	http://sudo-ftp.basemirror.de/ \
 	http://ftp.twaren.net/Unix/Security/Sudo/ \
 	ftp://ftp.sudo.ws/pub/sudo/ \
-	ftp://plier.ucar.edu/pub/sudo/ \
-	ftp://obsd.isc.org/pub/sudo/ \
 	ftp://ftp.uwsg.indiana.edu/pub/security/sudo/ \
-	ftp://ftp.tuwien.ac.at/utils/admin-tools/sudo/ \
-	ftp://sunsite.ualberta.ca/pub/Mirror/sudo/ \
-	ftp://zoot.tele.dk/pub/sudo/ \
 	ftp://ftp.in2p3.fr/pub/sudo/ \
-	ftp://ftp.arcane-networks.fr/pub/mirrors/sudo/ \
-	ftp://ftp.usbm.de/pub/sudo/ \
-	ftp://ftp.cs.tu-berlin.de/pub/misc/sudo/ \
-	ftp://ftp.informatik.uni-hamburg.de/pub/os/unix/utils/sudo/ \
 	ftp://ftp.st.ryukoku.ac.jp/pub/security/tool/sudo/ \
-	ftp://ftp.cin.nihon-u.ac.jp/pub/misc/sudo/ \
 	ftp://sunsite.icm.edu.pl/packages/sudo/ \
 	ftp://mirror.cdmon.com/pub/sudo/ \
 	ftp://ftp.twaren.net/Unix/Security/Sudo/
@@ -971,7 +1127,6 @@ MASTER_SITE_SUNSITE+= \
 .if !defined(IGNORE_MASTER_SITE_TCLTK)
 MASTER_SITE_TCLTK+= \
 	ftp://ftp.tcl.tk/pub/tcl/%SUBDIR%/ \
-	ftp://ftp.kddlabs.co.jp/lang/tcl/ftp.scriptics.com/%SUBDIR%/ \
 	ftp://ftp.mirrorservice.org/sites/ftp.tcl.tk/pub/tcl/%SUBDIR%/ \
 	ftp://ftp.funet.fi/pub/languages/tcl/tcl/%SUBDIR%/
 .endif
@@ -999,26 +1154,15 @@ MASTER_SITE_TOR+= \
 		ftp://ftp.bit.nl/mirror/tor/%SUBDIR%/ \
 		https://cyberside.net.ee/sibul/dist/%SUBDIR%/ \
 		https://ftp.bit.nl/mirror/tor/%SUBDIR%/ \
-		http://mirror.hessmo.com/tor/dist/%SUBDIR%/ \
-		http://mirror.host4site.co.il/torproject.org/dist/%SUBDIR%/ \
-		http://mirror.open-networx.org/torproject.org/dist/%SUBDIR%/ \
 		http://mirror.tor.hu/dist/%SUBDIR%/ \
-		http://mirrors.chaos-darmstadt.de/tor-mirror/dist/%SUBDIR%/ \
 		http://theonionrouter.com/dist/%SUBDIR%/ \
 		http://tor.amorphis.eu/dist/%SUBDIR%/ \
 		http://tor.askapache.com/dist/%SUBDIR%/ \
-		http://tor.beme-it.de/dist/%SUBDIR%/ \
-		http://tor.borgmann.tv/dist/%SUBDIR%/ \
 		http://tor.cyberarmy.at/dist/%SUBDIR%/ \
 		http://tor.dont-know-me.at/dist/%SUBDIR%/ \
-		http://tor.factor.cc/dist/%SUBDIR%/ \
 		http://tor.idnr.ws/dist/%SUBDIR%/ \
-		http://tor.kamagurka.org/dist/%SUBDIR%/ \
 		http://tor.spline.de/dist/%SUBDIR%/ \
-		http://tor.vesta.nu/dist/%SUBDIR%/ \
 		http://torproj.xpdm.us/dist/%SUBDIR%/ \
-		http://torproject.nwlinux.us/dist/%SUBDIR%/ \
-		https://torproject.ph3x.at/dist/%SUBDIR%/ \
 		http://www.oignon.net/dist/%SUBDIR%/ \
 		http://www.torproject.org.nyud.net/dist/%SUBDIR%/ \
 		http://www.torproject.us/dist/%SUBDIR%/

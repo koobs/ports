@@ -1,3 +1,3 @@
-TIMESTAMP = 1720022802
-SHA256 (googleapis-common-protos-1.63.2.tar.gz) = 27c5abdffc4911f28101e635de1533fb4cfd2c37fbaa9174587c799fac90aa87
-SIZE (googleapis-common-protos-1.63.2.tar.gz) = 112890
+TIMESTAMP = 1793587402
+SHA256 (googleapis_common_protos-1.76.0.tar.gz) = 71db0e44a1d4c2dd024ebad44ca67129cc1e2892e4861df466764749d5ef8642
+SIZE (googleapis_common_protos-1.76.0.tar.gz) = 156250

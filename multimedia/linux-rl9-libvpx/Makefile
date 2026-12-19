@@ -1,7 +1,7 @@
 PORTNAME=	libvpx
 PORTVERSION=	1.9.0
-DISTVERSIONSUFFIX=	-9.el9_6
-PORTREVISION=	3
+DISTVERSIONSUFFIX=	-10.el9_7
+PORTREVISION=	4
 CATEGORIES=	multimedia linux
 
 MAINTAINER=	emulation@FreeBSD.org
@@ -10,9 +10,11 @@ WWW=		https://www.webmproject.org/
 
 LICENSE=	BSD3CLAUSE
 
-USES=		linux:rl9
+USES=		cpe linux:rl9
 USE_LDCONFIG=	yes
 USE_LINUX_RPM=	yes
+CPE_VENDOR=	webmproject
+CPE_TARGET_SW=	linux
 WANT_LINUX32=	yes
 
 LIB_DISTNAMES=	${PORTNAME}-${DISTVERSIONFULL}

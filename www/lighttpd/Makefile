@@ -1,5 +1,6 @@
 PORTNAME=	lighttpd
-PORTVERSION=	1.4.79
+PORTVERSION=	1.4.85
+PORTREVISION=	1
 CATEGORIES=	www
 MASTER_SITES=	https://download.lighttpd.net/lighttpd/releases-1.4.x/
 
@@ -14,9 +15,7 @@ LIB_DEPENDS=	libpcre2-8.so:devel/pcre2
 
 USES=		compiler:c11 cmake cpe localbase:ldflags pkgconfig tar:xz
 
-GNU_CONFIGURE=	yes
-
-CONFIGURE_ARGS=	--libdir=${PREFIX}/lib/lighttpd
+CMAKE_ARGS=	-DLIB_INSTALL_DIR:PATH=${PREFIX}/lib/lighttpd
 
 TEST_TARGET=	check
 
@@ -64,7 +63,7 @@ LUA_CMAKE_ON=		-DWITH_LUA_VERSION:STRING="lua-${LUA_VER}"
 MAXMINDDB_CMAKE_BOOL=	WITH_MAXMINDDB
 MAXMINDDB_LIB_DEPENDS=	libmaxminddb.so:net/libmaxminddb
 MBEDTLS_CMAKE_BOOL=	WITH_MBEDTLS
-MBEDTLS_LIB_DEPENDS=	libmbedtls.so:security/mbedtls2
+MBEDTLS_LIB_DEPENDS=	libmbedtls.so:security/mbedtls3
 NETTLE_CMAKE_BOOL=	WITH_NETTLE
 NETTLE_LIB_DEPENDS=	libnettle.so:security/nettle
 NSS_CMAKE_BOOL=		WITH_NSS
@@ -75,8 +74,8 @@ OPENSSL_CMAKE_BOOL=	WITH_OPENSSL
 SPAWNFCGI_RUN_DEPENDS=	spawn-fcgi:www/spawn-fcgi
 WEBDAV_CMAKE_BOOL=	WITH_WEBDAV_LOCKS \
 			WITH_WEBDAV_PROPS
-WEBDAV_LIB_DEPENDS=	libxml2.so:textproc/libxml2 \
-			libsqlite3.so:databases/sqlite3
+WEBDAV_LIB_DEPENDS=	libxml2.so:textproc/libxml2
+WEBDAV_USES=		sqlite
 WOLFSSL_CMAKE_BOOL=	WITH_WOLFSSL
 WOLFSSL_LIB_DEPENDS=	libwolfssl.so:security/wolfssl
 ZSTD_CMAKE_BOOL=	WITH_ZSTD

@@ -1,9 +1,8 @@
 PORTNAME=	sysctltui
-DISTVERSION=	0.0.2
-PORTREVISION=	1
+DISTVERSION=	0.0.3
 CATEGORIES=	sysutils
 
-MAINTAINER=	alfix86@gmail.com
+MAINTAINER=	asiciliano@FreeBSD.org
 COMMENT=	Utility to get and set kernel state at runtime
 WWW=		https://gitlab.com/alfix/sysctltui/
 

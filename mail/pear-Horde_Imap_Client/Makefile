@@ -1,5 +1,6 @@
 PORTNAME=	Horde_Imap_Client
 PORTVERSION=	2.29.18
+PORTREVISION=	1
 CATEGORIES=	mail www pear
 PKGNAMEPREFIX=	${PEAR_PKGNAMEPREFIX}
 
@@ -13,6 +14,7 @@ USE_HORDE_RUN=	Horde_Exception \
 		Horde_Mime \
 		Horde_Stream \
 		Horde_Util
+IGNORE_WITH_PHP=	86
 
 NO_ARCH=	yes
 

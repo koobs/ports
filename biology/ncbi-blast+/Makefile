@@ -1,44 +1,38 @@
 PORTNAME=	ncbi-blast+
-DISTVERSION=	2.16.0
-PORTREVISION=	5
+DISTVERSION=	2.17.0
+PORTREVISION=	2
 CATEGORIES=	biology perl5 python
+CPPFLAGS+=	-I${LOCALBASE}/lmdb0/include
+LDFLAGS+=	-L${LOCALBASE}/lmdb0/lib
+CONFIGURE_ENV+=	PKG_CONFIG_PATH=${LOCALBASE}/lmdb0/libdata/pkgconfig
 MASTER_SITES=	https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/ \
 		https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/${PORTVERSION}/
 DISTNAME=	ncbi-blast-${PORTVERSION}+-src
 
-MAINTAINER=	jwb@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	NCBI implementation of Basic Local Alignment Search Tool
 WWW=		https://blast.ncbi.nlm.nih.gov/
 
 LICENSE=	PD
 LICENSE_FILE=	${WRKSRC}/scripts/projects/blast/LICENSE
 
-ONLY_FOR_ARCHS=		aarch64 amd64 powerpc64 powerpc64le riscv64
-ONLY_FOR_ARCHS_REASON=	Requires 64-bit processor
+# also for 64 bit only
+ONLY_FOR_ARCHS=		aarch64 amd64
+ONLY_FOR_ARCHS_REASON= deflate.c:149:2: error: "Only 64-bit Intel and ARM architectures are supported"
 
+BUILD_DEPENDS=	grpc>0:devel/grpc
 LIB_DEPENDS=	libdw.so:devel/elfutils \
-		libgcrypt.so:security/libgcrypt \
-		libgmp.so:math/gmp \
-		libgnutls.so:security/gnutls \
-		libgpg-error.so:security/libgpg-error \
-		libgrpc.so:devel/grpc \
-		libhogweed.so:security/nettle \
-		libidn2.so:dns/libidn2 \
-		liblmdb.so:databases/lmdb \
+		liblmdb0.so:databases/lmdb0 \
 		liblzo2.so:archivers/lzo2 \
-		libnettle.so:security/nettle \
 		libnghttp2.so:www/libnghttp2 \
-		libp11-kit.so:security/p11-kit \
-		libpcre.so:devel/pcre \
-		libsqlite3.so:databases/sqlite3 \
-		libtasn1.so:security/libtasn1 \
-		libtspi.so:security/trousers \
+		libpcre2-8.so:devel/pcre2 \
 		libuv.so:devel/libuv \
 		libzstd.so:archivers/zstd
 RUN_DEPENDS=	p5-List-MoreUtils>=0:lang/p5-List-MoreUtils \
 		p5-JSON>=0:converters/p5-JSON
 
-USES=		compiler:c++14-lang gmake localbase:ldflags perl5 python shebangfix
+USES=		compiler:c++14-lang gmake localbase:ldflags perl5 python \
+		shebangfix sqlite
 USE_LDCONFIG=	${PREFIX}/lib/ncbi-tools++
 
 SHEBANG_FILES=	src/app/blast/cleanup-blastdb-volumes.py \

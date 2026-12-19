@@ -3,7 +3,7 @@ DISTVERSIONPREFIX=	v
 DISTVERSION=	3.4.0
 CATEGORIES=	devel
 
-MAINTAINER=	jbeich@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	TOML config parser and serializer for C++
 WWW=		https://marzer.github.io/tomlplusplus/
 
@@ -16,7 +16,7 @@ USES=		cmake:indirect compiler:c++17-lang meson pkgconfig
 USE_GITHUB=	yes
 USE_LDCONFIG=	yes
 GH_ACCOUNT=	marzer
-MESON_ARGS=	-Duse_vendored_libs=false
+MESON_FALSE=	use_vendored_libs
 
 post-patch:
 # Convert codeset from GNU to IANA

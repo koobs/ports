@@ -1,7 +1,7 @@
 PORTNAME=	nkeys
-PORTVERSION=	0.4.11
 DISTVERSIONPREFIX=	v
-PORTREVISION=	2
+DISTVERSION=	0.4.18
+PORTREVISION=	1
 CATEGORIES=	net
 PKGNAMEPREFIX=	nats-
 
@@ -12,10 +12,13 @@ WWW=		https://github.com/nats-io/nkeys
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:modules
+USES=		cpe go:modules
+
+CPE_VENDOR=	nats
 
 GO_MODULE=	github.com/nats-io/nkeys
 GO_TARGET=	./nk
+GO_LDFLAGS=	-X main.Version=${DISTVERSIONFULL}
 
 PLIST_FILES=	bin/nk \
 		share/doc/${PORTNAME}/README.md

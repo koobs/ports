@@ -1,5 +1,5 @@
 PORTNAME=	dav1d
-DISTVERSION=	1.5.1
+DISTVERSION=	1.5.5
 PORTREVISION=	1
 CATEGORIES=	multimedia
 
@@ -14,7 +14,8 @@ BUILD_DEPENDS=	${BUILD_DEPENDS_${ARCH}}
 BUILD_DEPENDS_amd64=	nasm:devel/nasm
 BUILD_DEPENDS_i386=	nasm:devel/nasm
 
-USES=		compiler:c11 meson
+USES=		compiler:c11 cpe meson
+CPE_VENDOR=	videolan
 USE_GITLAB=	yes
 USE_LDCONFIG=	yes
 GL_SITE=	https://code.videolan.org
@@ -43,12 +44,9 @@ XXHASH_MESON_ENABLED=	xxhash_muxer
 .MAKEFLAGS:	WITH="${OPTIONS_DEFINE}"
 .endif
 
-# https://github.com/llvm/llvm-project/issues/39981
-.if !empty(CFLAGS:M-flto*)
-MESON_ARGS+=	${MESON_ARGS_${CHOSEN_COMPILER_TYPE}_${ARCH}}
-MESON_ARGS_clang_amd64=	-Dstack_alignment=16
-MESON_ARGS_clang_i386=	-Dstack_alignment=4
-.endif
+post-build-TEST-on:
+# Ensure checkasm is built before tests are run
+	@${DO_MAKE_BUILD} -C ${BUILD_WRKSRC} meson-test-prereq
 
 pre-install-TEST-on: do-test
 

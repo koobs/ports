@@ -744,7 +744,6 @@ usr/share/X11/xkb/types/pc
 %%PORTDOCS%%usr/share/doc/libSM/ChangeLog
 %%PORTDOCS%%usr/share/doc/libX11-common/AUTHORS
 %%PORTDOCS%%usr/share/doc/libX11-common/COPYING
-%%PORTDOCS%%usr/share/doc/libX11-common/NEWS
 %%PORTDOCS%%usr/share/doc/libX11-common/README.md
 %%PORTDOCS%%usr/share/doc/libXScrnSaver/COPYING
 %%PORTDOCS%%usr/share/doc/libXScrnSaver/ChangeLog
@@ -914,6 +913,7 @@ usr/share/libwacom/cintiq-pro-17.tablet
 usr/share/libwacom/cintiq-pro-22.tablet
 usr/share/libwacom/cintiq-pro-24-p.tablet
 usr/share/libwacom/cintiq-pro-24-pt.tablet
+usr/share/libwacom/cintiq-pro-27.tablet
 usr/share/libwacom/cintiq-pro-32.tablet
 usr/share/libwacom/dell-canvas-27.tablet
 usr/share/libwacom/dtf-720.tablet
@@ -1211,6 +1211,7 @@ usr/share/libwacom/layouts/cintiq-companion.svg
 usr/share/libwacom/layouts/cintiq-pro-16-2.svg
 usr/share/libwacom/layouts/cintiq-pro-17.svg
 usr/share/libwacom/layouts/cintiq-pro-22.svg
+usr/share/libwacom/layouts/cintiq-pro-27.svg
 usr/share/libwacom/layouts/dth-2242.svg
 usr/share/libwacom/layouts/dth-2452.svg
 usr/share/libwacom/layouts/dti-520.svg
@@ -1264,6 +1265,9 @@ usr/share/libwacom/layouts/kamvas-pro-13.svg
 usr/share/libwacom/layouts/mobilestudio-pro-13.svg
 usr/share/libwacom/layouts/mobilestudio-pro-16.svg
 usr/share/libwacom/layouts/movink-13.svg
+usr/share/libwacom/layouts/wacom-intuos-pro-3-l.svg
+usr/share/libwacom/layouts/wacom-intuos-pro-3-m.svg
+usr/share/libwacom/layouts/wacom-intuos-pro-3-s.svg
 usr/share/libwacom/layouts/xp-pen-star03.svg
 usr/share/libwacom/letsketch-wp9620.tablet
 usr/share/libwacom/libwacom.stylus
@@ -1282,6 +1286,15 @@ usr/share/libwacom/serial-wacf004.tablet
 usr/share/libwacom/surface-go-2.tablet
 usr/share/libwacom/surface-go.tablet
 usr/share/libwacom/volito-4x5.tablet
+usr/share/libwacom/wacom-cintiq-16-3.tablet
+usr/share/libwacom/wacom-cintiq-24-p.tablet
+usr/share/libwacom/wacom-cintiq-24-pt.tablet
+usr/share/libwacom/wacom-dth-246e.tablet
+usr/share/libwacom/wacom-dtk-168e.tablet
+usr/share/libwacom/wacom-dtk-246e.tablet
+usr/share/libwacom/wacom-intuos-pro-3-l.tablet
+usr/share/libwacom/wacom-intuos-pro-3-m.tablet
+usr/share/libwacom/wacom-intuos-pro-3-s.tablet
 usr/share/libwacom/wacom-one-12.tablet
 usr/share/libwacom/wacom-one-13.tablet
 usr/share/libwacom/wacom-one-pen-m.tablet

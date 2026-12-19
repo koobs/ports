@@ -1,12 +1,13 @@
 PORTNAME=	jgraph
 PORTVERSION=	5.13.0.4
+PORTREVISION=	2
 CATEGORIES=	java graphics
 MASTER_SITES=	http://www.jgraph.com/downloads/jgraph/archive/ \
 		http://www.bayofrum.net/dist/jgraph/
 PKGNAMESUFFIX=	-java
 EXTRACT_SUFX=	.jar
 
-MAINTAINER=	crees@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Java Graph Diagram Component
 WWW=		https://www.jgraph.com/
 

@@ -1,3 +1,7 @@
-TIMESTAMP = 1734064151
-SHA256 (bitwuzla-bitwuzla-0.7.0_GH0.tar.gz) = 4a388aa935fab5fe3e61494f94c1110653ac11e07f1cf29593d6fdba30238afa
-SIZE (bitwuzla-bitwuzla-0.7.0_GH0.tar.gz) = 2071988
+TIMESTAMP = 1797377249
+SHA256 (bitwuzla-bitwuzla-0.11.1_GH0.tar.gz) = 592d0b33ac73f817df6a394b00d3483a2d3424f86527dc0caed5b7f5c23578fb
+SIZE (bitwuzla-bitwuzla-0.11.1_GH0.tar.gz) = 2848197
+SHA256 (arminbiere-cadical-rel-3.0.1_GH0.tar.gz) = 0a8ea563b5a25f5aa064634814edab45cc0e45111ea0f5d412a565f806fd7e11
+SIZE (arminbiere-cadical-rel-3.0.1_GH0.tar.gz) = 889912
+SHA256 (microsoft-mimalloc-v2.5.2_GH0.tar.gz) = 5cf9d2a10fae5551b764e888a623da411c6c6beb0221b847f83492ab1932bdab
+SIZE (microsoft-mimalloc-v2.5.2_GH0.tar.gz) = 1390775

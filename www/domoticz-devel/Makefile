@@ -1,6 +1,6 @@
 PORTNAME=	domoticz
-PORTVERSION=	2024.7.${DOMOTICZ_REL}
-PORTREVISION=	4
+DISTVERSION=	2026.4.${DOMOTICZ_REL}
+PORTREVISION=	1
 CATEGORIES=	www
 PKGNAMESUFFIX=	-devel
 
@@ -11,32 +11,21 @@ WWW=		https://www.domoticz.com
 LICENSE=	GPLv3
 LICENSE_FILE=	${WRKSRC}/License.txt
 
+BUILD_DEPENDS=	${LOCALBASE}/include/jwt-cpp/jwt.h:devel/jwt-cpp
+
 LIB_DEPENDS=	libcurl.so:ftp/curl \
-		libboost_system.so:devel/boost-libs \
+		libboost_thread.so:devel/boost-libs \
 		libjsoncpp.so:devel/jsoncpp \
 		libmosquitto.so:net/mosquitto
 
-USES=		cmake compiler:c++11-lang cpe lua:53 minizip pkgconfig sqlite \
+USES=		cmake compiler:c++11-lang cpe lua minizip pkgconfig sqlite \
 		ssl
 
 USE_GITHUB=	yes
-GH_TAGNAME=	a580a6b1f
-
-CONFLICTS_INSTALL=	domoticz-[234]*
-
-EXTRACT_AFTER_ARGS=	--exclude ${GH_PROJECT_DEFAULT}-${GH_TAGNAME_EXTRACT}/hardware/plugins/Include \
-			--no-same-owner --no-same-permissions
-
-# This hack is to get rid of dependency of git while building
-# the package.
-DOMOTICZ_REL=	16186
-DOMOTICZ_TS=	1724156096
-
+GH_TAGNAME=	333e0e7aa
+GH_TUPLE=	domoticz:libwebem:001fb13:libwebem
+GH_SUBDIR=	extern/libwebem:libwebem
 USE_RC_SUBR=	domoticz
-USERS=		domoticz
-GROUPS=		domoticz
-
-CMAKE_INSTALL_PREFIX=   ${PREFIX}/domoticz
 
 CMAKE_OFF=	GIT_SUBMODULE \
 		USE_BUILTIN_JSONCPP \
@@ -44,7 +33,25 @@ CMAKE_OFF=	GIT_SUBMODULE \
 		USE_BUILTIN_MQTT \
 		USE_LUA_STATIC \
 		USE_STATIC_BOOST \
-		USE_STATIC_OPENZWAVE
+		USE_STATIC_OPENZWAVE \
+		USE_BUILTIN_JWTCPP
+
+CMAKE_INSTALL_PREFIX=   ${PREFIX}/domoticz
+
+CONFLICTS_INSTALL=	domoticz-[234]*
+
+EXTRACT_AFTER_ARGS=	--exclude ${GH_PROJECT_DEFAULT}-${GH_TAGNAME_EXTRACT}/hardware/plugins/Include \
+			--exclude ${GH_PROJECT_DEFAULT}-${GH_TAGNAME_EXTRACT}/scripts/build_server \
+			--exclude ${GH_PROJECT_DEFAULT}-${GH_TAGNAME_EXTRACT}/scripts/support \
+			--no-same-owner --no-same-permissions
+
+# This hack is to get rid of dependency of git while building
+# the package.
+DOMOTICZ_REL=	18650
+DOMOTICZ_TS=	1794990946
+
+USERS=		domoticz
+GROUPS=		domoticz
 
 OPTIONS_DEFINE=		PRECOMP PYTHON
 OPTIONS_DEFAULT=	PRECOMP PYTHON
@@ -53,10 +60,10 @@ OPTIONS_SUB=		yes
 PRECOMP_DESC=		Enable usage of precompiled header to speed build time
 PYTHON_DESC=		Enable support for Python Plugins
 
-PYTHON_USES=		python:3.9+
-PYTHON_CMAKE_BOOL=	USE_PYTHON
-
 PRECOMP_CMAKE_BOOL=	USE_PRECOMPILED_HEADER
+
+PYTHON_USES=		python
+PYTHON_CMAKE_BOOL=	USE_PYTHON
 
 post-patch:
 	@${REINPLACE_CMD} -e "s,\/opt,${PREFIX},g" ${WRKSRC}/CMakeLists.txt

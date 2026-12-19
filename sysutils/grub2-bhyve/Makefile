@@ -1,7 +1,7 @@
 PORTNAME=	grub2-bhyve
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.40
-PORTREVISION=	11
+PORTREVISION=	12
 CATEGORIES=	sysutils
 
 PATCH_SITES+=	https://github.com/grehan-freebsd/grub2-bhyve/commit/
@@ -22,7 +22,8 @@ ONLY_FOR_ARCHS=	amd64
 SSP_UNSAFE=	yes
 USE_GITHUB=	yes
 GH_ACCOUNT=	grehan-freebsd
-USES=		bison gmake
+USES=		bison compiler:c11 gmake
+USE_CSTD=	gnu11
 USE_GCC=	yes:build
 PLIST_FILES=	sbin/grub-bhyve
 PIE_UNSAFE=	yes

@@ -1,5 +1,5 @@
 PORTNAME=	deheader
-DISTVERSION=	1.11
+DISTVERSION=	1.13
 CATEGORIES=	devel
 MASTER_SITES=	http://www.catb.org/esr/${PORTNAME}/
 
@@ -7,12 +7,12 @@ MAINTAINER=	gahr@FreeBSD.org
 COMMENT=	Tool to find unnecessary includes in C/C++ files
 WWW=		http://www.catb.org/esr/deheader/
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-2-Clause
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-BUILD_DEPENDS=	xmlto:textproc/xmlto
+BUILD_DEPENDS=	asciidoctor:textproc/rubygem-asciidoctor
 
-USES=		python shebangfix
+USES=		gmake python shebangfix
 SHEBANG_FILES=	${PORTNAME}
 
 NO_ARCH=	yes

@@ -1,5 +1,5 @@
 PORTNAME=	libbde
-DISTVERSION=	alpha-20240502
+DISTVERSION=	alpha-20260916
 CATEGORIES=	filesystems devel
 MASTER_SITES=	https://github.com/libyal/libbde/releases/download/${PORTVERSION:E}/ \
 		LOCAL/antoine
@@ -9,9 +9,10 @@ COMMENT=	Library and tools to access the BitLocker Drive Encryption volumes
 WWW=		https://github.com/libyal/libbde
 
 LICENSE=	LGPL3+
-LICENSE_FILE=	${WRKSRC}/COPYING
+LICENSE_FILE=	${WRKSRC}/COPYING.LESSER
 
 LIB_DEPENDS=	libcaes.so:security/libcaes
+BUILD_DEPENDS=	${PY_SETUPTOOLS}
 
 GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=${PREFIX}/share

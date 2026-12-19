@@ -1,6 +1,6 @@
---- chrome/browser/feedback/system_logs/chrome_system_logs_fetcher.cc.orig	2025-05-06 12:23:00 UTC
+--- chrome/browser/feedback/system_logs/chrome_system_logs_fetcher.cc.orig	2026-10-31 12:09:36 UTC
 +++ chrome/browser/feedback/system_logs/chrome_system_logs_fetcher.cc
-@@ -44,7 +44,7 @@
+@@ -45,7 +45,7 @@
  #include "services/network/public/cpp/shared_url_loader_factory.h"
  #endif
  

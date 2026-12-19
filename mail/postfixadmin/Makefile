@@ -1,6 +1,7 @@
 PORTNAME=	postfixadmin
 DISTVERSIONPREFIX=	postfixadmin-
 DISTVERSION=	3.4.dev.20211018
+PORTREVISION=	1
 CATEGORIES=	mail www
 .if defined(_PFA_LITE)
 PKGNAMESUFFIX=	-lite${PHP_PKGNAMESUFFIX}
@@ -21,6 +22,7 @@ CPE_PRODUCT=	postfix_admin
 USE_GITHUB=	yes
 GH_TAGNAME=	d3bc1551
 USE_PHP=	mbstring session
+IGNORE_WITH_PHP=	86
 
 NO_ARCH=	yes
 NO_BUILD=	yes

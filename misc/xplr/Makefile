@@ -1,10 +1,10 @@
 PORTNAME=	xplr
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.21.9
-PORTREVISION=	6
+DISTVERSION=	1.0.0
+PORTREVISION=	10
 CATEGORIES=	misc
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Hackable, minimal, fast TUI file explorer
 WWW=		https://xplr.dev
 

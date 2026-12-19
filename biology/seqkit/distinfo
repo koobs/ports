@@ -1,7 +1,7 @@
-TIMESTAMP = 1741844878
-SHA256 (go/biology_seqkit/seqkit-v2.10.0/v2.10.0.mod) = 1c6d38c7d0f78167b5b058b257703084f184e420c2aa7750e0881e4e974ade28
-SIZE (go/biology_seqkit/seqkit-v2.10.0/v2.10.0.mod) = 2514
-SHA256 (go/biology_seqkit/seqkit-v2.10.0/v2.10.0.zip) = ca5ef994e7f02ed4e40efefb3dd32833c335c8920fd369af3e44167421609b05
-SIZE (go/biology_seqkit/seqkit-v2.10.0/v2.10.0.zip) = 34094634
-SHA256 (go/biology_seqkit/seqkit-v2.10.0/golang-sys-v0.6.0_GH0.tar.gz) = b4f6d17c7a128f76169964b437cb66b3f2dbf9a33361928ec19dfecf7b03fc54
-SIZE (go/biology_seqkit/seqkit-v2.10.0/golang-sys-v0.6.0_GH0.tar.gz) = 1434234
+TIMESTAMP = 1791600809
+SHA256 (go/biology_seqkit/seqkit-v2.14.0/v2.14.0.mod) = 4b748e5b5e28fe462b16cae96e1e30e74355a244e0c9d6a87e7804f57bb423c2
+SIZE (go/biology_seqkit/seqkit-v2.14.0/v2.14.0.mod) = 2689
+SHA256 (go/biology_seqkit/seqkit-v2.14.0/v2.14.0.zip) = aa2857c3b2c731dddc0e246e2482b095c444a6fb2ca030e70b1bfde94f15cad6
+SIZE (go/biology_seqkit/seqkit-v2.14.0/v2.14.0.zip) = 34411868
+SHA256 (go/biology_seqkit/seqkit-v2.14.0/golang-sys-v0.6.0_GH0.tar.gz) = b4f6d17c7a128f76169964b437cb66b3f2dbf9a33361928ec19dfecf7b03fc54
+SIZE (go/biology_seqkit/seqkit-v2.14.0/golang-sys-v0.6.0_GH0.tar.gz) = 1434234

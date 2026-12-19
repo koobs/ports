@@ -1,5 +1,5 @@
 PORTNAME=	wolfssh
-PORTVERSION=	1.4.20
+PORTVERSION=	1.6.0
 CATEGORIES=	security
 MASTER_SITES=	https://www.wolfssl.com/
 
@@ -13,7 +13,7 @@ LICENSE=	GPLv3
 LIB_DEPENDS=	libwolfssl.so:security/wolfssl
 TEST_DEPENDS=	bash:shells/bash
 
-USES=		libtool localbase shebangfix
+USES=		cpe libtool localbase shebangfix
 
 CONFIGURE_ARGS=	--disable-smallstack \
 		--enable-agent \

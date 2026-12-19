@@ -1,6 +1,6 @@
 PORTNAME=	mgetty
 PORTVERSION=	1.1.37
-PORTREVISION=	3
+PORTREVISION=	4
 CATEGORIES=	comms
 MASTER_SITES=	ftp://mgetty.greenie.net/pub/mgetty/source/1.1/
 DISTNAME=	${PORTNAME}${PORTVERSION}-Jun05
@@ -12,7 +12,6 @@ WWW=		http://mgetty.greenie.net/
 LICENSE=	GPLv2
 
 BROKEN_aarch64=		fails to compile: error: initializer element is not a compile-time constant
-BROKEN_mips64=		fails to compile: error: initializer element is not a compile-time constant
 BROKEN_riscv64=		fails to compile: error: initializer element is not a compile-time constant
 
 USES=		cpe makeinfo perl5 shebangfix

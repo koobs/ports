@@ -1,6 +1,6 @@
 PORTNAME=	dri
-PORTVERSION=	24.2.8
-DISTVERSIONSUFFIX=	-2.el9_6
+PORTVERSION=	26.1.1
+DISTVERSIONSUFFIX=	-1.el9
 CATEGORIES=	graphics linux
 
 MAINTAINER=	emulation@FreeBSD.org
@@ -8,24 +8,28 @@ COMMENT=	Mesa libGL runtime libraries (Rocky Linux ${LINUX_DIST_VER})
 
 USES=		linux:rl9
 USE_LDCONFIG=	yes
-USE_LINUX=	elfutils-libelf expat libdrm libglvnd llvm wayland xorglibs
+USE_LINUX=	elfutils-libelf expat libdrm libglvnd llvm spirv-tools wayland xorglibs
 USE_LINUX_RPM=	yes
 WANT_LINUX32=	yes
 
 LIB_DISTNAMES=	freeglut-3.2.1-10.el9 \
+		mesa-compat-libOSMesa-25.0.7-3.el9 \
+		mesa-compat-libxatracker-25.0.7-3.el9 \
 		mesa-dri-drivers-${DISTVERSIONFULL} \
 		mesa-libEGL-${DISTVERSIONFULL} \
 		mesa-libGL-${DISTVERSIONFULL} \
 		mesa-libGLU-9.0.1-6.el9 \
-		mesa-libgbm-${DISTVERSIONFULL} \
-		mesa-libglapi-${DISTVERSIONFULL}
+		mesa-libGLw-8.0.0-23.el9 \
+		mesa-libgbm-${DISTVERSIONFULL}
+#		mesa-libglapi-${DISTVERSIONFULL}
 
-LIB_DISTNAMES_amd64=	m/mesa-vulkan-drivers-${DISTVERSIONFULL} \
-		m/mesa-libxatracker-${DISTVERSIONFULL}
+LIB_DISTNAMES_amd64=	m/mesa-vulkan-drivers-${DISTVERSIONFULL}
 
 SRC_DISTFILES=	freeglut-3.2.1-10.el9${SRC_SUFX}:SOURCE \
 		mesa-${DISTVERSIONFULL}${SRC_SUFX}:SOURCE \
-		mesa-libGLU-9.0.1-6.el9${SRC_SUFX}:SOURCE
+		mesa-compat-25.0.7-3.el9${SRC_SUFX}:SOURCE \
+		mesa-libGLU-9.0.1-6.el9${SRC_SUFX}:SOURCE \
+		mesa-libGLw-8.0.0-23.el9${SRC_SUFX}:SOURCE
 
 CONFLICTS=	linux-c7-${PORTNAME}
 

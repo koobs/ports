@@ -1,14 +1,17 @@
 PORTNAME=	pcdm
 PORTVERSION=	201710031254
-PORTREVISION=	4
+PORTREVISION=	5
 CATEGORIES=	x11
 
 MAINTAINER=	jt@obs-sec.com
-COMMENT=	QT5 based display manager for FreeBSD
+COMMENT=	Qt5 based display manager for FreeBSD
 WWW=		https://github.com/trueos/pcdm
 
 LICENSE=	BSD2CLAUSE
 LICENSE_FILE=	${WRKSRC}/../LICENSE
+
+DEPRECATED=	Depends on unsupported Qt5
+EXPIRATION_DATE=	2027-01-01
 
 RUN_DEPENDS=	xorg-minimal>=0:x11/xorg-minimal \
 		xhost:x11/xhost \

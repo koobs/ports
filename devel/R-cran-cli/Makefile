@@ -1,11 +1,10 @@
 PORTNAME=	cli
-DISTVERSION=	3.6.5
+DISTVERSION=	3.6.6
 CATEGORIES=	devel
 DISTNAME=	${PORTNAME}_${PORTVERSION}
 
 MAINTAINER=	uzsolt@FreeBSD.org
 COMMENT=	Helpers for Developing Command Line Interfaces
-WWW=		https://cran.r-project.org/package=cli
 
 LICENSE=	MIT
 

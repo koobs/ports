@@ -28,6 +28,7 @@
     SUBDIR += hpl
     SUBDIR += httperf
     SUBDIR += hyperfine
+    SUBDIR += imaptest
     SUBDIR += imb
     SUBDIR += inferno
     SUBDIR += interbench
@@ -57,7 +58,6 @@
     SUBDIR += netio
     SUBDIR += netperf
     SUBDIR += netperfmeter
-    SUBDIR += nosqlbench
     SUBDIR += nqueens
     SUBDIR += nttcp
     SUBDIR += nuttcp
@@ -80,9 +80,8 @@
     SUBDIR += py-asv-runner
     SUBDIR += py-locust
     SUBDIR += py-locust-cloud
-    SUBDIR += py-naarad
+    SUBDIR += py-reframe-hpc
     SUBDIR += py-throughpy
-    SUBDIR += py-zopkio
     SUBDIR += raidtest
     SUBDIR += randomio
     SUBDIR += rubygem-benchmark
@@ -98,7 +97,6 @@
     SUBDIR += siege
     SUBDIR += sipp
     SUBDIR += slowloris
-    SUBDIR += smhasher
     SUBDIR += spp
     SUBDIR += stream
     SUBDIR += stress-ng

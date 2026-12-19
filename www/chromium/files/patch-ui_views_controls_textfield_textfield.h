@@ -1,6 +1,6 @@
---- ui/views/controls/textfield/textfield.h.orig	2025-07-02 06:08:04 UTC
+--- ui/views/controls/textfield/textfield.h.orig	2026-11-11 14:44:17 UTC
 +++ ui/views/controls/textfield/textfield.h
-@@ -48,7 +48,7 @@
+@@ -53,7 +53,7 @@
  #include "ui/views/view_observer.h"
  #include "ui/views/word_lookup_client.h"
  
@@ -9,7 +9,7 @@
  #include <vector>
  #endif
  
-@@ -478,7 +478,7 @@ class VIEWS_EXPORT Textfield : public View,
+@@ -510,7 +510,7 @@ class VIEWS_EXPORT Textfield : public View,
    // Set whether the text should be used to improve typing suggestions.
    void SetShouldDoLearning(bool value) { should_do_learning_ = value; }
  

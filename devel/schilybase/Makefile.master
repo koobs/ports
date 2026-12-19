@@ -1,5 +1,5 @@
 DISTVERSION=	2024-03-21
-MASTER_SITES=	http://fuz.su/pub/schilytools/ \
+MASTER_SITES=	http://fuz.ooo/pub/schilytools/ \
 		https://schilytools.pkgsrc.pub/pub/schilytools/ \
 		https://mirrors.dotsrc.org/schilytools/ \
 		https://ftp.halifax.rwth-aachen.de/schilytools/ \
@@ -93,5 +93,12 @@ do-test:
 .for component in ${TESTCOMPONENTS}
 	cd ${WRKSRC}/${component} && ${SETENVI} ${WRK_ENV} ${MAKE_ENV} ${MAKE_CMD} ${MAKE_ARGS:NINS_*BASE=*:NDESTDIR=*} tests
 .endfor
+
+.if ${.CURDIR:H:T}/${.CURDIR:T} == net/rscsi
+USES+=		cpe
+CPE_VENDOR=	cdrtools_project
+CPE_PRODUCT=	cdrtools
+CPE_VERSION=	3.02
+.endif
 
 .include <bsd.port.mk>

@@ -1,6 +1,6 @@
 PORTNAME=	gsa
 DISTVERSIONPREFIX=	v
-DISTVERSION=	25.0.0
+DISTVERSION=	28.2.0
 CATEGORIES=	security
 
 MAINTAINER=	acm@FreeBSD.org
@@ -9,12 +9,15 @@ WWW=		https://github.com/greenbone/gsa
 
 LICENSE=	AGPLv3+
 
-ONLY_FOR_ARCHS=	aarch64 amd64
+ONLY_FOR_ARCHS=	amd64
 
-BUILD_DEPENDS=	npm-node20>0:www/npm-node20
+BUILD_DEPENDS=	npm-node24>0:www/npm-node24
 RUN_DEPENDS=	${LOCALBASE}/sbin/gsad:security/gsad
 
-USES=		nodejs:20,build
+USES=		cpe nodejs:24,build
+
+CPE_VENDOR=	greenbone
+CPE_PRODUCT=	greenbone_security_assistant
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	greenbone
@@ -35,7 +38,7 @@ DEPS_CACHE_DIR=		${WRKSRC}
 .if (${DEV_UPDATE_MODE} == "yes")
 NPM_ARGS=	install
 post-patch:
-	@${RM} ${WKRSRC}/package-lock.json
+	@${RM} ${WRKSRC}/package-lock.json
 
 post-build:
 	@cd ${DEPS_CACHE_DIR} && ${TAR} czf ${DISTDIR}/${DIST_SUBDIR}/${PORTNAME}-cache-${ARCH}-${DISTVERSION}${EXTRACT_SUFX} node_modules

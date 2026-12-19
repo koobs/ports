@@ -1,6 +1,6 @@
 PORTNAME=	unarj
 PORTVERSION=	2.65
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	archivers
 MASTER_SITES=	https://aklv.github.io/distfiles/
 
@@ -8,7 +8,8 @@ MAINTAINER=	ak@FreeBSD.org
 COMMENT=	Allows files to be extracted from ARJ archives
 WWW=		http://www.arjsoftware.com/
 
-USES=	tar:tgz
+USES=		cpe tar:tgz
+CPE_VENDOR=	arjsoftware
 
 PLIST_FILES=	bin/unarj
 PORTDOCS=	unarj.txt technote.txt

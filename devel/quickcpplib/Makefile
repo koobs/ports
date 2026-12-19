@@ -1,7 +1,9 @@
 PORTNAME=	quickcpplib
-DISTVERSION=	g20230614
-PORTREVISION=	1
+DISTVERSION=	g20260310
 CATEGORIES=	devel
+
+PATCH_SITES=	https://github.com/ned14/quickcpplib/commit/
+PATCHFILES=	3a7e55d5a8c39ff78ca4034903c2e2f67715a989.patch:-p1
 
 MAINTAINER=	yuri@FreeBSD.org
 COMMENT=	Eliminate hassle when making state-of-the-art C++14-23 libraries
@@ -11,14 +13,12 @@ LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/Licence.txt
 
 BROKEN_powerpc=	clang crashes, see https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=276824
-NOT_FOR_ARCHS=		powerpc64 powerpc64le
-NOT_FOR_ARCHS_REASON=	test/timing.h:113:2: error: Unsupported platform
 
 USES=		cmake:testing
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	ned14
-GH_TAGNAME=	f9ab259
+GH_TAGNAME=	3c1d8cb
 GH_TUPLE=	\
 		ned14:quickcpplib:af81e79226211640acace43637a929e4aae4b1f3:ned14_quickcpplib/doc/html \
 		martinmoene:span-lite:dbb484f6c2060b41afa55653dec99b228013a813:martinmoene_span_lite/include/quickcpplib/span-lite \

@@ -1,7 +1,7 @@
-TIMESTAMP = 1641726141
-SHA256 (uriparser-0.9.6.tar.xz) = a288a06668528c19e85e38c508335938e1de6fdd4b8f2072401b4533fcebf644
-SIZE (uriparser-0.9.6.tar.xz) = 171260
-SHA256 (uriparser-0.9.6-doc.zip) = 7827f3ca9cbf90eda3e02113f8dabeee7cf641ba9008e0eab5bc518d08762d1f
-SIZE (uriparser-0.9.6-doc.zip) = 256914
-SHA256 (uriparser-0.9.6.qch) = 54e97138b973a93953b85fb91331bb596ca5931715e9bf5b088c8c9d6b91b38d
-SIZE (uriparser-0.9.6.qch) = 303104
+TIMESTAMP = 1793449745
+SHA256 (uriparser-1.0.3.tar.xz) = a327e438e238d6c9093f1845acc44dec20d4264639a3de1f3caf0927bd852e3b
+SIZE (uriparser-1.0.3.tar.xz) = 203388
+SHA256 (uriparser-1.0.3-doc.zip) = 42ba3e4bae77015825ec9188ee1f97418954beebca9b6be92d69e365a0342760
+SIZE (uriparser-1.0.3-doc.zip) = 236439
+SHA256 (uriparser-1.0.3-doc.qch) = f679febdffecd10eacae18cb3fe5b07136d8d304ef3cee9c215232101d15107d
+SIZE (uriparser-1.0.3-doc.qch) = 368640

@@ -1,6 +1,7 @@
 PORTNAME=	hiredis
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.3.0-15
+PORTREVISION=	1
 CATEGORIES=	databases
 
 MAINTAINER=	olgeni@FreeBSD.org
@@ -10,8 +11,8 @@ WWW=		https://github.com/redis/hiredis
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		cmake cpe pathfix ssl
-CPE_VENDOR=	redislabs
+USES=		cmake cpe ssl
+CPE_VENDOR=	redis
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	redis

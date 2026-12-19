@@ -1,7 +1,7 @@
-TIMESTAMP = 1748701328
-SHA256 (nihui-vkpeak-20250531_GH0.tar.gz) = e3d0211b052171017d415b38c9451bdaf58978032ccd9b137ce5a9acdfefe662
-SIZE (nihui-vkpeak-20250531_GH0.tar.gz) = 10218
-SHA256 (KhronosGroup-glslang-15.3.0-5-gf3b687b3_GH0.tar.gz) = b0c099d376ba09773f0464f584ce12f1fc59d30348622b718b6848d8b12adbfb
-SIZE (KhronosGroup-glslang-15.3.0-5-gf3b687b3_GH0.tar.gz) = 4171763
-SHA256 (Tencent-ncnn-20250503-33-gebc041cc_GH0.tar.gz) = 8c700d63b42aaae49e9fd34aa8ab142038e20d06f03a6b476d6f0953540b72e8
-SIZE (Tencent-ncnn-20250503-33-gebc041cc_GH0.tar.gz) = 13305119
+TIMESTAMP = 1779865999
+SHA256 (nihui-vkpeak-20260527_GH0.tar.gz) = ccdd270e3a565a4f8cac0296fd8f05aa0dd3f04c107f89e66529755c91b24b10
+SIZE (nihui-vkpeak-20260527_GH0.tar.gz) = 13627
+SHA256 (KhronosGroup-glslang-16.1.0-16-gfe88f421_GH0.tar.gz) = 05a082267bf7d1d465836b64a7b8f0ed4073408e63fdc7a08fb005c58a6e687a
+SIZE (KhronosGroup-glslang-16.1.0-16-gfe88f421_GH0.tar.gz) = 4288763
+SHA256 (Tencent-ncnn-20260526-1-g5a0288f2_GH0.tar.gz) = 776028e22e9a8f9e0d9e31846c9912fd08605434fb6cc53040e5f26d3e1918f6
+SIZE (Tencent-ncnn-20260526-1-g5a0288f2_GH0.tar.gz) = 14184700

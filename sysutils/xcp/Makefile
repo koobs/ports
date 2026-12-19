@@ -1,7 +1,7 @@
 PORTNAME=	xcp
-DISTVERSIONPREFIX=	v
-DISTVERSION=	0.24.1
-PORTREVISION=	2
+DISTVERSIONPREFIX=	xcp-v
+DISTVERSION=	0.24.9
+PORTREVISION=	1
 CATEGORIES=	sysutils
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -16,123 +16,114 @@ USES=		cargo
 USE_GITHUB=	yes
 GH_ACCOUNT=	tarka
 
-CARGO_CRATES=	aho-corasick-1.1.3 \
-		anstream-0.6.18 \
-		anstyle-1.0.10 \
-		anstyle-parse-0.2.6 \
-		anstyle-query-1.1.2 \
-		anstyle-wincon-3.0.6 \
-		anyhow-1.0.97 \
-		autocfg-1.4.0 \
-		bitflags-2.9.0 \
-		blocking-threadpool-1.0.1 \
-		bstr-1.10.0 \
-		bumpalo-3.17.0 \
-		cfg-if-1.0.0 \
-		clap-4.5.35 \
-		clap_builder-4.5.35 \
-		clap_derive-4.5.32 \
-		clap_lex-0.7.4 \
-		colorchoice-1.0.3 \
-		console-0.15.11 \
-		crossbeam-channel-0.5.15 \
-		crossbeam-deque-0.8.5 \
-		crossbeam-epoch-0.9.18 \
-		crossbeam-utils-0.8.21 \
-		deranged-0.3.11 \
+CARGO_CRATES=	aho-corasick-1.1.5 \
+		anstream-1.0.0 \
+		anstyle-1.0.14 \
+		anstyle-parse-1.0.0 \
+		anstyle-query-1.1.5 \
+		anstyle-wincon-3.0.11 \
+		anyhow-1.0.104 \
+		autocfg-1.5.1 \
+		bitflags-2.13.2 \
+		blocking-threadpool-1.0.3 \
+		bstr-1.13.1 \
+		bumpalo-3.20.3 \
+		cfg-if-1.0.5 \
+		chacha20-0.10.2 \
+		clap-4.6.7 \
+		clap_builder-4.6.7 \
+		clap_derive-4.6.7 \
+		clap_lex-1.1.1 \
+		colorchoice-1.0.5 \
+		console-0.16.6 \
+		cpufeatures-0.3.1 \
+		crossbeam-channel-0.5.17 \
+		crossbeam-deque-0.8.8 \
+		crossbeam-epoch-0.9.21 \
+		crossbeam-utils-0.8.23 \
+		deranged-0.5.9 \
 		encode_unicode-1.0.0 \
-		errno-0.3.10 \
-		exacl-0.12.0 \
-		fastrand-2.3.0 \
+		errno-0.3.14 \
+		exacl-0.13.0 \
+		fastrand-2.5.0 \
 		fslock-0.2.1 \
-		getrandom-0.3.2 \
-		glob-0.3.2 \
-		globset-0.4.15 \
+		futures-core-0.3.34 \
+		futures-task-0.3.34 \
+		futures-util-0.3.34 \
+		getrandom-0.4.3 \
+		glob-0.3.4 \
+		globset-0.4.20 \
 		heck-0.5.0 \
-		hermit-abi-0.3.9 \
-		ignore-0.4.23 \
-		indicatif-0.17.11 \
-		is_terminal_polyfill-1.70.1 \
-		itoa-1.0.11 \
-		js-sys-0.3.72 \
+		hermit-abi-0.5.3 \
+		ignore-0.4.33 \
+		indicatif-0.18.6 \
+		is_terminal_polyfill-1.70.2 \
+		js-sys-0.3.106 \
 		lazy_static-0.2.11 \
-		libc-0.2.171 \
-		libm-0.2.11 \
-		linux-raw-sys-0.9.4 \
-		log-0.4.27 \
-		memchr-2.7.4 \
-		num-conv-0.1.0 \
+		libc-0.2.191 \
+		libm-0.2.16 \
+		linux-raw-sys-0.12.1 \
+		log-0.4.34 \
+		memchr-2.8.3 \
+		num-conv-0.2.2 \
 		num-traits-0.2.19 \
-		num_cpus-1.16.0 \
-		num_threads-0.1.7 \
-		number_prefix-0.4.0 \
-		once_cell-1.21.1 \
-		portable-atomic-1.11.0 \
-		powerfmt-0.2.0 \
-		ppv-lite86-0.2.21 \
-		proc-macro2-1.0.94 \
-		quote-1.0.40 \
-		r-efi-5.2.0 \
-		rand-0.9.0 \
-		rand_chacha-0.9.0 \
-		rand_core-0.9.3 \
-		rand_distr-0.5.1 \
-		rand_xorshift-0.4.0 \
-		regex-1.11.1 \
-		regex-automata-0.4.8 \
-		regex-syntax-0.8.5 \
-		rustix-1.0.5 \
-		rustversion-1.0.20 \
+		num_cpus-1.17.0 \
+		num_threads-0.1.8 \
+		once_cell-1.21.4 \
+		once_cell_polyfill-1.70.2 \
+		pin-project-lite-0.2.17 \
+		portable-atomic-1.15.0 \
+		powerfmt-0.2.1 \
+		proc-macro2-1.0.107 \
+		quote-1.0.47 \
+		r-efi-6.0.0 \
+		rand-0.10.3 \
+		rand_core-0.10.1 \
+		rand_distr-0.6.0 \
+		rand_xorshift-0.5.0 \
+		regex-1.13.1 \
+		regex-automata-0.4.18 \
+		regex-syntax-0.8.11 \
+		rustix-1.1.5 \
+		rustversion-1.0.23 \
 		same-file-1.0.6 \
 		scopeguard-1.2.0 \
-		serde-1.0.210 \
-		serde_derive-1.0.210 \
+		serde_core-1.0.229 \
+		serde_derive-1.0.229 \
 		simplelog-0.12.2 \
+		slab-0.4.12 \
 		strsim-0.11.1 \
-		syn-2.0.100 \
-		tempfile-3.19.1 \
+		syn-3.0.9 \
+		tempfile-3.27.0 \
 		termcolor-1.4.1 \
-		terminal_size-0.4.2 \
-		test-case-3.3.1 \
-		test-case-core-3.3.1 \
-		test-case-macros-3.3.1 \
-		thiserror-2.0.12 \
-		thiserror-impl-2.0.12 \
-		time-0.3.36 \
-		time-core-0.1.2 \
-		time-macros-0.2.18 \
+		terminal_size-0.4.4 \
+		test-case-3.4.0 \
+		test-case-core-3.4.0 \
+		test-case-macros-3.4.0 \
+		thiserror-2.0.21 \
+		thiserror-impl-2.0.21 \
+		time-0.3.55 \
+		time-core-0.1.9 \
+		time-macros-0.2.32 \
 		unbytify-0.2.0 \
-		unicode-ident-1.0.18 \
-		unicode-width-0.2.0 \
+		unicode-ident-1.0.27 \
+		unicode-width-0.2.2 \
+		unit-prefix-0.5.2 \
 		utf8parse-0.2.2 \
-		uuid-1.16.0 \
+		uuid-1.29.0 \
 		walkdir-2.5.0 \
-		wasi-0.14.2+wasi-0.2.4 \
-		wasm-bindgen-0.2.100 \
-		wasm-bindgen-backend-0.2.100 \
-		wasm-bindgen-macro-0.2.100 \
-		wasm-bindgen-macro-support-0.2.100 \
-		wasm-bindgen-shared-0.2.100 \
+		wasm-bindgen-0.2.129 \
+		wasm-bindgen-macro-0.2.129 \
+		wasm-bindgen-macro-support-0.2.129 \
+		wasm-bindgen-shared-0.2.129 \
 		web-time-1.1.0 \
 		winapi-0.3.9 \
 		winapi-i686-pc-windows-gnu-0.4.0 \
-		winapi-util-0.1.8 \
+		winapi-util-0.1.11 \
 		winapi-x86_64-pc-windows-gnu-0.4.0 \
-		windows-sys-0.52.0 \
-		windows-sys-0.59.0 \
-		windows-targets-0.52.6 \
-		windows_aarch64_gnullvm-0.52.6 \
-		windows_aarch64_msvc-0.52.6 \
-		windows_i686_gnu-0.52.6 \
-		windows_i686_gnullvm-0.52.6 \
-		windows_i686_msvc-0.52.6 \
-		windows_x86_64_gnu-0.52.6 \
-		windows_x86_64_gnullvm-0.52.6 \
-		windows_x86_64_msvc-0.52.6 \
-		wit-bindgen-rt-0.39.0 \
-		xattr-1.5.0 \
-		zerocopy-0.8.24 \
-		zerocopy-derive-0.8.24
+		windows-link-0.2.1 \
+		windows-sys-0.61.2 \
+		xattr-1.6.1
 
 PLIST_FILES=	bin/${PORTNAME}
 

@@ -1,4 +1,4 @@
-PORTREVISION=	4
+PORTREVISION=	17
 PKGNAMESUFFIX=	-cli
 
 COMMENT=	Bitmark distributed property system cli

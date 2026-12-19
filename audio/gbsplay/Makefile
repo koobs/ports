@@ -1,5 +1,6 @@
 PORTNAME=	gbsplay
-DISTVERSION=	0.0.100
+DISTVERSION=	0.0.104
+PORTREVISION=	1
 PORTEPOCH=	1
 CATEGORIES=	audio
 
@@ -7,7 +8,7 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Emulates the sound hardware of the Nintendo Game Boy(TM)
 WWW=		https://github.com/mmitch/gbsplay
 
-LICENSE=	GPLv2
+LICENSE=	GPL-1.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYRIGHT
 
 BUILD_DEPENDS=	bash:shells/bash
@@ -27,8 +28,6 @@ CONFIGURE_ARGS=	--disable-pipewire \
 		--sysconfdir=${PREFIX}/etc
 
 MAKE_ENV+=	EXAMPLESDIR="${STAGEDIR}${EXAMPLESDIR}"
-
-CONFLICTS_INSTALL=	mate-control-center # share/applications/mimeinfo.cache
 
 OPTIONS_DEFINE=		ALSA BASH_COMPLETIONS DOCS EXAMPLES NAS NLS PULSEAUDIO \
 			SDL

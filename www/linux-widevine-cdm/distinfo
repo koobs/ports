@@ -1,3 +1,5 @@
-TIMESTAMP = 1740940325
-SHA256 (google-chrome-stable_133.0.6943.53-1_amd64.deb) = ef75f672885ba08f866c50e4e62923c674f53ca8c6e14a32ce103d4fd41ef559
-SIZE (google-chrome-stable_133.0.6943.53-1_amd64.deb) = 114071328
+TIMESTAMP = 1792719674
+SHA256 (google-chrome-stable_156.0.8078.47-1_arm64.deb) = 5457999eddf9e65fc052a6d344dcaf24772de0061a9bd22baaf99e4043e4598f
+SIZE (google-chrome-stable_156.0.8078.47-1_arm64.deb) = 136588320
+SHA256 (google-chrome-stable_156.0.8078.47-1_amd64.deb) = 6c92cd22e90c6e3e255d782991543fa2091db8614e8536a971a7433a5c4d7ac8
+SIZE (google-chrome-stable_156.0.8078.47-1_amd64.deb) = 144849192

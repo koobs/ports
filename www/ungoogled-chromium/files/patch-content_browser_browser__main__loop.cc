@@ -1,6 +1,6 @@
---- content/browser/browser_main_loop.cc.orig	2025-05-06 12:23:00 UTC
+--- content/browser/browser_main_loop.cc.orig	2026-12-02 00:03:02 UTC
 +++ content/browser/browser_main_loop.cc
-@@ -249,6 +249,12 @@
+@@ -269,6 +269,12 @@
  #include "mojo/public/cpp/bindings/lib/test_random_mojo_delays.h"
  #endif
  
@@ -13,10 +13,10 @@
  // One of the linux specific headers defines this as a macro.
  #ifdef DestroyAll
  #undef DestroyAll
-@@ -543,6 +549,12 @@ int BrowserMainLoop::EarlyInitialization() {
-   // by now since a thread to start the ServiceManager has been created
+@@ -592,6 +598,12 @@ int BrowserMainLoop::EarlyInitialization() {
    // before the browser main loop starts.
-   DCHECK(SandboxHostLinux::GetInstance()->IsInitialized());
+   CHECK(SandboxHostLinux::GetInstance()->IsInitialized(),
+         base::NotFatalUntil::M159);
 +#elif BUILDFLAG(IS_BSD)
 +  base::FileHandleMappingVector additional_remapped_fds;
 +  base::LaunchOptions options;
@@ -26,8 +26,8 @@
  #endif
  
    // GLib's spawning of new processes is buggy, so it's important that at this
-@@ -575,7 +587,7 @@ int BrowserMainLoop::EarlyInitialization() {
-       base::ThreadType::kDisplayCritical);
+@@ -623,7 +635,7 @@ int BrowserMainLoop::EarlyInitialization() {
+   base::PlatformThread::SetDefaultThreadType(base::ThreadType::kPresentation);
  
  #if BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || \
 -    BUILDFLAG(IS_ANDROID)

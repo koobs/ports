@@ -1,5 +1,6 @@
 PORTNAME=	arti
-DISTVERSION=	1.4.5
+DISTVERSION=	2.9.0
+PORTREVISION=	1
 CATEGORIES=	security
 
 MAINTAINER=	cs@FreeBSD.org
@@ -23,7 +24,7 @@ PLIST_SUB=	USERS="${USERS}" GROUPS="${GROUPS}"
 USE_GITLAB=	yes
 GL_SITE=	https://gitlab.torproject.org
 GL_ACCOUNT=	tpo/core
-GL_TAGNAME=	aa7207f270f82b6d59cce26f4e49610b90447ebf
+GL_TAGNAME=	1feb307b60d84e6e87d5477728d2465b785e2f42
 CARGO_INSTALL=	no
 default_DESCR=	${.CURDIR}/pkg-descr
 full_DESCR=	${.CURDIR}/pkg-descr-full

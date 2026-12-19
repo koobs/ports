@@ -2,6 +2,7 @@
 
     SUBDIR += aeron
     SUBDIR += amule
+    SUBDIR += autopulse
     SUBDIR += autoscan
     SUBDIR += awgg
     SUBDIR += bazarr
@@ -22,16 +23,12 @@
     SUBDIR += createtorrent
     SUBDIR += ctcs
     SUBDIR += ctorrent
+    SUBDIR += datum_gateway
     SUBDIR += dclib
     SUBDIR += deluge
     SUBDIR += deluge-cli
     SUBDIR += ed2k
     SUBDIR += ed2k-hash
-    SUBDIR += eiskaltdcpp-cli
-    SUBDIR += eiskaltdcpp-daemon
-    SUBDIR += eiskaltdcpp-data
-    SUBDIR += eiskaltdcpp-gtk
-    SUBDIR += eiskaltdcpp-lib
     SUBDIR += ethash
     SUBDIR += go-ethereum
     SUBDIR += gtk-gnutella
@@ -42,7 +39,7 @@
     SUBDIR += ktorrent
     SUBDIR += libktorrent
     SUBDIR += libtorrent
-    SUBDIR += libtorrent-rasterbar
+    SUBDIR += libtorrent-devel
     SUBDIR += libtorrent-rasterbar2
     SUBDIR += libutp
     SUBDIR += lidarr
@@ -89,6 +86,7 @@
     SUBDIR += retroshare
     SUBDIR += rslsync
     SUBDIR += rtorrent
+    SUBDIR += rtorrent-devel
     SUBDIR += sonarr
     SUBDIR += torrent-file-editor
     SUBDIR += torrentcheck
@@ -100,6 +98,7 @@
     SUBDIR += twitch-tui
     SUBDIR += udpt
     SUBDIR += uhub
+    SUBDIR += wallet-engine
     SUBDIR += walletd
     SUBDIR += warpinator
     SUBDIR += xbt

@@ -1,12 +1,13 @@
 PORTNAME=	libdvdcss
-DISTVERSION=	1.4.3
+DISTVERSION=	1.6.0
 CATEGORIES=	multimedia
 MASTER_SITES=	https://get.videolan.org/${PORTNAME}/${DISTVERSION}/ \
 		https://download.videolan.org/pub/${PORTNAME}/${DISTVERSION}/
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	alven@FreeBSD.org
 COMMENT=	Portable abstraction library for DVD decryption
-WWW=		https://www.videolan.org/developers/libdvdcss.html
+WWW=		https://www.videolan.org/developers/libdvdcss.html \
+		https://code.videolan.org/videolan/libdvdcss
 
 LICENSE=	GPLv2 DMCA
 LICENSE_COMB=	multi
@@ -15,22 +16,15 @@ LICENSE_TEXT_DMCA=	CSS code may violate the DMCA
 LICENSE_FILE_GPLv2=	${WRKSRC}/COPYING
 LICENSE_PERMS_DMCA=	auto-accept
 
-USES=		libtool pathfix tar:bzip2
-
-GNU_CONFIGURE=	yes
+USES=		meson tar:xz
 USE_LDCONFIG=	yes
-INSTALL_TARGET=	install-strip
 
-PORTDOCS=	*
+MESON_ARGS=	-Ddefault_library=shared
 
-OPTIONS_DEFINE=	DOXYGEN DOCS
+OPTIONS_DEFINE=	DOCS
+OPTIONS_SUB=	yes
 
-DOXYGEN_BUILD_DEPENDS=	doxygen:devel/doxygen
-DOXYGEN_CONFIGURE_ENABLE=	doc
-DOXYGEN_USES=		gmake
-
-post-install-DOXYGEN-on:
-	${MKDIR} ${STAGEDIR}${DOCSDIR}
-	${INSTALL_DATA} ${INSTALL_WRKSRC}/doc/html/* ${STAGEDIR}${DOCSDIR}
+DOCS_BUILD_DEPENDS=	doxygen:devel/doxygen
+DOCS_MESON_TRUE=	enable_docs
 
 .include <bsd.port.mk>

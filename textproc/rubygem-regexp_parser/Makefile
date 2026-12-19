@@ -1,5 +1,5 @@
 PORTNAME=	regexp_parser
-PORTVERSION=	2.10.0
+PORTVERSION=	2.13.1
 CATEGORIES=	textproc rubygems
 MASTER_SITES=	RG
 

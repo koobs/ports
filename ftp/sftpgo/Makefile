@@ -1,6 +1,5 @@
 PORTNAME=	sftpgo
-PORTVERSION=	2.6.6
-PORTREVISION=	2
+PORTVERSION=	2.8.0
 CATEGORIES=	ftp www
 MASTER_SITES=	https://github.com/drakkan/${PORTNAME}/releases/download/v${DISTVERSION}/
 DISTNAME=	${PORTNAME}_v${PORTVERSION}_src_with_deps
@@ -12,8 +11,10 @@ WWW=		https://github.com/drakkan/sftpgo
 LICENSE=	AGPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:1.23,modules tar:xz
+USES=		cpe go:modules tar:xz
 USE_RC_SUBR=	${PORTNAME}
+
+CPE_VENDOR=	sftpgo_project
 
 NO_WRKSUBDIR=	yes
 

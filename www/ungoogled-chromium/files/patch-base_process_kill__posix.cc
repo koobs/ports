@@ -1,7 +1,7 @@
---- base/process/kill_posix.cc.orig	2025-02-20 09:59:21 UTC
+--- base/process/kill_posix.cc.orig	2026-08-13 07:41:05 UTC
 +++ base/process/kill_posix.cc
-@@ -161,7 +161,7 @@ void EnsureProcessTerminated(Process process) {
-       0, new BackgroundReaper(std::move(process), Seconds(2)));
+@@ -169,7 +169,7 @@ void EnsureProcessTerminated(Process process) {
+       0, MakeSelfDeleting<BackgroundReaper>(std::move(process), Seconds(2)));
  }
  
 -#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)

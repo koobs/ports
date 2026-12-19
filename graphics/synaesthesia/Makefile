@@ -1,6 +1,6 @@
 PORTNAME=	synaesthesia
 PORTVERSION=	2.4
-PORTREVISION=	7
+PORTREVISION=	8
 CATEGORIES=	graphics audio
 MASTER_SITES=	http://www.logarithmic.net/pfh-files/synaesthesia/
 
@@ -11,7 +11,7 @@ WWW=		https://www.logarithmic.net/pfh/synaesthesia
 LICENSE=	GPLv2+
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		alias cpe gmake sdl
+USES=		cpe gmake sdl
 USE_CXXSTD=	c++14
 USE_SDL=	sdl
 

@@ -1,6 +1,6 @@
---- ui/base/cursor/cursor_factory.cc.orig	2024-11-14 07:57:23 UTC
+--- ui/base/cursor/cursor_factory.cc.orig	2026-11-11 14:44:17 UTC
 +++ ui/base/cursor/cursor_factory.cc
-@@ -96,7 +96,7 @@ void CursorFactory::ObserveThemeChanges() {
+@@ -97,7 +97,7 @@ void CursorFactory::ObserveThemeChanges() {
    NOTIMPLEMENTED();
  }
  

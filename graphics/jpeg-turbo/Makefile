@@ -1,5 +1,6 @@
 PORTNAME=	jpeg-turbo
-DISTVERSION=	3.1.1
+DISTVERSION=	3.2.1
+PORTREVISION=	1
 CATEGORIES=	graphics
 MASTER_SITES=	https://github.com/lib${PORTNAME}/lib${PORTNAME}/releases/download/${DISTVERSION}/
 DISTNAME=	lib${PORTNAME}-${DISTVERSION}
@@ -30,9 +31,8 @@ TEST_TARGET=	test
 PORTDOCS=	*
 DOCSDIR=	${PREFIX}/share/doc/libjpeg-turbo
 
-CMAKE_ON=	WITH_JPEG8
-# See https://github.com/libjpeg-turbo/libjpeg-turbo/issues/705
-CMAKE_ARGS=	-DCMAKE_CTEST_ARGUMENTS="-E;'djpeg12-shared-3x2-float-prog-cmp|djpeg12-static-3x2-float-prog-cmp'"
+CMAKE_ON=	WITH_JPEG8 \
+		WITH_SYSTEM_ZLIB
 
 OPTIONS_DEFINE=		DOCS
 

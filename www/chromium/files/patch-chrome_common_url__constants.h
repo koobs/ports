@@ -1,8 +1,8 @@
---- chrome/common/url_constants.h.orig	2025-07-02 06:08:04 UTC
+--- chrome/common/url_constants.h.orig	2026-11-19 12:25:27 UTC
 +++ chrome/common/url_constants.h
-@@ -997,7 +997,7 @@ inline constexpr char kOutdatedPluginLearnMoreURL[] =
- inline constexpr char kPhoneHubPermissionLearnMoreURL[] =
-     "https://support.google.com/chromebook?p=multidevice";
+@@ -717,7 +717,7 @@ inline constexpr char kProcessIsolationLearnMoreUrl[] 
+     "https://support.google.com/chrome?p=process_isolation";
+ #endif
  
 -#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
 +#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_BSD)

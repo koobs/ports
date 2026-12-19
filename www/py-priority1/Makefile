@@ -8,7 +8,8 @@ PKGNAMESUFFIX=	1
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	Pure-Python implementation of the HTTP/2 priority tree
-WWW=		https://github.com/python-hyper/priority
+WWW=		https://python-hyper.org/projects/priority/en/stable/ \
+		https://github.com/python-hyper/priority
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
@@ -16,8 +17,11 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}setuptools>=0:devel/py-setuptools@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}wheel>=0:devel/py-wheel@${PY_FLAVOR}
 
-USES=		python
+USES=		cpe python
 USE_PYTHON=	autoplist concurrent pep517
+
+CPE_VENDOR=	python
+CPE_PRODUCT=	python_priority_library
 
 NO_ARCH=	yes
 

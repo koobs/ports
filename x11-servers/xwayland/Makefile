@@ -1,5 +1,5 @@
 PORTNAME=	xwayland
-PORTVERSION=	24.1.8
+DISTVERSION=	24.1.15
 PORTEPOCH=	1
 CATEGORIES=	x11-servers
 MASTER_SITES=	XORG/individual/xserver
@@ -23,12 +23,14 @@ RUN_DEPENDS=	xkbcomp:x11/xkbcomp \
 
 CONFLICTS_INSTALL=	${PORTNAME}-devel
 
-USES=		compiler:c11 gl meson pkgconfig xorg tar:xz
+USES=		compiler:c11 cpe gl meson pkgconfig xorg tar:xz
 USE_GL=		gbm gl
 USE_XORG=	pixman xau xdmcp xfont2 xkbfile xshmfence xtrans
+CPE_VENDOR=	x.org
 
 MESON_ARGS=	-Dxvfb=false \
 		-Dxcsecurity=true \
+		-Dsecure-rpc=false \
 		-Dxkb_output_dir=/var/lib/xkb \
 		-Ddefault_font_path="${DEFAULT_FONTPATH_LIST:ts,}"
 

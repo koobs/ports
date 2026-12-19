@@ -1,4 +1,4 @@
---- cmake/posix.cmake.orig	2025-07-01 18:02:31 UTC
+--- cmake/posix.cmake.orig	2026-08-27 09:51:07 UTC
 +++ cmake/posix.cmake
 @@ -81,9 +81,6 @@ else()
  

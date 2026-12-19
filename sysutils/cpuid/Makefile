@@ -1,8 +1,8 @@
 PORTNAME=	cpuid
-DISTVERSION=	20250419
+DISTVERSION=	20260503
 DISTVERSIONSUFFIX=	.src
 CATEGORIES=	sysutils
-MASTER_SITES=	https://www.etallen.com/cpuid/
+MASTER_SITES=	http://www.etallen.com/cpuid/
 PKGNAMESUFFIX=	${CPUID_SUFFIX}
 
 MAINTAINER=	pkubaj@FreeBSD.org
@@ -17,9 +17,6 @@ ONLY_FOR_ARCHS_REASON=	only works with x86 CPUs
 
 USES=		gmake perl5
 USE_PERL5=	build
-
-CFLAGS+=	-pthread
-
 ALL_TARGET=	default
 WRKSRC=		${WRKDIR}/${PORTNAME}-${DISTVERSION}
 

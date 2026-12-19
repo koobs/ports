@@ -2,13 +2,13 @@ PORTNAME=	xd3d
 PORTVERSION=	8.3.1
 PORTREVISION=	21
 CATEGORIES=	graphics math
-MASTER_SITES=	http://www.cmap.polytechnique.fr/~jouve/xd3d/
+MASTER_SITES=	https://www.ljll.fr/jouve/xd3d/download.php?file=
 
 MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Simple scientific visualization tool
-WWW=		http://www.cmap.polytechnique.fr/~jouve/xd3d/
+WWW=		https://www.ljll.fr/jouve/xd3d/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 
 #--------------------------------------------------------------------------
 # You may define these options:
@@ -33,14 +33,14 @@ USES+=		magick:run
 RUN_DEPENDS+=	gifsicle:graphics/gifsicle
 .endif
 
-MASTER_SITES_BACKUP=	http://pompo.net/ports/
+MASTER_SITES_BACKUP=	https://www.pompo.net/ports/
 
 REINPLACE_ARGS=	-i ""
-FETCH_ARGS=
-FETCH_BEFORE_ARGS=	-R -o ${DISTDIR}/${DISTFILES}
+FETCH_ARGS=	-R
 
 USES=		fortran xorg
 USE_XORG=	x11 xpm
+CFLAGS=		-Wno-implicit-int -Wno-implicit-function-declaration
 FFLAGS+=	-O -std=legacy
 MEMORY_XD3D?=	64
 
@@ -54,13 +54,6 @@ DOCS=		BUGS CHANGELOG FAQ FORMATS INSTALL README Manuals/formats.txt	\
 		Manuals/xd3d_doc.pdf Manuals/xgraphic_doc.pdf
 
 .include <bsd.port.pre.mk>
-
-do-fetch:
-.if !exists(${DISTDIR}/${DISTNAME}${EXTRACT_SUFX})
-	${FETCH_CMD} ${FETCH_BEFORE_ARGS}			\
-		${MASTER_SITES}download.php?file=${DISTFILES}	\
-	|| ${FETCH_CMD} ${FETCH_BEFORE_ARGS} ${MASTER_SITES_BACKUP}${DISTFILES}
-.endif
 
 pre-configure:
 	${CP} ${WRKSRC}/RULES.freeBSD ${WRKSRC}/RULES

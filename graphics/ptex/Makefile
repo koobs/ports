@@ -1,6 +1,7 @@
 PORTNAME=	ptex
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.4.3
+DISTVERSION=	2.5.1
+PORTREVISION=	2
 CATEGORIES=	graphics
 
 MAINTAINER=	FreeBSD@Shaneware.biz
@@ -8,6 +9,8 @@ COMMENT=	Per face texture library
 WWW=		https://ptex.us
 
 LICENSE=	BSD3CLAUSE
+
+LIB_DEPENDS=	libdeflate.so:archivers/libdeflate
 
 USES=		cmake:insource compiler:c++11-lang cpe pkgconfig
 CPE_VENDOR=	disneyanimation

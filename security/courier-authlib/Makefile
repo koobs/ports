@@ -1,12 +1,8 @@
 PORTNAME=	courier-authlib
-PORTVERSION=	0.72.4
+PORTVERSION=	0.73.2
 CATEGORIES?=	security mail
 .if defined(PKGNAMESUFFIX)
 MASTER_SITES=	SF/courier/authlib/${PORTVERSION}
-.else
-MASTER_SITES=	# empty
-DISTFILES=	# empty
-EXTRACT_ONLY=	# empty
 .endif
 
 MAINTAINER=	madpilot@FreeBSD.org
@@ -18,8 +14,7 @@ CONFLICTS=	courier-0.45*
 .if !defined(PKGNAMESUFFIX)
 RUN_DEPENDS=	courierauthconfig:security/courier-authlib-base
 
-NO_BUILD=	yes
-NO_INSTALL=	yes
+USES=		metaport
 PATCHDIR=	/dev/null
 
 OPTIONS_DEFINE+=	GDBM
@@ -163,6 +158,19 @@ CONFIGURE_ARGS+=--without-authvchkpw
 .endif
 
 .endif	# !defined(PKGNAMESUFFIX)
+
+.if ${.CURDIR:H:T}/${.CURDIR:T} == databases/courier-authlib-mysql || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == databases/courier-authlib-pgsql || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == databases/courier-authlib-sqlite || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == databases/courier-authlib-userdb || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == databases/courier-authlib-usergdbm || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == mail/courier-authlib-vchkpw || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == net/courier-authlib-ldap || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == security/courier-authlib-base
+USES+=		cpe
+CPE_VENDOR=	courier-mta
+CPE_PRODUCT=	courtier-authlib
+.endif
 
 .include <bsd.port.pre.mk>
 

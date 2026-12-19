@@ -1,6 +1,6 @@
 PORTNAME=	prboom-plus
 PORTVERSION=	2.5.1.3
-PORTREVISION=	12
+PORTREVISION=	13
 CATEGORIES=	games
 MASTER_SITES=	SF
 
@@ -17,9 +17,11 @@ LIB_DEPENDS=	libsmpeg.so:multimedia/smpeg \
 		libfluidsynth.so:audio/fluidsynth \
 		libvorbisfile.so:audio/libvorbis
 
-USES=		gmake localbase sdl
+USES=		cpe gmake localbase sdl
 USE_GL=		gl
 USE_SDL=	image mixer net sdl
+
+CPE_VENDOR=	prboom-plus_project
 
 GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=${PREFIX}/share

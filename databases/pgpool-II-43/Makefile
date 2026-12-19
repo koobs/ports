@@ -1,19 +1,20 @@
 PORTNAME=	pgpool-II
-DISTVERSION=	4.3.15
+DISTVERSION=	4.3.22
 CATEGORIES=	databases
-MASTER_SITES=	http://www.pgpool.net/mediawiki/images/
+MASTER_SITES=	https://www.pgpool.net/source/
 PKGNAMESUFFIX=	-43
 
 MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Connection pool server for PostgreSQL (4.3.X branch)
 WWW=		https://pgpool.net/
 
-LICENSE=	MIT
+LICENSE=	HPND
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		gmake libtool pgsql:11+
+USES=		cpe gmake libtool pgsql:14+
 USE_LDCONFIG=	yes
 USE_RC_SUBR=	pgpool
+CPE_VENDOR=	pgpool
 
 GNU_CONFIGURE=	yes
 
@@ -35,12 +36,6 @@ MEMCACHED_CONFIGURE_ON=	--with-memcached=${LOCALBASE}/include
 PAM_CONFIGURE_ON=	--with-pam
 SSL_USES=		ssl
 SSL_CONFIGURE_WITH=	openssl
-
-.include <bsd.port.options.mk>
-
-.if ${OPSYS} == FreeBSD
-CFLAGS+=	-Wno-error=int-conversion
-.endif
 
 post-install:
 	@${MKDIR} ${STAGEDIR}/var/run/pgpool

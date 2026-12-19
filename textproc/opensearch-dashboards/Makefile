@@ -1,34 +1,39 @@
 PORTNAME=	opensearch-dashboards
-DISTVERSION?=	3.0.0
-DISTVERSIONSUFFIX=	-linux-x64
-PORTREVISION?=	0
+DISTVERSION=	3.10.0
+DISTVERSIONSUFFIX=	-linux-${OPENSEARCH_ARCH}
 CATEGORIES=	textproc www
 MASTER_SITES=	https://artifacts.opensearch.org/releases/bundle/${PORTNAME}/${DISTVERSION}/
 
 MAINTAINER=	opensearch@FreeBSD.org
-COMMENT?=	Visualization dashboards for OpenSearch
+COMMENT=	Visualization dashboards for OpenSearch
 WWW=		https://opensearch.org
 
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
-BUILD_DEPENDS=	npm-node20>0:www/npm-node20
+ONLY_FOR_ARCHS=	aarch64 amd64 powerpc64 powerpc64le
 
-USES=		nodejs:20,build,run python:build
+BUILD_DEPENDS=	npm-node22>0:www/npm-node22
+
+USES=		nodejs:22,build,run python:build
 USE_RC_SUBR=	${PORTNAME}
 
-CONFLICTS?=	opensearch-dashboards210 opensearch-dashboards213 opensearch-dashboards216
+CONFLICTS_INSTALL=	opensearch-dashboards219
 
 NO_ARCH=	yes
 NO_BUILD=	yes
 SUB_FILES=	pkg-deinstall
-SUB_LIST=	PORTNAME="${PORTNAME}" \
-		PKGNAMESUFFIX="${PKGNAMESUFFIX}" \
+SUB_LIST=	PKGNAMESUFFIX="${PKGNAMESUFFIX}" \
+		PORTNAME="${PORTNAME}" \
 		WWWDIR=${WWWDIR}
 
 WRKSRC=		${WRKDIR}/${PORTNAME}-${DISTVERSION}
 
 _DEVDIR=	${WRKDIR}/.devdir
+
+.include <bsd.port.pre.mk>
+
+OPENSEARCH_ARCH=	${ARCH:S|aarch64|arm64|:S|amd64|x64|:S|powerpc64le|x64|:S|powerpc64|x64|}
 
 post-patch:
 	${RM} ${WRKSRC}/bin/*.orig ${WRKSRC}/bin/*.bak
@@ -73,4 +78,4 @@ post-install:
 	${ECHO} "@dir ${WWWDIR}/plugins/securityAnalyticsDashboards/test/mocks/Rules/components/RulesTable" >> ${TMPPLIST}
 	${ECHO} "@dir ${WWWDIR}/plugins/securityDashboards/server/multitenancy/test" >> ${TMPPLIST}
 
-.include <bsd.port.mk>
+.include <bsd.port.post.mk>

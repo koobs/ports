@@ -1,6 +1,7 @@
 PORTNAME=	buildah
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.40.1
+DISTVERSION=	1.43.5
+PORTREVISION=	4
 CATEGORIES=	sysutils
 
 MAINTAINER=	dfr@FreeBSD.org
@@ -16,13 +17,15 @@ BUILD_DEPENDS=	as:devel/binutils \
 		gsed:textproc/gsed
 LIB_DEPENDS=	libgpgme.so:security/gpgme
 RUN_DEPENDS=	containernetworking-plugins>=0:net/containernetworking-plugins \
-		containers-common>=0:sysutils/containers-common \
+		container-libs-common>=0:sysutils/containers-common \
 		ocijail:sysutils/ocijail
 
-USES=		gmake go:no_targets,1.23 pkgconfig
+USES=		cpe gmake go:no_targets pkgconfig
+
+CPE_VENDOR=	buildah_project
 
 USE_GITHUB=	yes
-GH_ACCOUNT=	containers
+GH_ACCOUNT=	podman-container-tools
 GH_PROJECT=	buildah
 INSTALL_TARGET=	install install.completions
 

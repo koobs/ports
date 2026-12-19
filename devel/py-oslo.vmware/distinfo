@@ -1,3 +1,3 @@
-TIMESTAMP = 1725559787
-SHA256 (oslo.vmware-4.5.0.tar.gz) = cf6cb4b6e3446ab80e46be02ee05a35e6a003eed445ac1d9667837f741c5514f
-SIZE (oslo.vmware-4.5.0.tar.gz) = 596959
+TIMESTAMP = 1795453746
+SHA256 (oslo_vmware-4.11.0.tar.gz) = b713463f04237cafa0f8936cbdd204223e67923e059d9b1143e2b49c2c78c561
+SIZE (oslo_vmware-4.11.0.tar.gz) = 595998

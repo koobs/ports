@@ -1,5 +1,5 @@
 PORTNAME=	openssl
-PORTVERSION=	3.3.0
+PORTVERSION=	4.1.0
 CATEGORIES=	security rubygems
 MASTER_SITES=	RG
 

@@ -1,10 +1,10 @@
 PORTNAME=	gradle
-PORTVERSION=	8.13
+DISTVERSION=	9.9.3
 CATEGORIES=	devel java
 MASTER_SITES=	https://services.gradle.org/distributions/
 EXTRACT_SUFX=	-bin.zip
 
-MAINTAINER=	tiago.gasiba@gmail.com
+MAINTAINER=	tiga@FreeBSD.org
 COMMENT=	Project automation tool
 WWW=		https://www.gradle.org/
 
@@ -14,13 +14,13 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		cpe java zip
 
-CONFLICTS_INSTALL=	gradle6 gradle62
+CONFLICTS_INSTALL=	gradle6
 
 NO_ARCH=	yes
 NO_BUILD=	yes
 SUB_FILES=	gradle
 SUB_LIST=	JAVA=${JAVA} \
-		PORTVERSION=${PORTVERSION}
+		PORTVERSION=${DISTVERSION}
 PLIST_FILES=	bin/gradle
 PORTDATA=	*
 

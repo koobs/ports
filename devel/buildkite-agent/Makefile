@@ -1,7 +1,7 @@
 PORTNAME=	buildkite-agent
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.97.0
-PORTREVISION=	3
+DISTVERSION=	3.138.3
+PORTREVISION=	1
 CATEGORIES=	devel sysutils
 
 MAINTAINER=	dch@FreeBSD.org
@@ -14,12 +14,11 @@ LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 RUN_DEPENDS=	bash:shells/bash
 
-USES=		go:1.24,modules
+USES=		go:modules
+USE_RC_SUBR=	buildkite
 
 GO_MODULE=	github.com/buildkite/agent/v3
 GO_ENV+=	GOTOOLCHAIN=local+path
-
-USE_RC_SUBR=	buildkite
 
 ETCDIR=		${PREFIX}/etc/buildkite
 

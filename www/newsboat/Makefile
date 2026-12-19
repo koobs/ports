@@ -1,9 +1,9 @@
 PORTNAME=	newsboat
-DISTVERSION=	2.39
-PORTREVISION=	3
+DISTVERSION=	2.45.1
+PORTREVISION=	1
 CATEGORIES=	www
 MASTER_SITES=	https://newsboat.org/releases/${DISTVERSION}/
-DISTFILES=	${DISTNAME}${EXTRACT_SUFX}
+DISTFILES+=	${DISTNAME}${EXTRACT_SUFX}
 
 MAINTAINER=	mt-bugs@markoturk.info
 COMMENT=	RSS feed reader for the text console
@@ -22,8 +22,9 @@ USES=		cargo compiler:c++11-lang gettext gmake gnome iconv:translit \
 USE_GNOME=	libxml2
 
 SHEBANG_FILES=	contrib/bookmark-evernote.sh contrib/exportOPMLWithTags.py \
-		contrib/feedgrabber.rb contrib/getpocket.com/send-to-pocket.sh \
-		contrib/heise.rb contrib/image-pager/bootstrap_image_pager.sh \
+		contrib/feedgrabber.rb contrib/fltr-substack/make-fltr-substack.sh \
+		contrib/getpocket.com/send-to-pocket.sh contrib/heise.rb \
+		contrib/image-pager/bootstrap_image_pager.sh \
 		contrib/image-preview/nbparser contrib/move_url.py \
 		contrib/newsboat_reorganize.py contrib/slashdot.rb \
 		doc/examples/example-exec-script.py
@@ -34,9 +35,11 @@ CARGO_TARGET_DIR=	${WRKSRC}/target
 
 MAKE_ENV=	${CARGO_ENV}
 
-OPTIONS_DEFINE=	DOCS
+CXXFLAGS+=	-DNCURSES_WIDECHAR
 
-TESTING_UNSAFE=	https://github.com/newsboat/newsboat/issues/2783
+TESTING_UNSAFE=	tests fail if run as root
+
+OPTIONS_DEFINE=	DOCS
 
 .include <bsd.port.options.mk>
 

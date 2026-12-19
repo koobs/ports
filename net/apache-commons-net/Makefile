@@ -1,5 +1,5 @@
 PORTNAME=	commons-net
-PORTVERSION=	3.11.1
+PORTVERSION=	3.13.0
 CATEGORIES=	net java
 MASTER_SITES=	APACHE_COMMONS_BINARIES
 PKGNAMEPREFIX=	apache-
@@ -12,7 +12,9 @@ WWW=		https://commons.apache.org/proper/commons-net/
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
-USES=		java
+USES=		cpe java
+CPE_VENDOR=	apache
+CPE_PRODUCT=	${PORTNAME:tl:S/-/_/g}
 
 NO_BUILD=	yes
 NO_ARCH=	yes

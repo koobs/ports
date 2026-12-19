@@ -1,7 +1,7 @@
---- services/device/hid/BUILD.gn.orig	2025-02-19 07:43:18 UTC
+--- services/device/hid/BUILD.gn.orig	2026-11-19 12:25:27 UTC
 +++ services/device/hid/BUILD.gn
-@@ -34,7 +34,26 @@ source_set("hid") {
-     "//services/device/public/mojom",
+@@ -45,7 +45,26 @@ source_set("hid") {
+     "//third_party/protobuf:protobuf_lite",
    ]
  
 -  if ((is_linux || is_chromeos) && use_udev) {

@@ -1,5 +1,6 @@
 PORTNAME=	libtexluajit
 DISTVERSION=	2.1.81742
+PORTREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	TEX_CTAN/systems/texlive/${TEXLIVE_YEAR}
 PKGNAMEPREFIX=	tex-
@@ -12,8 +13,6 @@ COMMENT=	LuaJIT library for TeXLive
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LuaJIT-src/COPYRIGHT
 
-BROKEN_mips=	Does not configure: error: Sorry, cannot preprocess lj_arch.h
-BROKEN_mips64=	Does not configure: error: Sorry, cannot preprocess lj_arch.h
 BROKEN_powerpc64=	Does not build: uninitialized constant Config (NameError)
 BROKEN_riscv64=	Does not configure: error: Sorry, cannot preprocess lj_arch.h
 

@@ -8,7 +8,7 @@ PATCH_SITES=	https://github.com/${GH_ACCOUNT}/${GH_PROJECT}/commit/
 PATCHFILES+=	60f45972a543.patch:-p1 # avoid patch conflict
 PATCHFILES+=	7da875d34854.patch:-p1 # wayland, see #663
 
-MAINTAINER=	lcook@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Adjusts the color temperature of your screen
 WWW=		http://jonls.dk/redshift/
 
@@ -59,7 +59,7 @@ WAYLAND_CONFIGURE_ENABLE=	wayland
 GUI_USES=		python
 GUI_USE=		gnome=pygobject3:run
 GUI_CONFIGURE_ENABLE=	gui
-GUI_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}xdg>0:devel/py-xdg@${PY_FLAVOR}
+GUI_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pyxdg>0:devel/py-pyxdg@${PY_FLAVOR}
 
 GEO_CONFIGURE_ON=	--enable-geoclue2
 GEO_CONFIGURE_OFF=	--disable-geoclue2

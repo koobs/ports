@@ -1,6 +1,7 @@
 PORTNAME=	reproxy
-PORTVERSION=	1.2.3
+PORTVERSION=	1.7.5
 DISTVERSIONPREFIX=	v
+PORTREVISION=	1
 CATEGORIES=	www
 
 MAINTAINER=	danfe@FreeBSD.org
@@ -10,16 +11,13 @@ WWW=		https://reproxy.io/
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		go:1.23,modules
+USES=		go:modules
 USE_GITHUB=	yes
 GH_ACCOUNT=	umputun
+GO_LDFLAGS=	-X main.revision=${DISTVERSIONPREFIX}${PORTVERSION}
 
 BUILD_WRKSRC=	${WRKSRC}/app
 PLIST_FILES=	bin/reproxy
-
-post-patch:
-	@${REINPLACE_CMD} -e '/var revision/s,unknown,${PORTVERSION},' \
-		${BUILD_WRKSRC}/main.go
 
 do-build:
 	cd ${BUILD_WRKSRC} && ${SETENV} ${MAKE_ENV} ${GO_ENV} \

@@ -1,6 +1,6 @@
---- ui/gl/gl_implementation.cc.orig	2025-05-06 12:23:00 UTC
+--- ui/gl/gl_implementation.cc.orig	2026-08-13 07:41:05 UTC
 +++ ui/gl/gl_implementation.cc
-@@ -286,7 +286,7 @@ GetRequestedGLImplementationFromCommandLine(
+@@ -331,7 +331,7 @@ GetRequestedGLImplementationFromCommandLine(
      const base::CommandLine* command_line) {
    bool overrideUseSoftwareGL =
        command_line->HasSwitch(switches::kOverrideUseSoftwareGLForTests);

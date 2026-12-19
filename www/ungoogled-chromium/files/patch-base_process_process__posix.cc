@@ -1,12 +1,16 @@
---- base/process/process_posix.cc.orig	2025-02-20 09:59:21 UTC
+--- base/process/process_posix.cc.orig	2026-11-19 12:25:27 UTC
 +++ base/process/process_posix.cc
-@@ -23,10 +23,15 @@
- #include "base/trace_event/base_tracing.h"
+@@ -25,7 +25,7 @@
+ #include "base/trace_event/trace_event.h"
  #include "build/build_config.h"
  
 -#if BUILDFLAG(IS_MAC)
 +#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_BSD)
  #include <sys/event.h>
+ #endif
+ 
+@@ -35,6 +35,11 @@
+ #include <unistd.h>
  #endif
  
 +#if BUILDFLAG(IS_BSD)
@@ -17,7 +21,7 @@
  #if BUILDFLAG(CLANG_PROFILING)
  #include "base/test/clang_profiling.h"
  #endif
-@@ -100,7 +105,7 @@ bool WaitpidWithTimeout(base::ProcessHandle handle,
+@@ -145,7 +150,7 @@ bool WaitpidWithTimeout(base::ProcessHandle handle,
  }
  #endif
  
@@ -26,7 +30,7 @@
  // Using kqueue on Mac so that we can wait on non-child processes.
  // We can't use kqueues on child processes because we need to reap
  // our own children using wait.
-@@ -379,7 +384,7 @@ bool Process::WaitForExitWithTimeoutImpl(base::Process
+@@ -410,7 +415,7 @@ bool Process::WaitForExitWithTimeoutImpl(base::Process
    const bool exited = (parent_pid < 0);
  
    if (!exited && parent_pid != our_pid) {
@@ -35,7 +39,7 @@
      // On Mac we can wait on non child processes.
      return WaitForSingleNonChildProcess(handle, timeout);
  #else
-@@ -416,7 +421,56 @@ void Process::Exited(int exit_code) const {
+@@ -441,7 +446,56 @@ bool Process::WaitForExitWithTimeoutImpl(base::Process
  
  int Process::GetOSPriority() const {
    DCHECK(IsValid());

@@ -12420,7 +12420,7 @@
     <description>
       <body xmlns="http://www.w3.org/1999/xhtml">
 	<p>Russell Jenkins reports:</p>
-	<blockquote cite="INSERT URL HERE">
+	<blockquote cite="http://lists.preshweb.co.uk/pipermail/dancer-users/2015-June/004621.html">
 	  <p>It was possible to abuse session cookie values so that
 	    file-based session stores such as Dancer::Session::YAML or
 	    Dancer2::Session::YAML would attempt to read/write from
@@ -17642,7 +17642,7 @@
     </affects>
     <description>
       <body xmlns="http://www.w3.org/1999/xhtml">
-	<p>SO-AND-SO reports:</p>
+	<p>MIT krb5 Security Advisory 2015-001 reports:</p>
 	<blockquote cite="http://web.mit.edu/kerberos/advisories/MITKRB5-SA-2015-001.txt">
 	  <p>CVE-2014-5352: In the MIT krb5 libgssapi_krb5 library, after
 	     gss_process_context_token() is used to process a valid context

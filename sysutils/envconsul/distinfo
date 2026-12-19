@@ -1,5 +1,5 @@
-TIMESTAMP = 1737403923
-SHA256 (go/sysutils_envconsul/envconsul-v0.13.3/v0.13.3.mod) = 89a4742ed7c245232b45779fd0aec78d7c7870bfb23baf58462bee0637900ec2
-SIZE (go/sysutils_envconsul/envconsul-v0.13.3/v0.13.3.mod) = 2705
-SHA256 (go/sysutils_envconsul/envconsul-v0.13.3/v0.13.3.zip) = 43026fe19bea45abaa641879f41bace05fcd40d48bd2b5deb0cdad34c6cb4e2b
-SIZE (go/sysutils_envconsul/envconsul-v0.13.3/v0.13.3.zip) = 84666
+TIMESTAMP = 1793368143
+SHA256 (go/sysutils_envconsul/envconsul-v0.14.1/v0.14.1.mod) = 78514ce7261c82faa8be098c904a2c7bf9bef09046197390a334babe51bcdc55
+SIZE (go/sysutils_envconsul/envconsul-v0.14.1/v0.14.1.mod) = 2777
+SHA256 (go/sysutils_envconsul/envconsul-v0.14.1/v0.14.1.zip) = 50787a55717f0050fdd4c691485627bfbad0774f8f5dc895d9c1fabfcce048f8
+SIZE (go/sysutils_envconsul/envconsul-v0.14.1/v0.14.1.zip) = 83487

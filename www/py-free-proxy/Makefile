@@ -1,9 +1,9 @@
 PORTNAME=	free-proxy
-PORTVERSION=	1.1.3
+DISTVERSION=	1.3.1
 CATEGORIES=	www python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
-DISTNAME=	free_proxy-${PORTVERSION}
+DISTNAME=	free_proxy-${DISTVERSION}
 
 MAINTAINER=	matthew@wener.org
 COMMENT=	Proxy scraper for further use
@@ -24,7 +24,11 @@ NO_ARCH=	yes
 
 PORTDOCS=	PKG-INFO README.md
 
-OPTIONS_DEFINE=	DOCS
+OPTIONS_DEFINE=	ASYNC DOCS
+
+ASYNC_DESC=	Support Asynchronous Proxy Checks
+
+ASYNC_RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}aiohttp>=0:www/py-aiohttp@${PY_FLAVOR}
 
 post-install-DOCS-on:
 	@${MKDIR} ${STAGEDIR}${DOCSDIR}/

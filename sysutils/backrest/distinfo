@@ -1,0 +1,7 @@
+TIMESTAMP = 1797181282
+SHA256 (go/sysutils_backrest/backrest-v1.15.1/backrest-v1.15.1.frontend.tar.gz) = 5e67ac078bfd4eaf4dcc45e38c863e38e21d69c61a0883c63dcaa367375023d3
+SIZE (go/sysutils_backrest/backrest-v1.15.1/backrest-v1.15.1.frontend.tar.gz) = 917942
+SHA256 (go/sysutils_backrest/backrest-v1.15.1/v1.15.1.mod) = ed5f119ec2a6321ad7169771720be1548ffa08fa5fc1d816f76fa247736df1d2
+SIZE (go/sysutils_backrest/backrest-v1.15.1/v1.15.1.mod) = 3756
+SHA256 (go/sysutils_backrest/backrest-v1.15.1/v1.15.1.zip) = 72ed83c60829d6448de996ac5c00be57b654d333f3406d33622c345c5c5b581e
+SIZE (go/sysutils_backrest/backrest-v1.15.1/v1.15.1.zip) = 2010399

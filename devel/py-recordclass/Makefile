@@ -10,8 +10,9 @@ COMMENT=	Mutable variants of tuple and collections.namedtuple
 WWW=		https://github.com/intellimath/recordclass
 
 LICENSE=	MIT
+LICENSE_FILES=	${WRKSRC}/LICENSE.txt
 
-USES=		python:3.9+
+USES=		python
 USE_PYTHON=	distutils
 
 .if ! defined(WITH_DEBUG)

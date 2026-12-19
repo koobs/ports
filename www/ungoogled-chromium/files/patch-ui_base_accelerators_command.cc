@@ -1,4 +1,4 @@
---- ui/base/accelerators/command.cc.orig	2025-04-15 08:30:07 UTC
+--- ui/base/accelerators/command.cc.orig	2026-08-13 07:41:05 UTC
 +++ ui/base/accelerators/command.cc
 @@ -81,7 +81,7 @@ std::string Command::CommandPlatform() {
    return ui::kKeybindingPlatformMac;

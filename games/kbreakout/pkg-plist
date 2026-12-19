@@ -1,5 +1,6 @@
 bin/kbreakout
 share/applications/org.kde.kbreakout.desktop
+share/config.kcfg/kbreakout.kcfg
 share/icons/hicolor/128x128/apps/kbreakout.png
 share/icons/hicolor/16x16/apps/kbreakout.png
 share/icons/hicolor/22x22/apps/kbreakout.png
@@ -38,7 +39,6 @@ share/icons/hicolor/scalable/apps/kbreakout.svg
 %%DATADIR%%/themes/web20_preview.png
 share/locale/ar/LC_MESSAGES/kbreakout.mo
 share/locale/ast/LC_MESSAGES/kbreakout.mo
-share/locale/bg/LC_MESSAGES/kbreakout.mo
 share/locale/bs/LC_MESSAGES/kbreakout.mo
 share/locale/ca/LC_MESSAGES/kbreakout.mo
 share/locale/ca@valencia/LC_MESSAGES/kbreakout.mo

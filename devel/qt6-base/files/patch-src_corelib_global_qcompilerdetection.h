@@ -5,9 +5,9 @@ error: use of the 'nodiscard' attribute is a C++20 extension
 
 https://github.com/llvm/llvm-project/issues/32865
 
---- src/corelib/global/qcompilerdetection.h.orig	2025-05-28 10:22:57 UTC
+--- src/corelib/global/qcompilerdetection.h.orig	2026-05-11 20:54:55 UTC
 +++ src/corelib/global/qcompilerdetection.h
-@@ -966,7 +966,7 @@
+@@ -975,7 +975,7 @@
  #  define Q_REQUIRED_RESULT [[nodiscard]]
  #endif
  

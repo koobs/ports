@@ -1,5 +1,5 @@
-TIMESTAMP = 1730092973
-SHA256 (go/misc_gollama/gollama-v1.27.15/v1.27.15.mod) = 13984e94f6d53291714025cb644a60b6326f16d6168e2f74182e1becd7484f55
-SIZE (go/misc_gollama/gollama-v1.27.15/v1.27.15.mod) = 2669
-SHA256 (go/misc_gollama/gollama-v1.27.15/v1.27.15.zip) = 966725fbaf6e7b5938b0b06058f042fcd45fe436acd9c9eac95271907218dbd9
-SIZE (go/misc_gollama/gollama-v1.27.15/v1.27.15.zip) = 1489332
+TIMESTAMP = 1797340001
+SHA256 (go/misc_gollama/gollama-v2.0.8/v2.0.8.mod) = 7ae1c7d0671964572915c1ec5267204d0ddae918a55f0113eeea979fc07addfe
+SIZE (go/misc_gollama/gollama-v2.0.8/v2.0.8.mod) = 3290
+SHA256 (go/misc_gollama/gollama-v2.0.8/v2.0.8.zip) = ececd2e630c571c0326c2205db21a550fd85621abd6e86592295abddf2c44bc1
+SIZE (go/misc_gollama/gollama-v2.0.8/v2.0.8.zip) = 1528435

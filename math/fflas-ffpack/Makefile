@@ -1,6 +1,6 @@
 PORTNAME=	fflas-ffpack
 PORTVERSION=	2.5.0
-PORTREVISION=	3
+PORTREVISION=	4
 DISTVERSIONPREFIX=	v
 CATEGORIES=	math
 
@@ -8,7 +8,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Library for dense linear algebra over word-size finite fields
 WWW=		https://linbox-team.github.io/fflas-ffpack/
 
-LICENSE=	LGPL21
+LICENSE=	LGPL-2.1-only
 
 BUILD_DEPENDS=	bash:shells/bash
 LIB_DEPENDS=	libgmp.so:math/gmp	\

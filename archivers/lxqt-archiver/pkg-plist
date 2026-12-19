@@ -26,6 +26,7 @@ share/icons/hicolor/scalable/apps/lxqt-archiver.svg
 %%DATADIR%%/translations/lxqt-archiver_ja.qm
 %%DATADIR%%/translations/lxqt-archiver_ka.qm
 %%DATADIR%%/translations/lxqt-archiver_kab.qm
+%%DATADIR%%/translations/lxqt-archiver_kk.qm
 %%DATADIR%%/translations/lxqt-archiver_ko.qm
 %%DATADIR%%/translations/lxqt-archiver_lg.qm
 %%DATADIR%%/translations/lxqt-archiver_lt.qm
@@ -42,6 +43,7 @@ share/icons/hicolor/scalable/apps/lxqt-archiver.svg
 %%DATADIR%%/translations/lxqt-archiver_sl.qm
 %%DATADIR%%/translations/lxqt-archiver_sv.qm
 %%DATADIR%%/translations/lxqt-archiver_tr.qm
+%%DATADIR%%/translations/lxqt-archiver_ug.qm
 %%DATADIR%%/translations/lxqt-archiver_uk.qm
 %%DATADIR%%/translations/lxqt-archiver_vi.qm
 %%DATADIR%%/translations/lxqt-archiver_zh_CN.qm

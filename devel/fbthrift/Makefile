@@ -1,6 +1,6 @@
 PORTNAME=	fbthrift
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2025.07.07.00
+DISTVERSION=	2026.12.14.00
 CATEGORIES=	devel
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -10,11 +10,8 @@ WWW=		https://github.com/facebook/fbthrift
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BROKEN_aarch64=	compilation fails, see https://github.com/facebook/fbthrift/issues/623
-BROKEN_armv7=	compilation fails, see https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=283484
-
 BUILD_DEPENDS=	range-v3>0:devel/range-v3
-LIB_DEPENDS=	libboost_system.so:devel/boost-libs \
+LIB_DEPENDS=	libboost_thread.so:devel/boost-libs \
 		libbzip2.so:misc/vxl \
 		libdouble-conversion.so:devel/double-conversion \
 		libevent.so:devel/libevent \
@@ -25,7 +22,7 @@ LIB_DEPENDS=	libboost_system.so:devel/boost-libs \
 		libglog.so:devel/glog \
 		libicui18n.so:devel/icu \
 		liblz4.so:archivers/liblz4 \
-		libmvfst_state_machine.so:net/mvfst \
+		libmvfst.so:net/mvfst \
 		libsnappy.so:archivers/snappy \
 		libsodium.so:security/libsodium \
 		libunwind.so:devel/libunwind \
@@ -33,14 +30,16 @@ LIB_DEPENDS=	libboost_system.so:devel/boost-libs \
 		libxxhash.so:devel/xxhash \
 		libzstd.so:archivers/zstd
 
-USES=		bison cmake:testing compiler:c++17-lang ssl
+USES=		bison cmake:testing compiler:c++17-lang cpe ssl
+CPE_PRODUCT=	thrift
+CPE_VENDOR=	facebook
 USE_LDCONFIG=	yes
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	facebook
 
 CMAKE_ON=	BUILD_SHARED_LIBS
-CMAKE_TESTING_ON=	enable_tests
+CMAKE_TESTING_ON=	THRIFT_TESTS
 
 CXXFLAGS+=	-fPIC # https://github.com/facebook/fbthrift/issues/399
 CXXFLAGS+=	-DGLOG_USE_GLOG_EXPORT
@@ -48,7 +47,6 @@ CXXFLAGS+=	-DGLOG_USE_GLOG_EXPORT
 post-install: # https://github.com/facebook/fbthrift/issues/393
 	@${FIND} ${STAGEDIR}${PREFIX}/include -type d -empty -delete
 
-do-test: # no 'test' target, contrary to what the documentation says, see https://github.com/facebook/fbthrift/issues/533
-	@cd ${TEST_WRKSRC} && ${MAKE_CMD} test
+# tests as of 2026.10.26.00: 100% tests passed, 0 tests failed out of 328
 
 .include <bsd.port.mk>

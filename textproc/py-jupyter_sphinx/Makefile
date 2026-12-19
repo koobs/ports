@@ -1,5 +1,6 @@
 PORTNAME=	jupyter-sphinx
 PORTVERSION=	0.5.3
+PORTREVISION=	1
 CATEGORIES=	textproc python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -9,7 +10,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Sphinx extension for rendering of Jupyter interactive widgets
 WWW=		https://jupyter-sphinx.readthedocs.io/
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}sphinx>=0:textproc/py-sphinx@${PY_FLAVOR} \

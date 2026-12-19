@@ -1,6 +1,6 @@
---- ui/color/color_id.h.orig	2025-05-31 17:16:41 UTC
+--- ui/color/color_id.h.orig	2026-11-17 11:49:09 UTC
 +++ ui/color/color_id.h
-@@ -627,7 +627,7 @@
+@@ -667,7 +667,7 @@
    E_CPONLY(kColorCrosSysPositive) \
    E_CPONLY(kColorCrosSysComplementVariant) \
    E_CPONLY(kColorCrosSysInputFieldOnBase)

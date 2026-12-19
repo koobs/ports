@@ -1,5 +1,5 @@
 #!/bin/sh
-# ports/Mk/Scripts/check-stagedir.sh - called from ports/Mk/bsd.stage.mk
+# ports/Mk/Scripts/check-stagedir.sh - called from ports/Mk/bsd.port.mk
 #
 # MAINTAINER: portmgr@FreeBSD.org
 #
@@ -95,17 +95,21 @@ setup_plist_seds() {
 	unset PLIST_SUB_SED
 	# Used for generate_plist
 	sed_files_gen="${sed_portdocsexamples} /^share\/licenses/d; \
+	    /^share\/sbom\//d; \
 	    \#${LOCALBASE}/lib/debug#d;"
 	sed_dirs_gen="s,^,@dir ,; \
 	    ${sed_portdocsexamples} \
 	    /^@dir share\/licenses/d; \
+	    /^@dir share\/sbom/d; \
 	    \#@dir ${LOCALBASE}/lib/debug#d;"
 
 	# These prevent ignoring DOCS/EXAMPLES dirs with sed_portdocsexamples
 	sed_files="/^share\/licenses/d; \
+	    /^share\/sbom\//d; \
 	    \#${LOCALBASE}/lib/debug#d;"
 	sed_dirs="s,^,@dir ,; \
 	    /^@dir share\/licenses/d; \
+	    /^@dir share\/sbom/d; \
 	    \#@dir ${LOCALBASE}/lib/debug#d;"
 
 }

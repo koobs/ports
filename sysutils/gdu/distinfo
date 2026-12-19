@@ -1,5 +1,5 @@
-TIMESTAMP = 1743289587
-SHA256 (go/sysutils_gdu/gdu-v5.30.1/v5.30.1.mod) = 30088a874ba95a1ebffc9b5be7f5719408be2af6df6d7acd819aea9448632f66
-SIZE (go/sysutils_gdu/gdu-v5.30.1/v5.30.1.mod) = 1892
-SHA256 (go/sysutils_gdu/gdu-v5.30.1/v5.30.1.zip) = 7617726fdbbad2cc57e98445b2d3f28d7ca58206efad106d2f00d9126299bcf1
-SIZE (go/sysutils_gdu/gdu-v5.30.1/v5.30.1.zip) = 332486
+TIMESTAMP = 1794504643
+SHA256 (go/sysutils_gdu/gdu-v5.39.0/v5.39.0.mod) = 0b6d6ab133b7f6ed2f407db08064f42e8d6f0aa44dcdde174219308f321fc605
+SIZE (go/sysutils_gdu/gdu-v5.39.0/v5.39.0.mod) = 2217
+SHA256 (go/sysutils_gdu/gdu-v5.39.0/v5.39.0.zip) = 7d8003664f567472e408fa87b10b3d1bd0572992a08ed408aada6ae47058b07d
+SIZE (go/sysutils_gdu/gdu-v5.39.0/v5.39.0.zip) = 784826

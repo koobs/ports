@@ -1,5 +1,5 @@
-TIMESTAMP = 1744162984
-SHA256 (godotengine-godot-4.4.1-stable_GH0.tar.gz) = a486c523494e155b6912a607b5813577f8f39285f8ad43ac76cb9141edad9888
-SIZE (godotengine-godot-4.4.1-stable_GH0.tar.gz) = 55229702
-SHA256 (godotengine-godot-demo-projects-fdb2f50a2088_GH0.tar.gz) = 96faa3844742c9dc6ebc5354df5817c738855b9234931d7057d08ac3c20281f7
-SIZE (godotengine-godot-demo-projects-fdb2f50a2088_GH0.tar.gz) = 215650115
+TIMESTAMP = 1790051277
+SHA256 (godotengine-godot-4.7.2-stable_GH0.tar.gz) = e954996374cbd1cb5d72e0e3781cc537408e6ce73b010b12c6c2f308a820690a
+SIZE (godotengine-godot-4.7.2-stable_GH0.tar.gz) = 71888229
+SHA256 (godotengine-godot-demo-projects-939ca55eaad4_GH0.tar.gz) = 08f9d966b7ac6fb8316c48d166af4e0fb4f7ff5314eba95e0d985d4f72bf4df9
+SIZE (godotengine-godot-demo-projects-939ca55eaad4_GH0.tar.gz) = 249778641

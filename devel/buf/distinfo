@@ -1,5 +1,5 @@
-TIMESTAMP = 1716350516
-SHA256 (go/devel_buf/buf-v1.32.1/v1.32.1.mod) = 7ffff26e114671de7a91308f5830ddaeeef8a4d68d7163fb48d1fd626e7f3a4b
-SIZE (go/devel_buf/buf-v1.32.1/v1.32.1.mod) = 4181
-SHA256 (go/devel_buf/buf-v1.32.1/v1.32.1.zip) = d264460ba7751ee9b6152563ea59ce33a5069dbed9a18287b1e417ab6945b877
-SIZE (go/devel_buf/buf-v1.32.1/v1.32.1.zip) = 2851179
+TIMESTAMP = 1796603713
+SHA256 (go/devel_buf/buf-v1.76.0/v1.76.0.mod) = 447a4a634feb15021cdf837e75ddc0540cda678539f82da9db632f4b1894218d
+SIZE (go/devel_buf/buf-v1.76.0/v1.76.0.mod) = 4351
+SHA256 (go/devel_buf/buf-v1.76.0/v1.76.0.zip) = 734e81283f0706c8ffe7e17acfe6bb70c59c17de468fa366f7e58c0b2591a9c7
+SIZE (go/devel_buf/buf-v1.76.0/v1.76.0.zip) = 3788306

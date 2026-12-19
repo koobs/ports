@@ -1,6 +1,6 @@
---- content/browser/webui/web_ui_main_frame_observer.cc.orig	2025-05-07 06:48:23 UTC
+--- content/browser/webui/web_ui_main_frame_observer.cc.orig	2026-11-17 21:17:00 UTC
 +++ content/browser/webui/web_ui_main_frame_observer.cc
-@@ -47,7 +47,7 @@ std::string RedactURL(const GURL& url) {
+@@ -39,7 +39,7 @@ namespace {
  bool IsWebUIJavaScriptErrorReportingSupported() {
  #if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_FUCHSIA)
    return false;

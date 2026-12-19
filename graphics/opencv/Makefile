@@ -1,11 +1,13 @@
 PORTNAME=	opencv
-DISTVERSION=	4.11.0
-PORTREVISION=	2
+DISTVERSION=	4.14.0
 CATEGORIES=	graphics
+
+PATCH_SITES=	https://github.com/opencv/opencv/commit/
+PATCHFILES=	f347805418235374f54064f36fc8c248bd599e86.patch:-p1
 
 MAINTAINER=	desktop@FreeBSD.org
 COMMENT=	Open Source Computer Vision library
-WWW=		https://www.opencv.org/
+WWW=		https://opencv.org/
 
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
@@ -22,21 +24,21 @@ USE_LDCONFIG=	yes
 
 CMAKE_ARGS=	-DOPENCV_EXTRA_MODULES_PATH="${WRKSRC}/contrib/modules"
 CMAKE_ON=	OPENCV_GENERATE_PKGCONFIG OPENCV_SKIP_CMAKE_CXX_STANDARD
-CMAKE_OFF=	BUILD_opencv_python2 BUILD_TESTS OPENCV_GENERATE_SETUPVARS
+CMAKE_OFF=	BUILD_opencv_python2 BUILD_TESTS OPENCV_GENERATE_SETUPVARS WITH_KLEIDICV
 
 DATADIR=	${PREFIX}/share/${PORTNAME}4
 
-PLIST_SUB=	SHLIB_VER=${DISTVERSION}
+PLIST_SUB=	SHLIB_VER=${DISTVERSION} SHORTVERSION=${DISTVERSION:R:S/.//g}
 
-OPTIONS_DEFINE=		EIGEN GDAL GDCM HARDENING JAVA LTO OPENCL PATENTED \
+OPTIONS_DEFINE=		EIGEN GDAL GDCM HARDENING JAVA LTO ONNX OPENCL PATENTED \
 			PROTOBUF PYTHON TBB TESSERACT
 OPTIONS_DEFAULT=	DC1394 EIGEN GDAL GDCM GPHOTO2 GSTREAMER JPEG OPENBLAS \
 			OPENCL OPENEXR OPENJPEG PNG PROTOBUF PYTHON TIFF V4L \
 			VULKAN WEBP
 
 OPTIONS_GROUP=		GUI IMAGE VIDEO
-OPTIONS_GROUP_GUI=	GTK3 VTK
-OPTIONS_GROUP_IMAGE=	GPHOTO2 JPEG OGRE3D OPENEXR PNG TIFF
+OPTIONS_GROUP_GUI=	GTK3 QT6 VTK
+OPTIONS_GROUP_IMAGE=	AVIF GPHOTO2 JPEG OGRE3D OPENEXR PNG TIFF
 OPTIONS_GROUP_VIDEO=	DC1394 FFMPEG GSTREAMER OBSENSOR V4L VULKAN WEBP XINE
 
 OPTIONS_RADIO=		JPEG2K
@@ -76,6 +78,11 @@ JAVA_USES=		java
 LTO_DESC=	Enables Link Time Optimizations
 LTO_CMAKE_BOOL=	ENABLE_THIN_LTO
 
+ONNX_DESC=		Include Microsoft ONNX Runtim support
+ONNX_CMAKE_BOOL=	WITH_ONNX
+ONNX_CMAKE_ON=		-DONNXRT_ROOT_DIR=${LOCALBASE}
+ONNX_LIB_DEPENDS=	libonnxruntime.so:misc/onnxruntime
+
 OPENCL_DESC=		Add OpenCL Support
 OPENCL_CMAKE_BOOL=	WITH_OPENCL
 OPENCL_BUILD_DEPENDS=	opencl>=0:devel/opencl
@@ -103,18 +110,30 @@ TESSERACT_LIB_DEPENDS=	libtesseract.so:graphics/tesseract
 TESSERACT_CMAKE_BOOL=	WITH_TESSERACT
 ###
 
-# GUI group options (GTK3 VTK)
-GTK3_USE=		cairo,gdkpixbuf,gnome=gtk30
+# GUI group options (GTK3 QT6 VTK)
+GTK3_USE=		GNOME=cairo,gdkpixbuf,gtk30
 GTK3_CMAKE_BOOL=	WITH_GTK
+
+QT6_DESC=		Qt support (build opencv_cvv module)
+QT6_CMAKE_BOOL=		WITH_QT
+QT6_USES=		qt:6
+QT6_USE=		QT=5compat,base
 
 VTK_DESC=		Include VTK library support (build opencv_viz module)
 VTK_CMAKE_BOOL=		WITH_VTK
 VTK_LIB_DEPENDS=	libvtkCommonCore-${VTK_VER}.so:math/vtk${VTK_VER:R}
-VTK_USES=		qt:5
-VTK_USE=		QT=buildtools:build,qmake:build
+# Should use the same Qt version as math/vtk.
+# VTK_USES=		qt:6
+# VTK_USE=		QT=base:build
+# USES=qt:5 collides with USES=qt:6 from QT6 option
+VTK_BUILD_DEPENDS=	qt5-qmake>=0:devel/qt5-qmake \
+			qt5-buildtools>=0:devel/qt5-buildtools
 ###
 
-# IMAGE group options (GPHOTO2 JPEG OPENEXR PNG TIFF)
+# IMAGE group options (AVIF GPHOTO2 JPEG OPENEXR PNG TIFF)
+AVIF_LIB_DEPENDS=	libavif.so:graphics/libavif
+AVIF_CMAKE_BOOL=	WITH_AVIF
+
 GPHOTO2_DESC=		Add Gphoto2 Support
 GPHOTO2_CMAKE_BOOL=	WITH_GPHOTO2
 GPHOTO2_LIB_DEPENDS=	libgphoto2.so:graphics/libgphoto2
@@ -160,7 +179,6 @@ OBSENSOR_IMPLIES=	V4L
 
 V4L_DESC=		Enable support for Video for Linux
 V4L_CMAKE_BOOL=		WITH_LIBV4L WITH_V4L
-V4L_BUILD_DEPENDS=	${LOCALBASE}/include/linux/videodev2.h:multimedia/v4l_compat
 V4L_LIB_DEPENDS=	libv4l2.so:multimedia/libv4l
 
 VULKAN_DESC=		Add Vulkan Support
@@ -207,8 +225,16 @@ _IPPICV_i386=	ippicv/ippicv_2021.12.0_lnx_ia32_20240425_general.tgz
 
 .include <bsd.port.options.mk>
 
+.if ${PORT_OPTIONS:MQT6} && ${PORT_OPTIONS:MVTK}
+IGNORE=		cannot be build with both QT6 and VTK options. math/vtk9 should be upgraded to Qt6
+.endif
+
 .if ${ARCH} == powerpc64le && defined(MACHINE_CPU) && ${MACHINE_CPU:Mvsx3}
 CMAKE_ARGS+=	-DCPU_BASELINE:STRING="VSX;VSX3;"
+.endif
+
+.if ${OPSYS} == FreeBSD && ${OSVERSION} < 1600020 && ${PORT_OPTIONS:MV4L}
+BUILD_DEPENDS+=	${LOCALBASE}/include/linux/videodev2.h:multimedia/v4l_compat
 .endif
 
 post-extract:

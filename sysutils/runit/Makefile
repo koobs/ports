@@ -1,19 +1,16 @@
 PORTNAME=	runit
 PORTVERSION=	2.1.2
-PORTREVISION=	5
+PORTREVISION=	6
 CATEGORIES=	sysutils
 MASTER_SITES=	http://smarden.org/${PORTNAME}/ \
 		http://www.bayofrum.net/dist/${PORTNAME}/
 
-MAINTAINER=	crees@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Service supervision tools compatible with DJB daemontools
 WWW=		http://smarden.org/runit/
 
 LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/package/COPYING
-
-BROKEN_mips=		fails to install: runit-init failed
-BROKEN_mips64=		fails to install: runit-init failed
 
 USES=		cpe
 

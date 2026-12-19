@@ -1,5 +1,5 @@
 PORTNAME=	grape_logging
-PORTVERSION=	1.8.4
+PORTVERSION=	3.0.1
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 PKGNAMESUFFIX=	-gitlab
@@ -11,8 +11,9 @@ WWW=		https://github.com/aserafin/grape_logging
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
-RUN_DEPENDS=	rubygem-grape20>=0:devel/rubygem-grape20 \
-		rubygem-rack>=0,3:www/rubygem-rack
+RUN_DEPENDS=	rubygem-grape-gitlab>=2.4.0:devel/rubygem-grape-gitlab \
+		rubygem-rack-gitlab>=0:www/rubygem-rack-gitlab \
+		rubygem-zeitwerk-gitlab>=0:devel/rubygem-zeitwerk-gitlab
 
 USES=		gem
 

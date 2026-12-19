@@ -1,5 +1,6 @@
 PORTNAME=	SparseBitSet
 PORTVERSION=	1.3
+PORTREVISION=	2
 CATEGORIES=	devel java
 MASTER_SITES=	https://repo1.maven.org/maven2/com/zaxxer/${PORTNAME}/${PORTVERSION}/
 EXTRACT_SUFX=	.jar
@@ -9,7 +10,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Efficient sparse bitset implementation for Java
 WWW=		https://github.com/brettwooldridge/SparseBitSet
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 
 USES=		java
 

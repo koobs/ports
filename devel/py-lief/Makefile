@@ -9,11 +9,12 @@ WWW=		https://github.com/lief-project/lief
 
 LICENSE=	APACHE20
 
-USES=		cmake:indirect python
+USES=		cmake:indirect cpe python
 
 USE_GITHUB=	yes
 USE_PYTHON=	concurrent distutils
 
+CPE_VENDOR=	lief-project
 GH_ACCOUNT=	lief-project
 GH_PROJECT=	LIEF
 

@@ -1,6 +1,7 @@
 PORTNAME=	gismo
 DISTVERSIONPREFIX=	v
-DISTVERSION=	25.01.0
+DISTVERSION=	25.07.0
+PORTREVISION=	1
 CATEGORIES=	math # geometry
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -19,7 +20,6 @@ USE_LDCONFIG=	yes
 
 CMAKE_TESTING_ON=	GISMO_BUILD_UNITTESTS
 
-CXXFLAGS_powerpc64=	-mvsx
 
 .include <bsd.port.pre.mk>
 
@@ -32,6 +32,6 @@ CMAKE_ARGS+=	-DTARGET_ARCHITECTURE="arm1176jzf-s"
 CMAKE_ARGS+=	-DTARGET_ARCHITECTURE="cortex-a7"
 .endif
 
-# tests as of 25.01.0: 99% tests passed, 1 tests failed out of 86, see https://github.com/gismo/gismo/issues/466
+# tests as of 25.07.0: 99% tests passed, 1 tests failed out of 90, see https://github.com/gismo/gismo/issues/466
 
 .include <bsd.port.post.mk>

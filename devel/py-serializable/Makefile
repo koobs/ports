@@ -1,8 +1,8 @@
 PORTNAME=	serializable
-DISTVERSION=	0.4.1
-PORTREVISION=	1
+DISTVERSIONPREFIX=	v
+DISTVERSION=	1.8.8
 CATEGORIES=	devel python
-MASTER_SITES=	PYPI
+#MASTER_SITES=	PYPI # no test files
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -11,14 +11,22 @@ WWW=		https://github.com/openvax/serializable
 
 LICENSE=	APACHE20
 
-RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}simplejson>0:devel/py-simplejson@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}typechecks>=0.0.2:devel/py-typechecks@${PY_FLAVOR}
+BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}setuptools>=63:devel/py-setuptools@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}wheel>0:devel/py-wheel@${PY_FLAVOR}
+RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}typechecks>=0.0.2:devel/py-typechecks@${PY_FLAVOR}
 
 USES=		python
-USE_PYTHON=	distutils autoplist pytest # files required for tests are missing, see https://github.com/openvax/serializable/issues/9
+USE_PYTHON=	autoplist pep517 pytest
 
+USE_GITHUB=	yes
+GH_ACCOUNT=	openvax
+
+TEST_ARGS=	--disable-plugin-autoload
 TEST_ENV=	${MAKE_ENV} PYTHONPATH=${STAGEDIR}${PYTHONPREFIX_SITELIBDIR}
+TEST_WRKDIR=	${WRKSRC}/tests
 
 NO_ARCH=	yes
+
+# tests as of 1.8.8: 157 passed, 1 warning in 0.08s
 
 .include <bsd.port.mk>

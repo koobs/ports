@@ -1,6 +1,6 @@
 PORTNAME=	libvorbis
 DISTVERSION=	1.3.7
-PORTREVISION=	2
+PORTREVISION=	3
 PORTEPOCH=	3
 CATEGORIES=	audio
 MASTER_SITES=	https://downloads.xiph.org/releases/vorbis/ \
@@ -15,7 +15,7 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 
 LIB_DEPENDS=	libogg.so:audio/libogg
 
-USES=		cpe libtool pathfix tar:xz
+USES=		cpe libtool tar:xz
 USE_LDCONFIG=	yes
 
 CPE_VENDOR=	xiph.org

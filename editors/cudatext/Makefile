@@ -1,5 +1,5 @@
 PORTNAME=	cudatext
-PORTVERSION=	1.225.0.0
+DISTVERSION=	1.242.0.0
 CATEGORIES=	editors
 PKGNAMESUFFIX=	${LAZARUS_PKGNAMESUFFIX}
 
@@ -7,26 +7,26 @@ MAINTAINER=	acm@FreeBSD.org
 COMMENT=	Cross-platform text editor, written in Lazarus
 WWW=		https://uvviewsoft.com/
 
-LICENSE=	MPL20
+LICENSE=	MPL-2.0
 
-ONLY_FOR_ARCHS=	aarch64 amd64 i386
+ONLY_FOR_ARCHS=	aarch64 amd64 i386 powerpc64 powerpc64le
 
 USES=		desktop-file-utils dos2unix fpc gnome lazarus:flavors python xorg
 USE_XORG=	x11
 USE_GITHUB=	yes
 GH_ACCOUNT=	Alexey-T
 GH_PROJECT=	CudaText
-GH_TUPLE=	bgrabitmap:bgrabitmap:d2a9b15:bgrabitmap/bgrabitmap \
+GH_TUPLE=	bgrabitmap:bgrabitmap:96bbb01:bgrabitmap/bgrabitmap \
+		Alexey-T:EncConv:8caaa6b:encconv/encconv \
+		Alexey-T:ATBinHex-Lazarus:ac03d54:atbinhex/atbinhex \
+		Alexey-T:ATFlatControls:fa2e422:atflatcontrols/atflatcontrols  \
+		Alexey-T:ATSynEdit:09d35b2:atsynedit/atsynedit \
+		Alexey-T:ATSynEdit_Cmp:558225a:atsyneditcmp/atsyneditcmp \
+		Alexey-T:EControl:abceaae:econtrol/econtrol \
+		Alexey-T:ATSynEdit_Ex:d84e7ef:atsyneditex/atsyneditex \
 		Alexey-T:Python-for-Lazarus:fda3fdb:python4lazarus/python4lazarus \
-		Alexey-T:ATFlatControls:975502d:atflatcontrols/atflatcontrols  \
-		Alexey-T:ATSynEdit:a4ca5bf:atsynedit/atsynedit \
 		Alexey-T:Emmet-Pascal:df69312:emmet/emmet \
-		Alexey-T:EControl:cb845fc:econtrol/econtrol \
-		Alexey-T:ATSynEdit_Ex:e142ca5:atsyneditex/atsyneditex \
-		Alexey-T:ATSynEdit_Cmp:c24f441:atsyneditcmp/atsyneditcmp \
-		Alexey-T:ATBinHex-Lazarus:33759b6:atbinhex/atbinhex \
-		Alexey-T:UniqueInstance:753f823:uniqueinstance/uniqueinstance \
-		Alexey-T:EncConv:8caaa6b:encconv/encconv
+		Alexey-T:UniqueInstance:753f823:uniqueinstance/uniqueinstance
 
 DOS2UNIX_FILES=	app/settings_default/default.json setup/debfiles/cudatext.desktop
 
@@ -53,8 +53,6 @@ USE_FPC_gtk2=	cairo
 USE_GNOME_gtk2=	cairo
 USE_FPC+=	${USE_FPC_${FLAVOR}}
 USE_GNOME+=	${USE_GNOME_${FLAVOR}}
-
-#WRKSRC=		${WRKDIR}/${PORTNAME}-${PORTVERSION}
 
 post-patch:
 	${REINPLACE_CMD} 's|-512||g' ${WRKSRC}/setup/debfiles/${PORTNAME}.desktop

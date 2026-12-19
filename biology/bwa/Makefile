@@ -3,7 +3,7 @@ DISTVERSIONPREFIX=	v
 DISTVERSION=	0.7.19
 CATEGORIES=	biology
 
-MAINTAINER=	alster@vinterdalen.se
+MAINTAINER=	alven@FreeBSD.org
 COMMENT=	Burrows-Wheeler sequence aligner
 WWW=		https://bio-bwa.sourceforge.net/ \
 		https://sourceforge.net/projects/bio-bwa/ \
@@ -12,16 +12,15 @@ WWW=		https://bio-bwa.sourceforge.net/ \
 LICENSE=	GPLv3
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-# Recheck these after 0.7.18 update
-BROKEN_mips=	fails to compile: cc1: unrecognized command line option "-msse2"
-BROKEN_mips64=	fails to compile: cc1: unrecognized command line option "-msse2"
-
 BUILD_DEPENDS=	simde>0:devel/simde
 
-USES=		gmake localbase perl5 shebangfix
+USES=		cpe gmake localbase perl5 shebangfix
 USE_GITHUB=	yes
 GH_ACCOUNT=	lh3
 USE_PERL5=	run
+
+CPE_VENDOR=	burrow-wheeler_aligner_project
+CPE_PRODUCT=	burrow-wheeler_aligner
 
 SHEBANG_FILES=	qualfa2fq.pl xa2multi.pl
 

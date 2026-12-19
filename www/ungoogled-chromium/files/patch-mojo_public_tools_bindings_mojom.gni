@@ -1,6 +1,6 @@
---- mojo/public/tools/bindings/mojom.gni.orig	2025-05-06 12:23:00 UTC
+--- mojo/public/tools/bindings/mojom.gni.orig	2026-12-02 00:03:02 UTC
 +++ mojo/public/tools/bindings/mojom.gni
-@@ -774,6 +774,16 @@ template("mojom") {
+@@ -772,6 +772,16 @@ template("mojom") {
        enabled_features += [ "is_apple" ]
      }
  

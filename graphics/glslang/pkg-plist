@@ -1,6 +1,5 @@
 bin/glslang
 bin/glslangValidator
-bin/spirv-remap
 include/glslang/Include/ResourceLimits.h
 include/glslang/Include/glslang_c_interface.h
 include/glslang/Include/glslang_c_shader_types.h
@@ -11,7 +10,6 @@ include/glslang/Public/ShaderLang.h
 include/glslang/Public/resource_limits_c.h
 include/glslang/SPIRV/GlslangToSpv.h
 include/glslang/SPIRV/Logger.h
-include/glslang/SPIRV/SPVRemapper.h
 include/glslang/SPIRV/SpvTools.h
 include/glslang/SPIRV/disassemble.h
 include/glslang/SPIRV/spirv.hpp11
@@ -24,6 +22,14 @@ lib/libGenericCodeGen.a
 lib/libMachineIndependent.a
 lib/libOSDependent.a
 lib/libSPIRV.a
-lib/libSPVRemapper.a
+lib/libSPIRV.so
+lib/libSPIRV.so.%%SOVERSION_MAJOR%%
+lib/libSPIRV.so.%%SOVERSION_FULL%%
 lib/libglslang-default-resource-limits.a
+lib/libglslang-default-resource-limits.so
+lib/libglslang-default-resource-limits.so.%%SOVERSION_MAJOR%%
+lib/libglslang-default-resource-limits.so.%%SOVERSION_FULL%%
 lib/libglslang.a
+lib/libglslang.so
+lib/libglslang.so.%%SOVERSION_MAJOR%%
+lib/libglslang.so.%%SOVERSION_FULL%%

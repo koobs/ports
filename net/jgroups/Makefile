@@ -1,6 +1,6 @@
 PORTNAME=	jgroups
 PORTVERSION=	2.12.0
-PORTREVISION=	1
+PORTREVISION=	3
 CATEGORIES=	net java
 MASTER_SITES=	LOCAL/ale
 
@@ -10,7 +10,9 @@ WWW=		http://www.jgroups.org/
 
 LICENSE=	LGPL21
 
-USES=		java:ant,run
+USES=		cpe java:ant,run
+
+CPE_VENDOR=	redhat
 
 OPTIONS_DEFINE=	DOCS
 

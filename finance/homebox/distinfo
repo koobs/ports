@@ -1,7 +1,7 @@
-TIMESTAMP = 1751649092
-SHA256 (go/finance_homebox/sysadminsmedia-homebox-v0.20.2_GH0/homebox-0.20.2.frontend.tar.gz) = a40b4c1d24f89317f73d1dcbdb066091cf7d0f2d6d5dc6555bec2ff974886193
-SIZE (go/finance_homebox/sysadminsmedia-homebox-v0.20.2_GH0/homebox-0.20.2.frontend.tar.gz) = 937158
-SHA256 (go/finance_homebox/sysadminsmedia-homebox-v0.20.2_GH0/go.mod) = 396b62476859e771e2683d03a3acef10d15bbcea10f7db86fc6bba99529f5e13
-SIZE (go/finance_homebox/sysadminsmedia-homebox-v0.20.2_GH0/go.mod) = 10316
-SHA256 (go/finance_homebox/sysadminsmedia-homebox-v0.20.2_GH0/sysadminsmedia-homebox-v0.20.2_GH0.tar.gz) = e541fb4e807d061525afded4e574ed53f846d3390d459b9d5b5eec9c145d5330
-SIZE (go/finance_homebox/sysadminsmedia-homebox-v0.20.2_GH0/sysadminsmedia-homebox-v0.20.2_GH0.tar.gz) = 1161314
+TIMESTAMP = 1797181963
+SHA256 (go/finance_homebox/sysadminsmedia-homebox-v0.27.1_GH0/homebox-v0.27.1.frontend.tar.gz) = 3eaa70fdf6506299279363f39fcd7a6974848528d358ad8daa9ab11eb50fa8d6
+SIZE (go/finance_homebox/sysadminsmedia-homebox-v0.27.1_GH0/homebox-v0.27.1.frontend.tar.gz) = 1315667
+SHA256 (go/finance_homebox/sysadminsmedia-homebox-v0.27.1_GH0/go.mod) = 0e4b04f3bc61d246d9cc44aeba608310fc4c0e8d60f62ac3ee1fd072499cb4ab
+SIZE (go/finance_homebox/sysadminsmedia-homebox-v0.27.1_GH0/go.mod) = 11634
+SHA256 (go/finance_homebox/sysadminsmedia-homebox-v0.27.1_GH0/sysadminsmedia-homebox-v0.27.1_GH0.tar.gz) = db2e13136dd046d644ee173924a4bfd596f6954598eb064acc4b3153b3993c17
+SIZE (go/finance_homebox/sysadminsmedia-homebox-v0.27.1_GH0/sysadminsmedia-homebox-v0.27.1_GH0.tar.gz) = 8682905

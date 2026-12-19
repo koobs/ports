@@ -1,7 +1,6 @@
 PORTNAME=	snapcast
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.31.0
-PORTREVISION=	1
+DISTVERSION=	0.35.0
 CATEGORIES=	multimedia audio
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -22,13 +21,14 @@ LIB_DEPENDS=	libasound.so:audio/alsa-lib \
 		libvorbis.so:audio/libvorbis \
 		libsoxr.so:audio/libsoxr
 
-USES=		cmake compiler:c++17-lang pkgconfig python shebangfix
+USES=		cmake compiler:c++17-lang cpe pkgconfig python shebangfix
+
+CPE_VENDOR=	badaix
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	badaix
 
-SHEBANG_FILES=	server/etc/plug-ins/meta_mpd.py server/etc/plug-ins/meta_mopidy.py \
-		server/etc/plug-ins/meta_librespot-java.py
+SHEBANG_GLOB=	*.py
 
 OPTIONS_DEFINE=		CLIENT
 OPTIONS_DEFAULT=	#CLIENT
@@ -39,7 +39,9 @@ CLIENT_CMAKE_BOOL=	BUILD_CLIENT
 CLIENT_LIB_DEPENDS=	libpulse.so:audio/pulseaudio
 CLIENT_BROKEN=		Snapclient not yet supported for FreeBSD (according to CMakeLists.txt) # see https://github.com/badaix/snapcast/issues/1098
 
-post-install: # workaround for https://github.com/badaix/snapcast/issues/1021
+post-install:
+	${MV} ${STAGEDIR}${PREFIX}/etc/snapserver.conf ${STAGEDIR}${PREFIX}/etc/snapserver.conf.sample
+	# workaround for https://github.com/badaix/snapcast/issues/1021
 	@${CHMOD} +r ${STAGEDIR}${PREFIX}/share/snapserver/plug-ins/meta_mpd.py
 
 .include <bsd.port.mk>

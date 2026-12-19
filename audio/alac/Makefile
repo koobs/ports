@@ -1,5 +1,6 @@
 PORTNAME=	alac
 PORTVERSION=	0.0.7
+PORTREVISION=	1
 PORTEPOCH=	1
 CATEGORIES=	audio
 
@@ -7,10 +8,10 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Apple Lossless Audio Codec
 WWW=		https://github.com/mikebrady/alac
 
-LICENSE=	GPLv2
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-USES=		autoreconf libtool pathfix
+USES=		autoreconf libtool
 USE_GITHUB=	yes
 USE_LDCONFIG=	yes
 GNU_CONFIGURE=	yes

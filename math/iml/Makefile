@@ -1,6 +1,6 @@
 PORTNAME=	iml
 PORTVERSION=	1.0.5
-PORTREVISION=	5
+PORTREVISION=	6
 CATEGORIES=	math
 MASTER_SITES=	http://www.cs.uwaterloo.ca/~astorjoh/
 
@@ -8,7 +8,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Integer Matrix Library
 WWW=		https://cs.uwaterloo.ca/~astorjoh/iml.html
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 
 LIB_DEPENDS=	libgmp.so:math/gmp
 

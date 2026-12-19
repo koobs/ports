@@ -2,19 +2,19 @@ PORTNAME=	ktexteditor
 DISTVERSION=	${KDE_FRAMEWORKS_VERSION}
 CATEGORIES=	devel kde kde-frameworks
 
-COMMENT=	Full text editor component
 MAINTAINER=	kde@FreeBSD.org
+COMMENT=	Full text editor component
 
 LIB_DEPENDS=	libeditorconfig.so:editors/editorconfig-core-c
 
-USES=		cmake gettext gl kde:6 qt:6 tar:xz xorg
-USE_GL=		gl opengl
+USES=		cmake cpe gettext-tools gl kde:6 qt:6 tar:xz xorg
+CPE_VENDOR=	kde
+USE_GL=		opengl
 USE_KDE=	archive auth codecs colorscheme completion config \
-		configwidgets coreaddons guiaddons i18n itemviews jobwidgets \
-		kio parts service solid sonnet syntaxhighlighting textwidgets \
-		widgetsaddons windowsystem xmlgui \
+		guiaddons i18n itemviews kio parts sonnet \
+		syntaxhighlighting \
 		ecm:build
-USE_QT=		base declarative speech multimedia
+USE_QT=		base declarative multimedia speech
 USE_XORG=	x11
 
 .include <bsd.port.mk>

@@ -1,6 +1,6 @@
 PORTNAME=	libftdi
 PORTVERSION=	0.20
-PORTREVISION=	22
+PORTREVISION=	24
 CATEGORIES=	devel
 MASTER_SITES=	http://www.intra2net.com/en/developer/libftdi/download/
 
@@ -16,13 +16,14 @@ LICENSE_FILE_LGPL21=	${WRKSRC}/COPYING.LIB
 USES=		cmake pkgconfig
 CMAKE_ARGS=	-DDOCUMENTATION:BOOL=OFF -DEXAMPLES:BOOL=OFF
 USE_LDCONFIG=	yes
+CMAKE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5 # CMake 4.5 compatibility
 
 OPTIONS_DEFINE=	BOOST PYTHON
 OPTIONS_DEFAULT=BOOST PYTHON
 OPTIONS_SUB=	yes
 
 BOOST_DESC=		C++ bindings (requires Boost)
-BOOST_LIB_DEPENDS=	libboost_system.so:devel/boost-libs
+BOOST_LIB_DEPENDS=	libboost_thread.so:devel/boost-libs
 BOOST_CMAKE_BOOL=	FTDIPP
 BOOST_CXXFLAGS=		-I${LOCALBASE}/include
 

@@ -1,5 +1,6 @@
 PORTNAME=	commons-jxpath
 DISTVERSION=	1.4.0
+PORTREVISION=	2
 CATEGORIES=	devel www java
 MASTER_SITES=	APACHE_COMMONS_BINARIES
 PKGNAMEPREFIX=	apache-
@@ -11,7 +12,9 @@ WWW=		https://commons.apache.org/proper/commons-jxpath/
 
 LICENSE=	APACHE20
 
-USES=		java
+USES=		cpe java
+CPE_VENDOR=	apache
+CPE_PRODUCT=	commons_jxpath
 
 NO_ARCH=	yes
 NO_BUILD=	yes

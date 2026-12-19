@@ -1,5 +1,5 @@
-TIMESTAMP = 1749233456
-SHA256 (go/www_xcaddy/xcaddy-v0.4.4/v0.4.4.mod) = 9ee7d2d355495f3f7b1fd4b6c318110d8420b7e4b74d8561f3602a7e71b6b7a6
-SIZE (go/www_xcaddy/xcaddy-v0.4.4/v0.4.4.mod) = 416
-SHA256 (go/www_xcaddy/xcaddy-v0.4.4/v0.4.4.zip) = 35fd6b699d98a56c08688a429307012149dce1fc3bdae0c08dcb3944ec0634eb
-SIZE (go/www_xcaddy/xcaddy-v0.4.4/v0.4.4.zip) = 80630
+TIMESTAMP = 1787061293
+SHA256 (go/www_xcaddy/xcaddy-v0.4.7/v0.4.7.mod) = 3c57b08fb7435505d2ff133a0c058ff49448d83d7246f9180b1cdffc0b08298f
+SIZE (go/www_xcaddy/xcaddy-v0.4.7/v0.4.7.mod) = 417
+SHA256 (go/www_xcaddy/xcaddy-v0.4.7/v0.4.7.zip) = 28d05f2f3f512e29d322ed60c331b081670054b8eb2cf45a604cb8679d35a7a3
+SIZE (go/www_xcaddy/xcaddy-v0.4.7/v0.4.7.zip) = 97263

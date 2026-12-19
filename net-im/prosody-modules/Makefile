@@ -1,8 +1,8 @@
 PORTNAME=	prosody-modules
-DISTVERSION=	20250402
+DISTVERSION=	20260918
 CATEGORIES=	net-im
 MASTER_SITES=	https://hg.prosody.im/${PORTNAME}/archive/
-DISTNAME=	f315edc39f3d
+DISTNAME=	1b7486fd2baa
 DIST_SUBDIR=	${PORTNAME}
 
 MAINTAINER=	rozhuk.im@gmail.com

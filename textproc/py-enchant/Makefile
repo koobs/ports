@@ -1,6 +1,5 @@
 PORTNAME=	enchant
-PORTVERSION=	3.2.2
-PORTREVISION=	3
+PORTVERSION=	3.3.0
 CATEGORIES=	textproc devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -10,7 +9,7 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Spellchecking library for Python based on the Enchant library
 WWW=		https://pyenchant.github.io/pyenchant/
 
-LICENSE=	LGPL21
+LICENSE=	LGPL-2.1-only
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 LIB_DEPENDS=	libenchant.so:textproc/enchant
@@ -19,6 +18,7 @@ OPTIONS_DEFINE=	WX
 OPTIONS_DEFAULT=WX
 WX_DESC=	Provide a wxSpellCheckerDialog
 OPTIONS_SUB=	yes
+
 .if ${FLAVOR:Upy36:Mpy3*}
 OPTIONS_EXCLUDE=	WX
 .endif

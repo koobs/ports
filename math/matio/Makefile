@@ -1,11 +1,12 @@
 PORTNAME=	matio
-PORTVERSION=	1.5.28
+PORTVERSION=	1.6.0
+PORTREVISION=	1
 CATEGORIES=	math
-MASTER_SITES=	SF
+MASTER_SITES=	https://github.com/tbeu/matio/releases/download/v${PORTVERSION}/
 
 MAINTAINER=	makc@FreeBSD.org
 COMMENT=	Library for reading and writing Matlab MAT files
-WWW=		https://sourceforge.net/projects/matio/
+WWW=		https://github.com/tbeu/matio/
 
 LICENSE=	BSD2CLAUSE
 
@@ -16,7 +17,7 @@ CPE_VENDOR=	matio_project
 GNU_CONFIGURE=	yes
 USE_LDCONFIG=	yes
 INSTALL_TARGET=	install-strip
-PLIST_SUB=	SHLIB_VER=13.0.1
+PLIST_SUB=	SHLIB_VER=14.1.0
 
 OPTIONS_DEFINE=	HDF5
 OPTIONS_DEFAULT=	HDF5

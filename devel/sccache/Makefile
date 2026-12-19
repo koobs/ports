@@ -1,18 +1,21 @@
 PORTNAME=	sccache
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.8.2
-PORTREVISION=	6
+DISTVERSION=	0.11.0
+PORTREVISION=	1
 PORTEPOCH=	1
 CATEGORIES=	devel
 
-MAINTAINER=	pizzamig@FreeBSD.org
+MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Like ccache with cloud storage support
 WWW=		https://github.com/mozilla/sccache
 
-LICENSE=	APACHE20
-LICENSE_FILE=	${WRKSRC}/LICENSE
+LICENSE=	Apache-2.0 MPL-2.0 OpenSSL
+LICENSE_COMB=	multi
+LICENSE_FILE_Apache-2.0=	${WRKSRC}/LICENSE
+LICENSE_FILE_MPL-2.0=	${CARGO_VENDOR_DIR}/option-ext-0.2.0/LICENSE.txt
+LICENSE_FILE_OpenSSL=	${CARGO_VENDOR_DIR}/ring-0.17.13/LICENSE
 
-ONLY_FOR_ARCHS=	aarch64 amd64 i386
+ONLY_FOR_ARCHS=	aarch64 amd64 i386 powerpc64 powerpc64le
 ONLY_FOR_ARCHS_REASON=	ring crate not ported to other architectures
 
 USES=		cargo ssl
@@ -27,20 +30,14 @@ OPTIONS_DEFAULT=	DOCS
 
 PLIST_FILES=	bin/sccache \
 		bin/sccache-dist
-PORTDOCS=	README.md docs/Architecture.md docs/Azure.md docs/Caching.md \
-		docs/Configuration.md docs/Distributed.md \
-		docs/DistributedFreeBSD.md docs/DistributedQuickstart.md \
-		docs/GHA.md docs/Gcs.md docs/Jenkins.md docs/Local.md \
-		docs/Memcached.md docs/Redis.md docs/Releasing.md \
-		docs/ResponseFiles.md docs/Rust.md docs/S3.md docs/Webdav.md
+PORTDOCS=	*
 SUB_FILES=	pkg-message
 
 CARGO_FEATURES=	dist-client,dist-server
 
 do-install-DOCS-on:
-	@${MKDIR} ${STAGEDIR}${DOCSDIR}/docs
-.for f in ${PORTDOCS}
-	${INSTALL_DATA} ${WRKSRC}/${f} ${STAGEDIR}${DOCSDIR}/${f}
-.endfor
+	@${MKDIR} ${STAGEDIR}${DOCSDIR}
+	${INSTALL_DATA} ${WRKSRC}/README.md ${STAGEDIR}${DOCSDIR}
+	cd ${WRKSRC}/docs && ${COPYTREE_SHARE} . ${STAGEDIR}${DOCSDIR}
 
 .include <bsd.port.mk>

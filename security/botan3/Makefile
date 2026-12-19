@@ -1,7 +1,7 @@
 PORTNAME=	botan
-DISTVERSION=	3.8.1
+DISTVERSION=	3.14.1
 CATEGORIES=	security
-MASTER_SITES=	http://botan.randombit.net/releases/
+MASTER_SITES=	https://botan.randombit.net/releases/
 PKGNAMESUFFIX=	${_BOTANMAJOR}
 DISTNAME=	Botan-${PORTVERSION}
 
@@ -38,7 +38,7 @@ LDFLAGS+=		-pthread
 
 DOCSDIR=	${LOCALBASE}/share/doc/${PORTNAME}-${PORTVERSION}
 
-_SOABIVER=	8
+_SOABIVER=	${DISTVERSION:S/./ /g:[2]}
 _BOTANMAJOR=	${DISTVERSION:S/./ /g:[1]}
 _SHLIBVER=	${DISTVERSION:S/./ /g:[2]}
 _SHLIBVERPATCH=	${DISTVERSION:S/./ /g:[3]}
@@ -57,6 +57,7 @@ LLVM_FROM_PORTS_DESC=		Use LLVM from ports to build
 MANPAGES_BUILD_DEPENDS=		${PYTHON_PKGNAMEPREFIX}sphinx>=0:textproc/py-sphinx@${PY_FLAVOR} \
 				${PYTHON_PKGNAMEPREFIX}furo>=2022.6.21:textproc/py-furo@${PY_FLAVOR}
 MANPAGES_CONFIGURE_WITH=	sphinx
+MANPAGES_BINARY_ALIAS=		sphinx-build=sphinx-build-${PYTHON_VER}
 
 PYTHON_USES=		python
 PYTHON_USES_OFF=	python:build
@@ -70,7 +71,7 @@ SQLITE3_CONFIGURE_WITH=	sqlite3
 
 # llvm from ports fixes build failure, see https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=279136
 .if ${OPSYS} == FreeBSD && \
-	((${OSVERSION} >= 1500000) || \
+	((${OSVERSION} >= 1700000) || \
 	${PORT_OPTIONS:MLLVM_FROM_PORTS})
 USES+=	llvm
 USES:=	${USES:Ncompiler\:*} # XXX avoid warnings
@@ -78,11 +79,11 @@ CHOSEN_COMPILER_TYPE=	clang
 .endif
 
 .if ${ARCH} == aarch64
-CONFIGURE_ARGS+=	--cc-abi="-march=armv8-a+crypto"
+#CONFIGURE_ARGS+=	--cc-abi="-march=armv8-a+crypto"
 .elif ${ARCH:Mpowerpc64*}
 CONFIGURE_ARGS+=	--cpu="ppc64"
-.if !defined(MACHINE_CPU) || (defined(MACHINE_CPU) && !${MACHINE_ABI:Mvsx2})
-CONFIGURE_ARGS+=	--disable-powercrypto
+.if !defined(MACHINE_CPU) || (defined(MACHINE_CPU) && !${MACHINE_CPU:Mvsx2})
+CONFIGURE_ARGS+=	--disable-modules=aes_power8,ghash_cpu
 .endif
 .endif
 

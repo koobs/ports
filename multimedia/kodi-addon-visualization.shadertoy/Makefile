@@ -1,6 +1,6 @@
 PORTNAME=	visualization.shadertoy
-PORTVERSION=	21.0.0.20240219
-DISTVERSIONSUFFIX=	-Omega
+PORTVERSION=	22.1.0.20260525
+DISTVERSIONSUFFIX=	-Piers
 CATEGORIES=	multimedia
 
 MAINTAINER=	rozhuk.im@gmail.com
@@ -15,7 +15,7 @@ USES=		cmake compiler:c++14-lang gl kodi localbase
 USE_CXXSTD=	c++14
 USE_GITHUB=	yes
 GH_ACCOUNT=	xbmc
-GH_TAGNAME=	364132b12b6da78e281b6a1d678155d43aace83f
+GH_TAGNAME=	1c7d847725a3da8b926eff4987dee7fde05e3317
 USE_GL=		egl gl glu
 
 PLIST_SUB=	SOVERSION=${PORTVERSION}

@@ -1,17 +1,16 @@
 PORTNAME=	udunits2
-PORTVERSION=	0.13.2.1
-PORTREVISION=	1
+PORTVERSION=	0.13.2.2
 CATEGORIES=	science
 DISTNAME=	${PORTNAME}_${DISTVERSION}
 
 MAINTAINER=	tota@FreeBSD.org
 COMMENT=	Udunits-2 Bindings for R
-WWW=		https://cran.r-project.org/web/packages/udunits2/
+WWW=		https://cran.r-project.org/package=udunits2
 
 LICENSE=	GPLv2
 
-LIB_DEPENDS=	libudunits2.so:science/udunits \
-		libexpat.so:textproc/expat2
+LIB_DEPENDS=	libexpat.so:textproc/expat2 \
+		libudunits2.so:science/udunits
 
 USES=		cran:auto-plist,compiles
 

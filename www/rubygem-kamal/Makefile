@@ -1,5 +1,6 @@
 PORTNAME=	kamal
-PORTVERSION=	2.7.0
+PORTVERSION=	2.12.0
+PORTREVISION=	1
 CATEGORIES=	www rubygems
 MASTER_SITES=	RG
 
@@ -11,13 +12,14 @@ WWW=		https://kamal-deploy.org/ \
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/MIT-LICENSE
 
-RUN_DEPENDS=	rubygem-activesupport80>=7.0:devel/rubygem-activesupport80 \
+RUN_DEPENDS=	kamal-proxy>=0.9.2:www/kamal-proxy \
+		rubygem-activesupport81>=7.0:devel/rubygem-activesupport81 \
 		rubygem-base64>=0.2<1:converters/rubygem-base64 \
 		rubygem-bcrypt_pbkdf>=1.0<2:security/rubygem-bcrypt_pbkdf \
 		rubygem-concurrent-ruby>=1.2<2:devel/rubygem-concurrent-ruby \
 		rubygem-dotenv>=3.1<4:misc/rubygem-dotenv \
 		rubygem-ed25519>=1.4<2:security/rubygem-ed25519 \
-		rubygem-net-ssh>=7.3,2<8,2:security/rubygem-net-ssh \
+		rubygem-net-ssh7>=7.3<8:security/rubygem-net-ssh7 \
 		rubygem-sshkit>=1.23.0<2.0:security/rubygem-sshkit \
 		rubygem-thor>=1.3<2:devel/rubygem-thor \
 		rubygem-zeitwerk>=2.6.18<3.0:devel/rubygem-zeitwerk

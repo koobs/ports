@@ -1,5 +1,5 @@
 PORTNAME=	kicad
-DISTVERSION=	9.0.3
+DISTVERSION=	10.0.9
 PORTEPOCH=	2
 CATEGORIES=	cad
 
@@ -10,12 +10,13 @@ WWW=		https://kicad.org/
 LICENSE=	GPLv2
 
 BUILD_DEPENDS=	${LOCALBASE}/include/glm/glm.hpp:math/glm	\
-		swig:devel/swig
+		swig:devel/swig				\
+		gtar:archivers/gtar
 LIB_DEPENDS=	libboost_locale.so:devel/boost-libs	\
 		libabsl_log_internal_check_op.so:devel/abseil		\
 		libgit2.so:devel/libgit2		\
 		libprotobuf.so:devel/protobuf		\
-		libnng.so:net/nng			\
+		libnng.so:net/nng1			\
 		libharfbuzz.so:print/harfbuzz		\
 		libngspice.so:cad/ngspice_rework@shlib	\
 		libTKernel.so:cad/opencascade		\
@@ -26,11 +27,15 @@ LIB_DEPENDS=	libboost_locale.so:devel/boost-libs	\
 		libfreetype.so:print/freetype2		\
 		libsecret-1.so:security/libsecret	\
 		libfontconfig.so:x11-fonts/fontconfig	\
+		libspnav.so:misc/libspnav		\
+		libpoppler-glib.so:graphics/poppler-glib	\
 		libodbc.so:databases/unixODBC
 
-USES=		cmake:noninja compiler:c++20-lang desktop-file-utils \
+USES=		cmake:noninja compiler:c++20-lang cpe desktop-file-utils \
 		gnome pkgconfig python shared-mime-info shebangfix \
 		tar:bz2 xorg
+CPE_VENDOR=	kicad
+CPE_PRODUCT=	eda
 SHEBANG_FILES=	pcbnew/python/plugins/touch_slider_wizard.py
 
 USE_XORG=	ice x11 xext
@@ -45,7 +50,6 @@ GL_PROJECT=	kicad
 
 CXXFLAGS+=	-I${WRKSRC}/include -I${LOCALBASE}/include
 CXXFLAGS_powerpc=	-O0
-# not using "bundled glew" breaks the 3d viewer
 CMAKE_ARGS=	-DwxWidgets_CONFIG_EXECUTABLE=${WX_CONFIG}	\
 		-DwxWidgets_USE_UNICODE=ON			\
 		-DwxWidgets_wxrc_EXECUTABLE=${WXRC_CMD}		\
@@ -56,17 +60,17 @@ CMAKE_ARGS=	-DwxWidgets_CONFIG_EXECUTABLE=${WX_CONFIG}	\
 		-DKICAD_SCRIPTING_WXPYTHON=ON			\
 		-DKICAD_UPDATE_CHECK=OFF			\
 		-DKICAD_USE_EGL=ON				\
-		-DKICAD_USE_BUNDLED_GLEW=ON 			\
 		-DKICAD_WAYLAND=ON				\
 		-DKICAD_INSTALL_DEMOS=ON			\
 		-DNANODBC_ENABLE_BOOST=ON			\
-		-DOCC_INCLUDE_DIR=${LOCALBASE}/include/OpenCASCADE
+		-DOCC_INCLUDE_DIR=${LOCALBASE}/include/OpenCASCADE	\
+		-DTAR=${LOCALBASE}/bin/gtar
 CMAKE_ENV+=	DODBC_PATH=${LOCALBASE}
 USE_LDCONFIG=	yes
 
 # SOVERSION helps testing rc packages
 PLIST_SUB=	DESKTOPDIR=${DESKTOPDIR:S|^${PREFIX}/||} \
-		SOVERSION=${PORTVERSION:C/.r[0-9]*//}
+		SOVERSION=${PORTVERSION:C/.r[0-9.]*//}
 
 OPTIONS_DEFINE=	NLS
 OPTIONS_SUB=	yes

@@ -1,3 +1,3 @@
-TIMESTAMP = 1723966682
-SHA256 (pytest_xdist-3.6.1.tar.gz) = ead156a4db231eec769737f57668ef58a2084a34b2e55c4a8fa20d861107300d
-SIZE (pytest_xdist-3.6.1.tar.gz) = 84060
+TIMESTAMP = 1797184698
+SHA256 (pytest_xdist-3.9.0.tar.gz) = be6fc4abb8221993f209b7b10ff02a00c98c42b14cf891b917bd56910ac2d1c8
+SIZE (pytest_xdist-3.9.0.tar.gz) = 95780

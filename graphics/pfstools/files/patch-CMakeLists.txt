@@ -1,6 +1,12 @@
---- CMakeLists.txt.orig	2024-02-24 09:22:45 UTC
+--- CMakeLists.txt.orig	2026-12-01 23:18:20 UTC
 +++ CMakeLists.txt
-@@ -57,12 +57,12 @@ endif( HAS_BRANCH_PREDICTION )
+@@ -1,4 +1,4 @@
+-cmake_minimum_required (VERSION 2.8.8)
++cmake_minimum_required (VERSION 3.5)
+ project(pfstools)
+ 
+ set(CPACK_GENERATOR TGZ)
+@@ -63,12 +63,12 @@ endif( HAS_BRANCH_PREDICTION )
  # ======== Find bash =======
  
  # TODO: What if the check fails
@@ -15,7 +21,7 @@
  if( PERL_EXECUTABLE )
  	message( "Using perl: ${PERL_EXECUTABLE}" )
  else( PERL_EXECUTABLE )
-@@ -250,6 +250,9 @@ if( WITH_FFTW )
+@@ -258,6 +258,9 @@ if( WITH_FFTW )
    else( NOT FFTW_FOUND )
      set( HAVE_FFTW3F 1 )
      set( HAVE_FFTW3 1 )

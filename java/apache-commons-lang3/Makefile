@@ -1,5 +1,6 @@
 PORTNAME=	commons-lang3
-PORTVERSION=	3.17.0
+PORTVERSION=	3.19.0
+PORTREVISION=	2
 CATEGORIES=	java devel
 MASTER_SITES=	APACHE_COMMONS_BINARIES/lang
 PKGNAMEPREFIX=	apache-
@@ -11,7 +12,9 @@ WWW=		https://commons.apache.org/proper/commons-lang/
 
 LICENSE=	APACHE20
 
-USES=		java
+USES=		cpe java
+CPE_VENDOR=	apache
+CPE_PRODUCT=	commons_lang
 
 WRKSRC=		${WRKDIR}/${PORTNAME}-${PORTVERSION}
 

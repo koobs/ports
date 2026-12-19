@@ -1,5 +1,5 @@
 PORTNAME=	tpm2-pkcs11
-PORTVERSION=	1.9.1
+PORTVERSION=	1.10.1
 CATEGORIES=	security
 MASTER_SITES=	https://github.com/tpm2-software/tpm2-pkcs11/releases/download/${PORTVERSION}/
 
@@ -7,7 +7,7 @@ MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	PKCS\#11 interface for TPM2 hardware
 WWW=		https://tpm2-software.github.io/software/
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-2-Clause
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libyaml.so:textproc/libyaml \
@@ -21,7 +21,7 @@ TEST_TARGET=	check-TESTS
 
 OPTIONS_DEFINE=	TEST
 
-TEST_USES=		python:3.9+
+TEST_USES=		python
 TEST_CONFIGURE_ENABLE=	ptool-checks unit
 TEST_LIB_DEPENDS=	libcmocka.so:sysutils/cmocka
 TEST_RUN_DEPENDS=	dbus-run-session:devel/dbus

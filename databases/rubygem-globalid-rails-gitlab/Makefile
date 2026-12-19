@@ -1,5 +1,6 @@
 PORTNAME=	globalid
 PORTVERSION=	1.2.1
+PORTREVISION=	1
 CATEGORIES=	databases rubygems
 MASTER_SITES=	RG
 PKGNAMESUFFIX=	-rails-gitlab
@@ -13,8 +14,9 @@ LICENSE_FILE=	${WRKSRC}/MIT-LICENSE
 
 RUN_DEPENDS=	rubygem-activesupport-gitlab>=6.1:devel/rubygem-activesupport-gitlab
 
-USES=		gem
+USES=		cpe gem
 
+CPE_VENDOR=	rubyonrails
 NO_ARCH=	yes
 
 .include <bsd.port.mk>

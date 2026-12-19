@@ -1,9 +1,10 @@
 PORTNAME=	exhale
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.2.1
+DISTVERSION=	1.2.2
+PORTREVISION=	3
 CATEGORIES=	audio
 
-MAINTAINER=	diizzy@FreeBSD.org
+MAINTAINER=	daniel.engberg.lists@pyret.net
 COMMENT=	Open source xHE-AAC (Extended HE-AAC/USAC) encoder
 WWW=		https://gitlab.com/ecodis/exhale
 

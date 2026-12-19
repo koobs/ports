@@ -1,5 +1,6 @@
 PORTNAME=	minitar
 PORTVERSION=	0.12.1
+PORTREVISION=	1
 CATEGORIES=	archivers rubygems
 MASTER_SITES=	RG
 PKGNAMESUFFIX=	0
@@ -13,7 +14,7 @@ LICENSE_COMB=	dual
 LICENSE_FILE_BSD2CLAUSE=${WRKSRC}/docs/bsdl.txt
 LICENSE_FILE_RUBY=	${WRKSRC}/docs/ruby.txt
 
-USES=		gem
+USES=		cpe gem
 
 NO_ARCH=	yes
 

@@ -1,6 +1,6 @@
 PORTNAME=	boolector
 DISTVERSION=	3.2.4
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	math
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -28,11 +28,15 @@ GH_ACCOUNT=	Boolector
 
 SHEBANG_GLOB=	*.sh
 
+CFLAGS+=	-I${LOCALBASE}/include/cadical
+CXXFLAGS+=	-I${LOCALBASE}/include/cadical
+
 CMAKE_ON=	BUILD_SHARED_LIBS \
 		USE_GMP
 CMAKE_OFF=	TESTING
 CMAKE_TESTING_ON=	TESTING # 1 test hangs, see https://github.com/Boolector/boolector/issues/227
 CMAKE_ARGS=	-DCaDiCaL_INCLUDE_DIR=${LOCALBASE}/include
+CMAKE_ARGS+=	-DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
 BINARY_ALIAS=	python=${PYTHON_CMD} python3=${PYTHON_CMD} # only for tests
 

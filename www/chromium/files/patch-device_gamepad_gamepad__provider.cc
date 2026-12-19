@@ -1,6 +1,6 @@
---- device/gamepad/gamepad_provider.cc.orig	2025-07-02 06:08:04 UTC
+--- device/gamepad/gamepad_provider.cc.orig	2026-09-25 15:26:43 UTC
 +++ device/gamepad/gamepad_provider.cc
-@@ -155,7 +155,7 @@ void GamepadProvider::Initialize(std::unique_ptr<Gamep
+@@ -210,7 +210,7 @@ void GamepadProvider::Initialize(std::unique_ptr<Gamep
  
    if (!polling_thread_)
      polling_thread_ = std::make_unique<base::Thread>("Gamepad polling thread");

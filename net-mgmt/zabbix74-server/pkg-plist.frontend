@@ -374,6 +374,7 @@
 %%WWWDIR%%/app/controllers/CControllerUserroleList.php
 %%WWWDIR%%/app/controllers/CControllerUserroleUpdate.php
 %%WWWDIR%%/app/controllers/CControllerValidate.php
+%%WWWDIR%%/app/controllers/CControllerValidateApiExists.php
 %%WWWDIR%%/app/controllers/CControllerValueMapCheck.php
 %%WWWDIR%%/app/controllers/CControllerValueMapEdit.php
 %%WWWDIR%%/app/controllers/CControllerWebScenarioStepCheck.php
@@ -390,6 +391,7 @@
 %%WWWDIR%%/app/partials/configuration.tags.tab.php
 %%WWWDIR%%/app/partials/configuration.valuemap.php
 %%WWWDIR%%/app/partials/graph.edit.graph.tab.php
+%%WWWDIR%%/app/partials/host.interface.selector.php
 %%WWWDIR%%/app/partials/hostmacros.inherited.list.html.php
 %%WWWDIR%%/app/partials/hostmacros.list.html.php
 %%WWWDIR%%/app/partials/item.edit.item.tab.php
@@ -397,6 +399,7 @@
 %%WWWDIR%%/app/partials/item.list.filter.php
 %%WWWDIR%%/app/partials/js/configuration.tags.tab.js.php
 %%WWWDIR%%/app/partials/js/configuration.valuemap.js.php
+%%WWWDIR%%/app/partials/js/host.interface.selector.js.php
 %%WWWDIR%%/app/partials/js/scheduledreport.formgrid.js.php
 %%WWWDIR%%/app/partials/js/scheduledreport.subscription.js.php
 %%WWWDIR%%/app/partials/js/user.edit.media.tab.js.php
@@ -1295,6 +1298,7 @@
 %%WWWDIR%%/include/classes/user/CProfile.php
 %%WWWDIR%%/include/classes/user/CProvisioning.php
 %%WWWDIR%%/include/classes/user/CWebUser.php
+%%WWWDIR%%/include/classes/validators/CAbsoluteTimeValidator.php
 %%WWWDIR%%/include/classes/validators/CActionCondValidator.php
 %%WWWDIR%%/include/classes/validators/CApiInputValidator.php
 %%WWWDIR%%/include/classes/validators/CCalcFormulaValidator.php
@@ -1309,6 +1313,7 @@
 %%WWWDIR%%/include/classes/validators/CIdValidator.php
 %%WWWDIR%%/include/classes/validators/CItemKeyValidator.php
 %%WWWDIR%%/include/classes/validators/CJsonValidator.php
+%%WWWDIR%%/include/classes/validators/CJsRpcInputValidator.php
 %%WWWDIR%%/include/classes/validators/CLdapAuthValidator.php
 %%WWWDIR%%/include/classes/validators/CLimitedSetValidator.php
 %%WWWDIR%%/include/classes/validators/CMathFunctionValidator.php
@@ -1533,6 +1538,7 @@
 %%WWWDIR%%/js/defines.js
 %%WWWDIR%%/js/fields/class.field.array.js
 %%WWWDIR%%/js/fields/class.field.checkbox.js
+%%WWWDIR%%/js/fields/class.field.collection.js
 %%WWWDIR%%/js/fields/class.field.hidden.js
 %%WWWDIR%%/js/fields/class.field.js
 %%WWWDIR%%/js/fields/class.field.multiline.js
@@ -1735,6 +1741,7 @@
 %%WWWDIR%%/vendor/firebase/php-jwt/src/JWTExceptionWithPayloadInterface.php
 %%WWWDIR%%/vendor/firebase/php-jwt/src/Key.php
 %%WWWDIR%%/vendor/firebase/php-jwt/src/SignatureInvalidException.php
+%%WWWDIR%%/vendor/onelogin/php-saml/.github/workflows/php-package.yml
 %%WWWDIR%%/vendor/onelogin/php-saml/CHANGELOG
 %%WWWDIR%%/vendor/onelogin/php-saml/LICENSE
 %%WWWDIR%%/vendor/onelogin/php-saml/README.md
@@ -1801,10 +1808,12 @@
 %%WWWDIR%%/vendor/pragmarx/google2fa/src/Support/Base32.php
 %%WWWDIR%%/vendor/pragmarx/google2fa/src/Support/Constants.php
 %%WWWDIR%%/vendor/pragmarx/google2fa/src/Support/QRCode.php
+%%WWWDIR%%/vendor/robrichards/xmlseclibs/.github/workflows/ci.yml
 %%WWWDIR%%/vendor/robrichards/xmlseclibs/CHANGELOG.txt
 %%WWWDIR%%/vendor/robrichards/xmlseclibs/LICENSE
 %%WWWDIR%%/vendor/robrichards/xmlseclibs/README.md
 %%WWWDIR%%/vendor/robrichards/xmlseclibs/composer.json
+%%WWWDIR%%/vendor/robrichards/xmlseclibs/phpunit.xml
 %%WWWDIR%%/vendor/robrichards/xmlseclibs/src/Utils/XPath.php
 %%WWWDIR%%/vendor/robrichards/xmlseclibs/src/XMLSecEnc.php
 %%WWWDIR%%/vendor/robrichards/xmlseclibs/src/XMLSecurityDSig.php

@@ -1,5 +1,5 @@
 PORTNAME=	jitsi
-PORTVERSION=	1.0.8339
+PORTVERSION=	1.0.9644
 DISTVERSIONPREFIX=	meet-
 CATEGORIES=	www net-im
 MASTER_SITES=	https://download.jitsi.org/jitsi-meet/src/
@@ -9,7 +9,7 @@ MAINTAINER=	acm@FreeBSD.org
 COMMENT=	Secure, Simple and Scalable Video Conferences
 WWW=		https://github.com/jitsi/jitsi-meet
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 
 USES=		cpe tar:bzip2
 NO_BUILD=	yes

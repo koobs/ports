@@ -1,11 +1,12 @@
 PORTNAME=	llhttp-ffi
-PORTVERSION=	0.5.1
+PORTVERSION=	0.5.2
 CATEGORIES=	www rubygems
 MASTER_SITES=	RG
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	Ruby FFI bindings for llhttp
-WWW=		https://github.com/bryanp/llhttp/tree/main/ffi
+WWW=		https://github.com/bryanp/llhttp/tree/main/ffi \
+		https://github.com/bryanp/llhttp
 
 LICENSE=	MPL20
 LICENSE_FILE=	${WRKSRC}/LICENSE

@@ -1,5 +1,5 @@
 PORTNAME=	mikmod
-DISTVERSION=	3.2.9
+DISTVERSION=	3.2.10
 CATEGORIES=	audio
 MASTER_SITES=	SF \
 		LOCAL/ehaupt
@@ -8,12 +8,11 @@ MAINTAINER=	ehaupt@FreeBSD.org
 COMMENT=	Mod player which plays MTM, STM, XM, MOD, S3M, ULT, UNI, and IT mods
 WWW=		https://mikmod.sourceforge.net/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-or-later
 
 LIB_DEPENDS=	libmikmod.so:audio/libmikmod
 
-USES=				gmake ncurses
-GNU_CONFIGURE=			yes
+USES=		cmake ncurses
 
 PLIST_FILES=	%%DATADIR%%/mikmodrc \
 		bin/mikmod \

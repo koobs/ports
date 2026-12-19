@@ -1,3 +1,3 @@
-TIMESTAMP = 1721280210
-SHA256 (jupyterlab_server-2.27.3.tar.gz) = eb36caca59e74471988f0ae25c77945610b887f777255aa21f8065def9e51ed4
-SIZE (jupyterlab_server-2.27.3.tar.gz) = 76173
+TIMESTAMP = 1796886224
+SHA256 (jupyterlab_server-2.29.0.tar.gz) = 6253ab24fda184633dfbf12239a742e24a1f795eadf221f97032e1db0ce19b77
+SIZE (jupyterlab_server-2.29.0.tar.gz) = 79355

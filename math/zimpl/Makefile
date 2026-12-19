@@ -1,5 +1,6 @@
 PORTNAME=	zimpl
-DISTVERSION=	3.6.2
+DISTVERSIONPREFIX=	v
+DISTVERSION=	3.8.0
 CATEGORIES=	math
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -10,9 +11,6 @@ WWW=		https://zimpl.zib.de \
 LICENSE=	LGPL3
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-ONLY_FOR_ARCHS=	amd64 i386
-ONLY_FOR_ARCHS_REASON=	missing make/make.linux.$${arch}.gnu.opt for other architectures
-
 BUILD_DEPENDS=	bison:devel/bison
 LIB_DEPENDS=	libgmp.so:math/gmp
 
@@ -21,7 +19,6 @@ USE_LDCONFIG=	yes
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	scipopt
-GH_TAGNAME=	v${DISTVERSION:S/.//g}
 
 CMAKE_ON=	BUILD_SHARED_LIBS
 

@@ -1,5 +1,5 @@
 PORTNAME=	sinatra-contrib
-PORTVERSION=	4.1.1
+PORTVERSION=	4.2.2
 CATEGORIES=	www rubygems
 MASTER_SITES=	RG
 
@@ -12,12 +12,14 @@ LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	rubygem-multi_json>=0.0.2:devel/rubygem-multi_json \
-		rubygem-mustermann>=3.0<4:devel/rubygem-mustermann \
+		rubygem-mustermann3>=3.0<4:devel/rubygem-mustermann3 \
 		rubygem-rack-protection>=${PORTVERSION}<${PORTVERSION}_99:www/rubygem-rack-protection \
 		rubygem-sinatra>=${PORTVERSION}<${PORTVERSION}_99:www/rubygem-sinatra \
 		rubygem-tilt>=2.0<3:devel/rubygem-tilt
 
-USES=		gem
+USES=		cpe gem
+CPE_VENDOR=	sinatrarb
+CPE_PRODUCT=	sinatra
 
 NO_ARCH=	yes
 

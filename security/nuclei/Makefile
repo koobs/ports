@@ -1,6 +1,7 @@
 PORTNAME=	nuclei
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.4.6
+DISTVERSION=	3.11.1
+PORTREVISION=	4
 CATEGORIES=	security
 
 MAINTAINER=	dutra@FreeBSD.org
@@ -9,8 +10,10 @@ WWW=		https://github.com/projectdiscovery/nuclei
 
 LICENSE=	MIT
 
-USES=		go:1.22,modules
+USES=		cpe go:modules
 GO_MODULE=	github.com/projectdiscovery/nuclei/v3
+
+CPE_VENDOR=	projectdiscovery
 
 GO_TARGET=	./cmd/${PORTNAME}
 

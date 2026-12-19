@@ -1,7 +1,5 @@
-TIMESTAMP = 1750730229
-SHA256 (gsa-cache-aarch64-25.0.0.tar.gz) = 73d2a799e3e91d933a6070a68a700160fdd09d0f7cf1dbb7e5a612dbfa72f564
-SIZE (gsa-cache-aarch64-25.0.0.tar.gz) = 49641157
-SHA256 (gsa-cache-amd64-25.0.0.tar.gz) = 030b10dec16f5cddf4c91e3a38a4af2bcca411aad54e7be6ff5e29805e21eb12
-SIZE (gsa-cache-amd64-25.0.0.tar.gz) = 50160790
-SHA256 (greenbone-gsa-v25.0.0_GH0.tar.gz) = f177c1c0d5e66ea9bb93a6c898c5175b0f85a91baae416a95d8e6f3a102ba46c
-SIZE (greenbone-gsa-v25.0.0_GH0.tar.gz) = 3729977
+TIMESTAMP = 1787635839
+SHA256 (gsa-cache-amd64-28.2.0.tar.gz) = 82e869ff12a17764a918fbd6f9446906d4fddf71162c6e57c08bc711a3cf273e
+SIZE (gsa-cache-amd64-28.2.0.tar.gz) = 60832307
+SHA256 (greenbone-gsa-v28.2.0_GH0.tar.gz) = cd94d6543f276009a38a84d0c0bce8459cb025a27226eff5d30661c67b9bc364
+SIZE (greenbone-gsa-v28.2.0_GH0.tar.gz) = 2870828

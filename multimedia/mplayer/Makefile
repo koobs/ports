@@ -1,6 +1,6 @@
 PORTNAME=	mplayer
 PORTVERSION=	${MPLAYER_PORT_VERSION}.${MPLAYER_SNAPSHOT_DATE:S/-//g}
-PORTREVISION=	2
+PORTREVISION=	1
 CATEGORIES=	multimedia audio
 
 MAINTAINER=	riggs@FreeBSD.org
@@ -23,8 +23,8 @@ OPTIONS_DEFINE_i386=	RTCPU
 OPTIONS_DEFINE_amd64=	RTCPU
 OPTIONS_DEFINE_powerpc=	RTCPU
 
-OPTIONS_DEFAULT_i386=	RTCPU VDPAU
-OPTIONS_DEFAULT_amd64=	RTCPU VDPAU
+OPTIONS_DEFAULT_i386=	RTCPU
+OPTIONS_DEFAULT_amd64=	RTCPU
 OPTIONS_DEFAULT_powerpc=RTCPU
 
 ASS_DESC?=	Subtitles rendering via libass
@@ -45,6 +45,9 @@ USES+=		iconv pkgconfig
 OPTIONS_SUB=	yes
 
 .include "${.CURDIR}/../../multimedia/mplayer/Makefile.optvars"
+USES+=		cpe
+CPE_VENDOR=	mplayerhq
+
 .include <bsd.port.pre.mk>
 
 CONFIGURE_ARGS+=	--disable-arts \

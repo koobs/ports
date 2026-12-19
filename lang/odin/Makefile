@@ -1,6 +1,6 @@
 PORTNAME=	odin
 DISTVERSIONPREFIX=	dev-
-DISTVERSION=	2025-03
+DISTVERSION=	2026-10
 CATEGORIES=	lang devel
 PKGNAMESUFFIX=	-lang
 
@@ -9,13 +9,13 @@ COMMENT=	Odin programming language
 WWW=		https://odin-lang.org \
 		https://github.com/odin-lang/Odin
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	ZLIB
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BROKEN_armv7=	compilation fails:  use of undeclared identifier 'LLVMInitializeWebAssemblyTargetInfo'
 BROKEN_i386=	compilation fails:  use of undeclared identifier 'LLVMInitializeAArch64TargetInfo', see https://github.com/odin-lang/Odin/issues/4875
 
-USES=		gmake llvm:19,lib python:test
+USES=		gmake llvm:21,lib python:test
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	odin-lang
@@ -47,9 +47,9 @@ do-install:
 
 do-test:
 	@${ECHO} "===> Compiling vendor libraries"
-.for dir in vendor/stb/src vendor/cgltf/src vendor/miniaudio/src
-	@${SETENV} ${MAKE_ENV} ${MAKE_CMD} -C ${WRKSRC}/${dir}
-.endfor
+	@cd ${WRKSRC}/vendor/stb/src && ${SETENV} ${MAKE_ENV} sh build_stb.sh
+	@cd ${WRKSRC}/vendor/cgltf/src && ${SETENV} ${MAKE_ENV} sh build_cgltf.sh
+	@cd ${WRKSRC}/vendor/miniaudio/src && ${SETENV} ${MAKE_ENV} sh build_miniaudio.sh
 	@${ECHO} "===> Running tests"
 	@cd ${WRKSRC} && \
 		 ${SETENV} ${TEST_ENV} ./odin test tests/core/normal.odin -file -all-packages -define:ODIN_TEST_FANCY=false && \
@@ -57,9 +57,9 @@ do-test:
 		 ${SETENV} ${TEST_ENV} ./odin test tests/vendor -all-packages -define:ODIN_TEST_FANCY=false && \
 		 ${SETENV} ${TEST_ENV} ./odin test tests/internal -all-packages -define:ODIN_TEST_FANCY=false
 
-# tests as of 2025-02:
-#   Finished 398 tests in 7.059992681s. All tests were successful.
-#   Finished 41 tests in 575.880234ms. All tests were successful.
-#   Finished 20 tests in 4.259498249s. All tests were successful.
+# tests as of 2026-09:
+# Finished 603 tests in 2.410357009s. All tests were successful.
+# Finished 128 tests in 1.693737531s. All tests were successful.
+# Finished 131 tests in 786.296559ms. All tests were successful.
 
 .include <bsd.port.mk>

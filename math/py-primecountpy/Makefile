@@ -1,5 +1,5 @@
 PORTNAME=	primecountpy
-PORTVERSION=	0.1.1
+PORTVERSION=	0.2.1
 CATEGORIES=	math python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -8,16 +8,16 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Primecount Cython interface
 WWW=		https://pypi.org/project/primecountpy/
 
-LICENSE=	GPLv3
+LICENSE=	GPL-2.0-only
 
 BUILD_DEPENDS=	${PYDEPS}
-LIB_DEPENDS=	libpari.so:math/pari			\
-		libprimecount.so:math/primecount	\
-		libprimesieve.so:math/primesieve
+LIB_DEPENDS=	libprimecount.so:math/primecount
 RUN_DEPENDS=	${PYDEPS}
 
-USES=		localbase python
-USE_PYTHON=	cython3 distutils
+USES=		cmake:indirect localbase meson pkgconfig python
+USE_PYTHON=	cython
+BINARY_ALIAS=	cython=cython-${PYTHON_VER}
+
 .if !defined(WITH_DEBUG)
 LDFLAGS+=	-s
 .endif

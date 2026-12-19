@@ -1,12 +1,12 @@
 PORTNAME=	jimtcl
-PORTVERSION=	0.83
+PORTVERSION=	0.84
 CATEGORIES=	lang tcl
 
 MAINTAINER=	gahr@FreeBSD.org
 COMMENT=	Small footprint implementation of the Tcl programming language
 WWW=		http://jim.tcl.tk
 
-LICENSE=	BSD2CLAUSE
+LICENSE=	BSD-2-Clause-Views
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		ssl

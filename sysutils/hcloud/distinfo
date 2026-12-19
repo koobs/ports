@@ -1,5 +1,5 @@
-TIMESTAMP = 1749006624
-SHA256 (go/sysutils_hcloud/hcloud-v1.51.0/v1.51.0.mod) = 3456b11182f8b2fe874c00a4a20c6a0bf88a140aa632afe307249d54e485a6bc
-SIZE (go/sysutils_hcloud/hcloud-v1.51.0/v1.51.0.mod) = 2743
-SHA256 (go/sysutils_hcloud/hcloud-v1.51.0/v1.51.0.zip) = beb24b0e9c94855b203a11b7a7b26bb3dcc44d0642539cbbfd6e70c1a6058781
-SIZE (go/sysutils_hcloud/hcloud-v1.51.0/v1.51.0.zip) = 665852
+TIMESTAMP = 1797233575
+SHA256 (go/sysutils_hcloud/hcloud-v1.72.1/v1.72.1.mod) = e912cf34defe348f6a43e6c9bcc16afcb395022df9eb72d22eea691efac02563
+SIZE (go/sysutils_hcloud/hcloud-v1.72.1/v1.72.1.mod) = 2417
+SHA256 (go/sysutils_hcloud/hcloud-v1.72.1/v1.72.1.zip) = 089a171fa2112092144017d596a9ea42c87e002200eec53fbff6c1acc8ea5363
+SIZE (go/sysutils_hcloud/hcloud-v1.72.1/v1.72.1.zip) = 952348

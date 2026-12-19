@@ -1,5 +1,5 @@
 PORTNAME=	pleaserun
-PORTVERSION=	0.0.32
+PORTVERSION=	0.0.35
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
@@ -11,9 +11,9 @@ LICENSE=	APACHE20
 
 RUN_DEPENDS=	rubygem-cabin>=0:devel/rubygem-cabin \
 		rubygem-clamp>=0:devel/rubygem-clamp \
-		rubygem-dotenv>=0:misc/rubygem-dotenv \
+		rubygem-dotenv>=2:misc/rubygem-dotenv \
 		rubygem-insist>=0:devel/rubygem-insist \
-		rubygem-mustache>=0.99.8:devel/rubygem-mustache \
+		rubygem-mustache>=1.1.3<2:devel/rubygem-mustache \
 		rubygem-stud>=0:devel/rubygem-stud
 
 USES=		gem

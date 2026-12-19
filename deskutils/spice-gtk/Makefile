@@ -1,6 +1,6 @@
 PORTNAME=	spice-gtk
 PORTVERSION=	0.37
-PORTREVISION=	7
+PORTREVISION=	8
 CATEGORIES?=	deskutils gnome
 MASTER_SITES=	http://www.spice-space.org/download/gtk/
 
@@ -34,7 +34,6 @@ GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=${PREFIX}/share
 USE_LDCONFIG=	yes
 
-# we can't use pathfix with USES=autoreconf
 MAKE_ARGS=	pkgconfigdir="${PREFIX}/libdata/pkgconfig"
 
 INSTALL_TARGET=	install-strip

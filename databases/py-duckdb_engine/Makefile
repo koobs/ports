@@ -1,10 +1,10 @@
 PORTNAME=	duckdb_engine
-DISTVERSION=	0.13.6
+DISTVERSION=	0.17.0
 CATEGORIES=	databases python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
-MAINTAINER=	pat@patmaddox.com
+MAINTAINER=	patmaddox@FreeBSD.org
 COMMENT=	SQLAlchemy driver for DuckDB
 WWW=		https://github.com/Mause/duckdb_engine
 

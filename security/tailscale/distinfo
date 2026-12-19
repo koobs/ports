@@ -1,5 +1,5 @@
-TIMESTAMP = 1749539710
-SHA256 (go/security_tailscale/tailscale-v1.84.2/v1.84.2.mod) = baafc225390ceda9c1c63c9d363b8d79ea8b5fe3edb8692dab8afa16cd989f62
-SIZE (go/security_tailscale/tailscale-v1.84.2/v1.84.2.mod) = 20542
-SHA256 (go/security_tailscale/tailscale-v1.84.2/v1.84.2.zip) = 354751686f6b944cb80666e11d8ce5cdd00d28318ab79f71037a090da0882efb
-SIZE (go/security_tailscale/tailscale-v1.84.2/v1.84.2.zip) = 4970604
+TIMESTAMP = 1797496008
+SHA256 (go/security_tailscale/tailscale-v1.106.7/v1.106.7.mod) = d9002a024fc6c0ae7c38e3e105df872140e32e1566432430801127cec6e67818
+SIZE (go/security_tailscale/tailscale-v1.106.7/v1.106.7.mod) = 28267
+SHA256 (go/security_tailscale/tailscale-v1.106.7/v1.106.7.zip) = a84aaf48f32ebc51d207a90daf84105914a931100376754ee2ee308669431b17
+SIZE (go/security_tailscale/tailscale-v1.106.7/v1.106.7.zip) = 8153730

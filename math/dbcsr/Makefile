@@ -1,12 +1,12 @@
 PORTNAME=	dbcsr
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.8.0
-PORTREVISION=	1
+DISTVERSION=	2.10.0
 CATEGORIES=	math
 
 MAINTAINER=	yuri@FreeBSD.org
 COMMENT=	Distributed Block Compressed Sparse Row matrix library
-WWW=		https://www.cp2k.org/dbcsr
+WWW=		https://www.cp2k.org/dbcsr \
+		https://github.com/cp2k/dbcsr
 
 LICENSE=	GPLv3
 LICENSE_FILE=	${WRKSRC}/LICENSE
@@ -55,5 +55,12 @@ CMAKE_ARGS+=	-DCMAKE_Fortran_FLAGS="${FFLAGS} -fallow-argument-mismatch" # -fall
 .  else
 CMAKE_ARGS+=	-DCMAKE_Fortran_FLAGS="${FFLAGS}"
 .  endif
+
+# OpenBLAS on FreeBSD may select broken fallback (Prescott/Barcelona) kernels
+# for modern AMD CPUs when built without AVX/AVX2 support, causing SIGSEGV/SIGBUS
+# in its *gemm kernels. In case this happens, force a safe coretype for the test run:
+#TEST_ENV+=	OPENBLAS_CORETYPE=NEHALEM
+
+# tests as of 2.10.0: 100% tests passed, 0 tests failed out of 19
 
 .include <bsd.port.post.mk>

@@ -3,11 +3,11 @@ DISTVERSIONPREFIX=	v
 DISTVERSION=	1.5.1
 CATEGORIES=	x11
 
-MAINTAINER=	nxjoseph@protonmail.com
+MAINTAINER=	nxjoseph@FreeBSD.org
 COMMENT=	Fast gui autoclicker for x11 desktops
 WWW=		https://github.com/robiot/xclicker
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		desktop-file-utils gnome meson motif pkgconfig xorg

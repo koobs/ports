@@ -1,6 +1,7 @@
 PORTNAME=	sdl20
 PORTVERSION=	2.0.14
 DISTVERSIONSUFFIX=	-2.el7
+PORTREVISION=	1
 CATEGORIES=	devel linux
 MASTER_SITES=	EPEL7/s
 DISTNAME=	SDL2-${DISTVERSIONFULL}
@@ -11,7 +12,9 @@ WWW=		https://www.libsdl.org/
 
 ONLY_FOR_ARCHS=	amd64
 
-USES=		linux:c7
+USES=		cpe linux:c7
+CPE_PRODUCT=	simple_directmedia_layer
+CPE_VENDOR=	libsdl
 USE_LDCONFIG=	yes
 USE_LINUX=	xorglibs
 USE_LINUX_RPM=	nolib

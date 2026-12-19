@@ -1,6 +1,6 @@
---- meson.build.orig	2023-04-27 13:51:02 UTC
+--- meson.build.orig	2026-08-27 03:02:36 UTC
 +++ meson.build
-@@ -234,7 +234,7 @@ programmer = {
+@@ -327,7 +327,7 @@ programmer = {
    },
    'internal' : {
      'systems' : systems_hwaccess + ['linux'],

@@ -21,6 +21,7 @@ include/KF6/KIOCore/KIO/FileCopyJob
 include/KF6/KIOCore/KIO/FileJob
 include/KF6/KIOCore/KIO/FileSystemFreeSpaceJob
 include/KF6/KIOCore/KIO/ForwardingWorkerBase
+include/KF6/KIOCore/KIO/FuseMountJob
 include/KF6/KIOCore/KIO/Global
 include/KF6/KIOCore/KIO/Job
 include/KF6/KIOCore/KIO/JobTracker
@@ -76,6 +77,7 @@ include/KF6/KIOCore/kio/filecopyjob.h
 include/KF6/KIOCore/kio/filejob.h
 include/KF6/KIOCore/kio/filesystemfreespacejob.h
 include/KF6/KIOCore/kio/forwardingworkerbase.h
+include/KF6/KIOCore/kio/fusemountjob.h
 include/KF6/KIOCore/kio/global.h
 include/KF6/KIOCore/kio/ioworker_defaults.h
 include/KF6/KIOCore/kio/job.h
@@ -192,6 +194,7 @@ include/KF6/KIOWidgets/KIO/Paste
 include/KF6/KIOWidgets/KIO/PasteJob
 include/KF6/KIOWidgets/KIO/RenameDialog
 include/KF6/KIOWidgets/KIO/RenameFileDialog
+include/KF6/KIOWidgets/KIO/RenameFileWarningDialog
 include/KF6/KIOWidgets/KIO/SkipDialog
 include/KF6/KIOWidgets/KIO/SslUi
 include/KF6/KIOWidgets/KIO/WidgetsAskUserActionHandler
@@ -221,6 +224,7 @@ include/KF6/KIOWidgets/kio/paste.h
 include/KF6/KIOWidgets/kio/pastejob.h
 include/KF6/KIOWidgets/kio/renamedialog.h
 include/KF6/KIOWidgets/kio/renamefiledialog.h
+include/KF6/KIOWidgets/kio/renamefilewarningdialog.h
 include/KF6/KIOWidgets/kio/skipdialog.h
 include/KF6/KIOWidgets/kio/sslui.h
 include/KF6/KIOWidgets/kio/widgetsaskuseractionhandler.h
@@ -257,6 +261,7 @@ lib/libexec/kf6/kioworker
 lib/libkuriikwsfiltereng_private.so
 %%QT_PLUGINDIR%%/designer/kio6widgets.so
 %%QT_PLUGINDIR%%/kf6/kded/remotenotifier.so
+%%QT_PLUGINDIR%%/kf6/kded/trashdirnotify.so
 %%QT_PLUGINDIR%%/kf6/kio/kio_file.so
 %%QT_PLUGINDIR%%/kf6/kio/kio_ftp.so
 %%QT_PLUGINDIR%%/kf6/kio/kio_ghelp.so
@@ -279,6 +284,20 @@ share/dbus-1/services/org.kde.kiod6.service
 share/dbus-1/services/org.kde.kioexecd6.service
 share/dbus-1/services/org.kde.kpasswdserver6.service
 share/dbus-1/services/org.kde.kssld6.service
+share/doc/HTML/ar/kioworker6/data/index.cache.bz2
+share/doc/HTML/ar/kioworker6/data/index.docbook
+share/doc/HTML/ar/kioworker6/file/index.cache.bz2
+share/doc/HTML/ar/kioworker6/file/index.docbook
+share/doc/HTML/ar/kioworker6/ftp/index.cache.bz2
+share/doc/HTML/ar/kioworker6/ftp/index.docbook
+share/doc/HTML/ar/kioworker6/help/documentationnotfound/index.cache.bz2
+share/doc/HTML/ar/kioworker6/help/documentationnotfound/index.docbook
+share/doc/HTML/ar/kioworker6/help/index.cache.bz2
+share/doc/HTML/ar/kioworker6/help/index.docbook
+share/doc/HTML/ar/kioworker6/http/index.cache.bz2
+share/doc/HTML/ar/kioworker6/http/index.docbook
+share/doc/HTML/ar/kioworker6/webdav/index.cache.bz2
+share/doc/HTML/ar/kioworker6/webdav/index.docbook
 share/doc/HTML/ca/kioworker6/data/index.cache.bz2
 share/doc/HTML/ca/kioworker6/data/index.docbook
 share/doc/HTML/ca/kioworker6/file/index.cache.bz2
@@ -547,6 +566,7 @@ share/kf6/searchproviders/amazon_mp3.desktop
 share/kf6/searchproviders/amg.desktop
 share/kf6/searchproviders/archpkg.desktop
 share/kf6/searchproviders/archwiki.desktop
+share/kf6/searchproviders/ard.desktop
 share/kf6/searchproviders/backports.desktop
 share/kf6/searchproviders/baidu.desktop
 share/kf6/searchproviders/beolingus.desktop
@@ -584,6 +604,7 @@ share/kf6/searchproviders/es2en.desktop
 share/kf6/searchproviders/facebook.desktop
 share/kf6/searchproviders/fedora.desktop
 share/kf6/searchproviders/feedster.desktop
+share/kf6/searchproviders/flathub.desktop
 share/kf6/searchproviders/flatpak.desktop
 share/kf6/searchproviders/flickr.desktop
 share/kf6/searchproviders/flickrcc.desktop
@@ -597,7 +618,6 @@ share/kf6/searchproviders/github.desktop
 share/kf6/searchproviders/gitlab.desktop
 share/kf6/searchproviders/google.desktop
 share/kf6/searchproviders/google_advanced.desktop
-share/kf6/searchproviders/google_code.desktop
 share/kf6/searchproviders/google_groups.desktop
 share/kf6/searchproviders/google_images.desktop
 share/kf6/searchproviders/google_lucky.desktop
@@ -647,6 +667,7 @@ share/kf6/searchproviders/nl-telephone.desktop
 share/kf6/searchproviders/nl-teletekst.desktop
 share/kf6/searchproviders/npm.desktop
 share/kf6/searchproviders/opendesktop.desktop
+share/kf6/searchproviders/openstreetmap.desktop
 share/kf6/searchproviders/opensuse.desktop
 share/kf6/searchproviders/pgpkeys.desktop
 share/kf6/searchproviders/php.desktop
@@ -670,6 +691,7 @@ share/kf6/searchproviders/ruby_application_archive.desktop
 share/kf6/searchproviders/rust.desktop
 share/kf6/searchproviders/soundcloud.desktop
 share/kf6/searchproviders/sourceforge.desktop
+share/kf6/searchproviders/startpage.desktop
 share/kf6/searchproviders/technorati.desktop
 share/kf6/searchproviders/technoratitags.desktop
 share/kf6/searchproviders/thesaurus.desktop
@@ -693,7 +715,9 @@ share/kf6/searchproviders/yahoo_shopping.desktop
 share/kf6/searchproviders/yahoo_video.desktop
 share/kf6/searchproviders/yandex.desktop
 share/kf6/searchproviders/youtube.desktop
+share/kf6/searchproviders/zdf.desktop
 share/locale/af/LC_MESSAGES/kio6.mo
+share/locale/am/LC_MESSAGES/kio6.mo
 share/locale/ar/LC_MESSAGES/kio6.mo
 share/locale/ast/LC_MESSAGES/kio6.mo
 share/locale/az/LC_MESSAGES/kio6.mo
@@ -749,6 +773,8 @@ share/locale/ml/LC_MESSAGES/kio6.mo
 share/locale/mr/LC_MESSAGES/kio6.mo
 share/locale/ms/LC_MESSAGES/kio6.mo
 share/locale/my/LC_MESSAGES/kio6.mo
+share/locale/nan_TW/LC_MESSAGES/kio6.mo
+share/locale/nan_TW@latin/LC_MESSAGES/kio6.mo
 share/locale/nb/LC_MESSAGES/kio6.mo
 share/locale/nds/LC_MESSAGES/kio6.mo
 share/locale/ne/LC_MESSAGES/kio6.mo

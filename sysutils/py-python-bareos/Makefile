@@ -1,6 +1,5 @@
 PORTNAME=	python-bareos
-PORTVERSION=	24.0.0
-PORTREVISION=	1
+PORTVERSION=	25.0.4
 CATEGORIES=	sysutils python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -12,7 +11,8 @@ WWW=		https://github.com/bareos/bareos
 
 LICENSE=	AGPLv3
 
-USES=		python
+USES=		cpe python
 USE_PYTHON=	autoplist distutils
+CPE_PRODUCT=	bareos
 
 .include <bsd.port.mk>

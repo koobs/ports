@@ -1,6 +1,6 @@
 PORTNAME=	adblock
 DISTVERSION=	0.6.0
-PORTREVISION=	36
+PORTREVISION=	66
 CATEGORIES=	www python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
@@ -17,7 +17,7 @@ LICENSE_FILE_MIT=	${WRKSRC}/LICENSE-MIT
 # doesn't support creating 32-bit Python wheels for FreeBSD.  Thus save build
 # time and skip the port at a early stage.
 # SEE devel/py-maturin/Makefile
-NOT_FOR_ARCHS=	armv6 armv7 i386 mips powerpc
+NOT_FOR_ARCHS=	armv6 armv7 i386 powerpc
 NOT_FOR_ARCHS_REASON=	the creation of 32-bit Python wheels is not supported for FreeBSD
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}maturin>=0.8.3:devel/py-maturin@${PY_FLAVOR} \
@@ -47,7 +47,7 @@ CARGO_CRATES=	adblock-0.5.6 \
 		idna-0.2.3 \
 		indoc-1.0.6 \
 		itertools-0.10.3 \
-		libc-0.2.126 \
+		libc-0.2.186 \
 		lock_api-0.4.7 \
 		matches-0.1.9 \
 		memchr-2.5.0 \

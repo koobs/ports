@@ -22,6 +22,7 @@
     SUBDIR += cmios9
     SUBDIR += cocot
     SUBDIR += convmv
+    SUBDIR += dejapdf
     SUBDIR += dos2ansi
     SUBDIR += dos2unix
     SUBDIR += dosunix
@@ -56,6 +57,7 @@
     SUBDIR += nomyso
     SUBDIR += o3read
     SUBDIR += ocaml-base64
+    SUBDIR += ocaml-hex
     SUBDIR += ocaml-jsonm
     SUBDIR += osm2mp
     SUBDIR += osm2pgrouting
@@ -135,12 +137,10 @@
     SUBDIR += p5-XML-WBXML
     SUBDIR += p5-bsdconv
     SUBDIR += p5-plutil
-    SUBDIR += pdf2djvu
     SUBDIR += pear-Services_JSON
     SUBDIR += pecl-igbinary
+    SUBDIR += pecl-igbinary-session
     SUBDIR += php-bsdconv
-    SUBDIR += php81-iconv
-    SUBDIR += php81-mbstring
     SUBDIR += php82-iconv
     SUBDIR += php82-mbstring
     SUBDIR += php83-iconv
@@ -149,6 +149,8 @@
     SUBDIR += php84-mbstring
     SUBDIR += php85-iconv
     SUBDIR += php85-mbstring
+    SUBDIR += php86-iconv
+    SUBDIR += php86-mbstring
     SUBDIR += psiconv
     SUBDIR += py-bencode.py
     SUBDIR += py-bencoder

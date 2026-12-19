@@ -1,5 +1,6 @@
 PORTNAME=	devise
 PORTVERSION=	4.9.4
+PORTREVISION=	1
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 PKGNAMESUFFIX=	-rails60
@@ -22,5 +23,7 @@ USES=		cpe gem
 NO_ARCH=	yes
 
 CPE_VENDOR=	plataformatec
+
+PORTSCOUT=	limit:^4\.
 
 .include <bsd.port.mk>

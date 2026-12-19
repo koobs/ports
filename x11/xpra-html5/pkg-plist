@@ -100,9 +100,6 @@ share/xpra/www/js/OffscreenDecodeWorker.js.gz
 share/xpra/www/js/OffscreenDecodeWorkerHelper.js
 share/xpra/www/js/OffscreenDecodeWorkerHelper.js.br
 share/xpra/www/js/OffscreenDecodeWorkerHelper.js.gz
-share/xpra/www/js/PaintWorker.js
-share/xpra/www/js/PaintWorker.js.br
-share/xpra/www/js/PaintWorker.js.gz
 share/xpra/www/js/Protocol.js
 share/xpra/www/js/Protocol.js.br
 share/xpra/www/js/Protocol.js.gz
@@ -163,9 +160,6 @@ share/xpra/www/js/lib/jquery.ba-throttle-debounce.js.gz
 share/xpra/www/js/lib/jquery.js
 share/xpra/www/js/lib/jquery.js.br
 share/xpra/www/js/lib/jquery.js.gz
-share/xpra/www/js/lib/jsmpeg.js
-share/xpra/www/js/lib/jsmpeg.js.br
-share/xpra/www/js/lib/jsmpeg.js.gz
 share/xpra/www/js/lib/lz4.js
 share/xpra/www/js/lib/lz4.js.br
 share/xpra/www/js/lib/lz4.js.gz

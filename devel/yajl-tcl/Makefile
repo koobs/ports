@@ -1,7 +1,6 @@
 PORTNAME=	yajl-tcl
-PORTVERSION=	1.8.1
+PORTVERSION=	1.9.0
 DISTVERSIONPREFIX=	v
-PORTREVISION=	1
 CATEGORIES=	devel
 
 MAINTAINER=	tcltk@FreeBSD.org
@@ -20,8 +19,11 @@ GH_ACCOUNT=	flightaware
 
 TEST_TARGET=	test
 
-PLIST_FILES=	lib/yajltcl${PORTVERSION}/libyajltcl${PORTVERSION}.so \
+PLIST_FILES=	lib/yajltcl${PORTVERSION}/lib${TCL_PKG_LIB_PREFIX}yajltcl${PORTVERSION}.so \
 		lib/yajltcl${PORTVERSION}/pkgIndex.tcl \
 		lib/yajltcl${PORTVERSION}/yajl.tcl
+
+post-patch:
+	${REINPLACE_CMD} -e 's|TCL_LIBRARY=`.*`||' ${WRKSRC}/Makefile.in
 
 .include <bsd.port.mk>

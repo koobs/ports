@@ -7,10 +7,16 @@ MAINTAINER=	henning.matyschok@outlook.com
 COMMENT=	Virtual Ethernet Interface
 WWW=		https://github.com/hmatyschok/if_vether
 
+DEPRECATED=	Doesn't build on 15+, upstream has vanished
+EXPIRATION_DATE=	2025-12-25
+
 LICENSE=	BSD2CLAUSE ISCL
 LICENSE_COMB=	multi
 
 USES=		kmod uidfix
+
+BROKEN_FreeBSD_15=	if_vether.c:145:16: error: incomplete definition of type 'struct ifnet'
+BROKEN_FreeBSD_16=	if_vether.c:145:16: error: incomplete definition of type 'struct ifnet'
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	hmatyschok

@@ -1,6 +1,6 @@
 PORTNAME=	libfsxfs
 # If/When moving from experimental to alpha, switch to DISTVERSIONPREFIX to prevent PORTEPOCH
-DISTVERSION=	experimental-20240501
+DISTVERSION=	experimental-20260901
 CATEGORIES=	filesystems devel
 MASTER_SITES=	https://github.com/libyal/libfsxfs/releases/download/${PORTVERSION:E}/ \
 		LOCAL/antoine
@@ -10,7 +10,9 @@ COMMENT=	Library and tools to access the SGI X File System
 WWW=		https://github.com/libyal/libfsxfs
 
 LICENSE=	LGPL3+
-LICENSE_FILE=	${WRKSRC}/COPYING
+LICENSE_FILE=	${WRKSRC}/COPYING.LESSER
+
+BUILD_DEPENDS=	${PY_SETUPTOOLS}
 
 GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=${PREFIX}/share

@@ -1,5 +1,6 @@
 PORTNAME=	db18
 PORTVERSION=	18.1.40
+PORTREVISION=	2
 CATEGORIES=	databases java
 MASTER_SITES=	https://github.com/yasuhirokimura/${PORTNAME}/releases/download/${PORTVERSION}/
 PKGNAMEPREFIX?=
@@ -8,7 +9,7 @@ PKGNAMEPREFIX?=
 DISTNAME=	db-${PORTVERSION}
 DIST_SUBDIR=	bdb
 
-MAINTAINER=	yasu@FreeBSD.org
+MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Oracle Berkeley DB, Release ${BDBVER}
 WWW=		https://www.oracle.com/database/berkeley-db/
 
@@ -19,9 +20,9 @@ LICENSE_FILE_UPL10=	${WRKSRC}/../EXAMPLES-LICENSE
 LICENSE_FILE=	${WRKSRC}/../LICENSE
 LICENSE_PERMS_UPL10=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
-BROKEN_mips64=	no usable MUTEX implementation, assy works only for MIPS32, POSIX mutexes are unshared
-
-USES=		gmake libtool ssl
+USES=		cpe gmake libtool ssl
+CPE_PRODUCT=	berkeley_db
+CPE_VENDOR=	oracle
 USE_LDCONFIG=	yes
 
 GNU_CONFIGURE=		yes
@@ -68,7 +69,7 @@ JAVA_CONFIGURE_ENV=	JAR="${JAR}" \
 JAVA_CPPFLAGS=		-I"${JAVA_HOME}/include"
 JAVA_VARS=		DBLIBS+=libdb_java
 L10N_CONFIGURE_ENABLE=	localization
-TCL_USES=		tcl
+TCL_USES=		tcl:86
 TCL_CONFIGURE_ENABLE=	tcl
 TCL_CONFIGURE_WITH=	tcl=${TCL_LIBDIR}
 TCL_VARS=		DBLIBS+=libdb_tcl

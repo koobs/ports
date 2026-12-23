@@ -154,7 +154,7 @@ RUN_DEPENDS+=	p5-subversion>=0:devel/p5-subversion
 
 .include <bsd.port.options.mk>
 
- This is intentionally not exposed as an option.
+# This is intentionally not exposed as an option.
 .if defined(STRIP) && ${STRIP} != ""
 ALL_TARGET=	all strip
 .endif

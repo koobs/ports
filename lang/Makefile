@@ -306,8 +306,6 @@
     SUBDIR += python-doc-text
     SUBDIR += python-mode.el
     SUBDIR += python-tools
-    SUBDIR += python2
-    SUBDIR += python27
     SUBDIR += python3
     SUBDIR += python311
     SUBDIR += python312
@@ -390,8 +388,8 @@
     SUBDIR += tolua++
     SUBDIR += trealla-prolog
     SUBDIR += tuareg-mode.el
+    SUBDIR += typescript
     SUBDIR += typescript-devel
-    SUBDIR += typescript-go
     SUBDIR += typstyle
     SUBDIR += ucc
     SUBDIR += urweb

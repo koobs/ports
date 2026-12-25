@@ -15,7 +15,12 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 USES=		cpe
 CPE_VENDOR=	${PORTNAME}_project
 
-CFLAGS+=	-DHAVE_GETLOADAVG
+# Upstream Makefile passes -std=c99 without defining feature-test macros on
+# the command line (relying on in-file #define _POSIX_C_SOURCE 200809L, which
+# arrives too late under -D_FORTIFY_SOURCE=2 on FreeBSD) and omits BSD
+# visibility required for getloadavg(3).
+CFLAGS+=	-DHAVE_GETLOADAVG -D_XOPEN_SOURCE=700 -D__BSD_VISIBLE=1
+
 
 PLIST_FILES=	bin/samu \
 		share/man/man1/samu.1.gz

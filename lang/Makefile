@@ -141,7 +141,6 @@
     SUBDIR += guile1
     SUBDIR += guile2
     SUBDIR += guile3
-    SUBDIR += halide
     SUBDIR += harec
     SUBDIR += haskell-mode.el
     SUBDIR += hermes
@@ -396,6 +395,8 @@
     SUBDIR += v
     SUBDIR += v8
     SUBDIR += v8-beta
+    SUBDIR += v8-beta-headers
+    SUBDIR += v8-headers
     SUBDIR += vala
     SUBDIR += voc
     SUBDIR += yabasic

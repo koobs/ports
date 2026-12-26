@@ -31,8 +31,13 @@ bootstrap_PKGNAMESUFFIX=	-bootstrap
 
 # iconv:wchar_t - our iconv in base doesn't support utf-8 -> wchar_t (boooo)
 # (wchar_t is used by glibmm, rawtherapee triggered this)
-USES=		compiler:c11 cpe gettext-runtime gnome iconv:wchar_t localbase:ldflags \
+USES=		compiler:c11 cpe gettext-runtime gnome iconv:wchar_t localbase \
 		meson perl5 pkgconfig python tar:xz ${${FLAVOR}_USES}
+# Avoid localbase:ldflags (-L${LOCALBASE}/lib in LDFLAGS) so g-ir-scanner
+# links against newly built _build/gio instead of stale installed glib;
+# use LIBRARY_PATH so -liconv/-lintl resolve after explicit -L paths.
+CONFIGURE_ENV+=	LIBRARY_PATH=${LOCALBASE}/lib
+MAKE_ENV+=	LIBRARY_PATH=${LOCALBASE}/lib
 USE_LDCONFIG=	yes
 USE_PERL5=	build
 TRIGGERS=	gio-modules glib-schemas

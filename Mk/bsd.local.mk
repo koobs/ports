@@ -27,8 +27,10 @@ AR=     llvm-ar
 RANLIB= llvm-ranlib
 NM=     llvm-nm
 OBJDUMP=llvm-objdump
+
 # binutils strip is the only one that doesnt fata/error on LTO bitcode
 STRIP_CMD=${LOCALBASE}/bin/strip
+BINARY_ALIAS+=	strip=${STRIP_CMD}
 
 .if !empty(USES:Mlibtool)
 .endif
@@ -36,12 +38,14 @@ STRIP_CMD=${LOCALBASE}/bin/strip
 LTO_TOOLCHAIN+=	AR=${AR} \
 		RANLIB=${RANLIB} \
 		NM=${NM} \
-		OBJDUMP=${OBJDUMP}
+		OBJDUMP=${OBJDUMP} \
+		STRIP=${STRIP_CMD}
 
 MAKE_ENV+=              ${LTO_TOOLCHAIN}
 .if defined(GNU_CONFIGURE)
 CONFIGURE_ARGS+=        ${LTO_TOOLCHAIN}
-CONFIGURE_ENV+=		ac_cv_prog_STRIP=${STRIP_CMD}
+CONFIGURE_ENV+=		ac_cv_prog_STRIP=${STRIP_CMD} \
+			ac_cv_path_STRIP=${STRIP_CMD}
 .elif defined(HAS_CONFIGURE)
 CONFIGURE_ENV+=         ${LTO_TOOLCHAIN}
 .endif

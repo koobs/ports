@@ -13,6 +13,11 @@ LICENSE_FILE=	${WRKSRC}/COPYING.SLIBTOOL
 HAS_CONFIGURE=	yes
 USES=		tar:xz
 
+# Remove #!/dev/null stub shebang so stage-qa passes while direct
+# execution still fails with Exec format error.
+post-patch:
+	@${REINPLACE_CMD} '/^#!\/dev\/null$$/d' ${WRKSRC}/aux/ltmain.sh
+
 post-install:
 	@${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/slibtool
 
